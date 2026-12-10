@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bajrangi Bhatt — Software Engineer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3rem 1.25rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 3rem; }
+    h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--accent); font-weight: 500; margin-top: 0.25rem; }
+    .bio { color: var(--muted); margin-top: 1rem; max-width: 620px; }
+    .links { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: border-color 0.15s;
+    }
+    .links a:hover { border-color: var(--accent); }
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .grid { display: grid; gap: 1rem; margin-bottom: 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .card h3 { font-size: 1.1rem; }
+    .card a { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
+    .card a:hover { text-decoration: underline; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.78rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Bajrangi Bhatt</h1>
+      <p class="subtitle">Computer Science & Engineering Undergrad · Full-Stack & Systems Developer</p>
+      <p class="bio">
+        Building production web backends, cloud deployments, and systems tools. Currently pursuing B.E. in CSE at DSATM, Bengaluru.
+      </p>
+      <div class="links">
+        <a href="https://github.com/takkutiwari32" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://parkpulse.software" target="_blank" rel="noopener">ParkPulse Live</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-header">
+            <h3>ParkPulse</h3>
+            <a href="https://parkpulse.software" target="_blank" rel="noopener">parkpulse.software ↗</a>
+          </div>
+          <p>Real-time smart parking management platform with WebSocket slot updates, deployed via Docker, Caddy, and GitHub Actions CI/CD on Azure.</p>
+          <div class="tags">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">React</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Azure</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>RetireRight</h3>
+            <a href="https://github.com/takkutiwari32" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p>Monte Carlo retirement corpus simulation engine built during a 24-hour hackathon to model inflation-adjusted portfolio outcomes.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">NumPy</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>ProCMS</h3>
+            <a href="https://github.com/takkutiwari32" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p>Cross-platform block-based rich-text and PDF document editor packaged for both desktop and Android.</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Editor.js</span>
+            <span class="tag">Electron</span>
+            <span class="tag">Capacitor</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Global Dispatch</h3>
+            <a href="https://github.com/takkutiwari32" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p>Self-hosted real-time news aggregation service backed by a lightweight C/Python ingestion pipeline on Ubuntu.</p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Nginx</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Stack</h2>
+      <div class="tags">
+        <span class="tag">C / C++</span>
+        <span class="tag">Java / Spring Boot</span>
+        <span class="tag">Python / FastAPI</span>
+        <span class="tag">JavaScript / React</span>
+        <span class="tag">MySQL / SQLite</span>
+        <span class="tag">Docker & Linux</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Verilog HDL</span>
+      </div>
+    </section>
+
+    <footer style="margin-top: 3rem;">
+      © 2026 Bajrangi Bhatt · Hosted on Vercel at bajrangi.me
+    </footer>
+  </div>
+</body>
+</html>
