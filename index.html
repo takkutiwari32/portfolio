@@ -1343,6 +1343,7 @@
       outline: none;
       line-height: 1.55;
       min-height: 62px;
+      white-space: pre-wrap;
     }
 
     .procms-h1:focus, .procms-body:focus {
@@ -2214,12 +2215,8 @@
             </div>
 
             <div class="procms-surface">
-              <div class="procms-h1" id="procms-title" contenteditable="true" spellcheck="false">
-                Architecture Note — Bajrangi Bhatt
-              </div>
-              <div class="procms-body" id="procms-body" contenteditable="true" spellcheck="false">
-                Type anything here! Clicking Compile PDF serializes these blocks into a valid PDF 1.4 binary with exact xref byte offsets—100% offline in your browser, zero server round-trip.
-              </div>
+              <div class="procms-h1" id="procms-title" contenteditable="true" spellcheck="false">Architecture Note — Bajrangi Bhatt</div>
+              <div class="procms-body" id="procms-body" contenteditable="true" spellcheck="false">Type anything here! Clicking Compile PDF serializes these blocks into a valid PDF 1.4 binary with exact xref byte offsets—100% offline in your browser, zero server round-trip.</div>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;">
@@ -2505,11 +2502,11 @@
   <!-- MAIN APPLICATION ENGINE -->
   <script>
     /*
-     * =========================================================================
-     * HIDDEN-UNTIL-POPULATED SITE CONFIGURATION
-     * Leave resumeUrl, cgpa, and certificates empty until ready.
-     * Nothing renders publicly until you add entries here and push.
-     * =========================================================================
+- =========================================================================
+- HIDDEN-UNTIL-POPULATED SITE CONFIGURATION
+- Leave resumeUrl, cgpa, and certificates empty until ready.
+- Nothing renders publicly until you add entries here and push.
+- =========================================================================
      */
     const SITE_CONFIG = {
       email: "bajrangibhatt572@gmail.com",
@@ -3123,69 +3120,244 @@
       setTimeout(runAndDraw, 120);
     })();
 
-    /* 8. LAB-03: ProCMS Live Editable Block Canvas + REAL Client-Side PDF 1.4 Binary Compiler */
+    /* 8. LAB-03: ProCMS Live Editable Block Canvas + REAL Client-Side Multi-Page WinAnsi PDF 1.4 Compiler */
     (function initProCmsPdfEngine() {
       const titleEl = document.getElementById("procms-title");
       const bodyEl = document.getElementById("procms-body");
       const statsEl = document.getElementById("procms-stats");
       const byteEl = document.getElementById("pdf-byte-info");
 
-      function cleanPdfText(str) {
-        return str.replace(/[^\x20-\x7E]/g, " ").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-      }
+      /* Windows-1252 / PDF WinAnsiEncoding mapping for U+0100+ punctuation & symbols */
+      const WINANSI_MAP = {
+        0x20AC: 0x80, // €
+        0x201A: 0x82, // ‚
+        0x0192: 0x83, // ƒ
+        0x201E: 0x84, // „
+        0x2026: 0x85, // …
+        0x2020: 0x86, // †
+        0x2021: 0x87, // ‡
+        0x02C6: 0x88, // ˆ
+        0x2030: 0x89, // ‰
+        0x0160: 0x8A, // Š
+        0x2039: 0x8B, // ‹
+        0x0152: 0x8C, // Œ
+        0x017D: 0x8E, // Ž
+        0x2018: 0x91, // ‘
+        0x2019: 0x92, // ’
+        0x201C: 0x93, // “
+        0x201D: 0x94, // ”
+        0x2022: 0x95, // •
+        0x2013: 0x96, // – (en-dash)
+        0x2014: 0x97, // — (em-dash)
+        0x02DC: 0x98, // ˜
+        0x2122: 0x99, // ™
+        0x0161: 0x9A, // š
+        0x203A: 0x9B, // ›
+        0x0153: 0x9C, // œ
+        0x017E: 0x9E, // ž
+        0x0178: 0x9F  // Ÿ
+      };
 
-      function wrapLines(text, maxChars = 72) {
-        const words = text.trim().split(/\s+/).filter(Boolean);
-        const lines = [];
-        let line = "";
-        for (const w of words) {
-          if ((line + " " + w).trim().length > maxChars) {
-            if (line) lines.push(line);
-            line = w;
+      const ASCII_FALLBACKS = {
+        "\u00A0": " ",
+        "\t": "    ",
+        "₹": "Rs.",
+        "→": "->",
+        "←": "<-",
+        "↔": "<->",
+        "✓": "[OK]",
+        "✔": "[OK]",
+        "✕": "x",
+        "★": "*",
+        "≥": ">=",
+        "≤": "<=",
+        "≠": "!="
+      };
+
+      /* Encodes any Unicode string to a pure 7-bit ASCII PDF literal string using WinAnsi octal escapes */
+      function encodePdfString(str) {
+        let normalized = String(str || "");
+        for (const [k, v] of Object.entries(ASCII_FALLBACKS)) {
+          if (normalized.includes(k)) normalized = normalized.split(k).join(v);
+        }
+
+        let out = "";
+        for (const ch of normalized) {
+          const code = ch.codePointAt(0);
+          if (ch === "\\" || ch === "(" || ch === ")") {
+            out += "\\" + ch;
+          } else if (code >= 0x20 && code <= 0x7E) {
+            out += ch;
+          } else if (WINANSI_MAP[code] !== undefined) {
+            out += "\\" + WINANSI_MAP[code].toString(8).padStart(3, "0");
+          } else if (code >= 0xA0 && code <= 0xFF) {
+            out += "\\" + code.toString(8).padStart(3, "0");
           } else {
-            line = (line + " " + w).trim();
+            out += " ";
           }
         }
-        if (line) lines.push(line);
+        return out;
+      }
+
+      /* Preserves user paragraphs/blank lines and wraps long words cleanly */
+      function wrapParagraphs(rawText, maxChars = 78) {
+        const cleaned = String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+        if (!cleaned) return ["(Empty document)"];
+
+        const paragraphs = cleaned.split("\n");
+        const lines = [];
+
+        for (const para of paragraphs) {
+          const trimmed = para.trim();
+          if (!trimmed) {
+            if (lines.length && lines[lines.length - 1] !== "") lines.push("");
+            continue;
+          }
+          const words = trimmed.split(/\s+/);
+          let current = "";
+          for (let word of words) {
+            while (word.length > maxChars) {
+              if (current) {
+                lines.push(current);
+                current = "";
+              }
+              lines.push(word.slice(0, maxChars - 1) + "-");
+              word = word.slice(maxChars - 1);
+            }
+            if (!current) {
+              current = word;
+            } else if ((current.length + 1 + word.length) <= maxChars) {
+              current += " " + word;
+            } else {
+              lines.push(current);
+              current = word;
+            }
+          }
+          if (current) lines.push(current);
+        }
         return lines.length ? lines : ["(Empty document)"];
       }
 
-      function buildRealPdfBinary(title, body) {
-        const safeTitle = cleanPdfText(title || "ProCMS Document").slice(0, 70);
-        const wrapped = wrapLines(cleanPdfText(body || ""), 74).slice(0, 28);
+      function getPaletteRgb() {
+        if (currentPalette === "vermilion") return "0.863 0.149 0.149";
+        if (currentPalette === "emerald") return "0.016 0.471 0.341";
+        return "0.114 0.306 0.847";
+      }
 
-        let streamOps = `BT\n/F1 18 Tf\n50 755 Td\n(${safeTitle}) Tj\n`;
-        streamOps += `/F1 10 Tf\n0 -20 Td\n(Compiled client-side in-browser by Bajrangi Bhatt's ProCMS Demo · bajrangi.me) Tj\n`;
-        streamOps += `/F1 11 Tf\n0 -28 Td\n`;
-        wrapped.forEach((ln, idx) => {
-          streamOps += `${idx > 0 ? "0 -16 Td\n" : ""}(${ln}) Tj\n`;
+      function buildRealPdfBinary(rawTitle, rawBody) {
+        const cleanTitle = String(rawTitle || "").replace(/\s+/g, " ").trim() || "ProCMS Document";
+        const titleLines = wrapParagraphs(cleanTitle, 46);
+        const bodyLines = wrapParagraphs(rawBody, 78);
+        const accentRgb = getPaletteRgb();
+
+        const PAGE_W = 612;
+        const PAGE_H = 792;
+        const MARGIN_X = 54;
+        const BOTTOM_Y = 74;
+        const BODY_LEADING = 16.5;
+
+        const firstPageHeaderHeight = titleLines.length * 24 + 54;
+        const firstPageStartY = PAGE_H - 56 - firstPageHeaderHeight;
+        const firstPageCapacity = Math.max(8, Math.floor((firstPageStartY - BOTTOM_Y) / BODY_LEADING));
+        const nextPageStartY = PAGE_H - 86;
+        const nextPageCapacity = Math.max(10, Math.floor((nextPageStartY - BOTTOM_Y) / BODY_LEADING));
+
+        const pages = [];
+        let cursor = 0;
+        pages.push(bodyLines.slice(0, firstPageCapacity));
+        cursor = firstPageCapacity;
+        while (cursor < bodyLines.length) {
+          pages.push(bodyLines.slice(cursor, cursor + nextPageCapacity));
+          cursor += nextPageCapacity;
+        }
+
+        const totalPages = pages.length;
+        const subtitleText = "Compiled client-side in-browser by Bajrangi Bhatt's ProCMS Demo · bajrangi.me";
+        const footerLeft = "ProCMS Client-Side PDF 1.4 Engine · Zero Server Round-Trip";
+
+        const pageObjIds = [];
+        const pageObjects = [];
+
+        pages.forEach((lines, pageIdx) => {
+          const pageNum = pageIdx + 1;
+          const pageObjId = 6 + pageIdx * 2;
+          const contentObjId = 7 + pageIdx * 2;
+          pageObjIds.push(pageObjId);
+
+          let stream = "";
+          let y = PAGE_H - 56;
+
+          if (pageIdx === 0) {
+            /* Bold Title */
+            stream += "BT\n0.035 0.055 0.102 rg\n/F2 18 Tf\n";
+            titleLines.forEach(tl => {
+              stream += `1 0 0 1 ${MARGIN_X} ${y.toFixed(1)} Tm\n(${encodePdfString(tl)}) Tj\n`;
+              y -= 24;
+            });
+            stream += "ET\n";
+
+            /* Subtitle */
+            const subY = y + 4;
+            stream += `BT\n0.392 0.455 0.545 rg\n/F1 9.5 Tf\n1 0 0 1 ${MARGIN_X} ${subY.toFixed(1)} Tm\n(${encodePdfString(subtitleText)}) Tj\nET\n`;
+
+            /* Accent Rule */
+            const ruleY = subY - 14;
+            stream += `q\n${accentRgb} RG\n1.2 w\n${MARGIN_X} ${ruleY.toFixed(1)} m\n${PAGE_W - MARGIN_X} ${ruleY.toFixed(1)} l\nS\nQ\n`;
+            y = ruleY - 26;
+          } else {
+            /* Running Header on Continuation Pages */
+            const headerLabel = `${cleanTitle.slice(0, 62)}${cleanTitle.length > 62 ? "…" : ""}`;
+            stream += `BT\n0.392 0.455 0.545 rg\n/F2 9.5 Tf\n1 0 0 1 ${MARGIN_X} 748 Tm\n(${encodePdfString(headerLabel)}) Tj\nET\n`;
+            stream += `q\n0.85 0.88 0.92 RG\n0.75 w\n${MARGIN_X} 738 m\n${PAGE_W - MARGIN_X} 738 l\nS\nQ\n`;
+            y = nextPageStartY;
+          }
+
+          /* Body Paragraphs */
+          stream += "BT\n0.125 0.165 0.235 rg\n/F1 11 Tf\n";
+          lines.forEach(ln => {
+            if (ln !== "") {
+              stream += `1 0 0 1 ${MARGIN_X} ${y.toFixed(1)} Tm\n(${encodePdfString(ln)}) Tj\n`;
+            }
+            y -= BODY_LEADING;
+          });
+          stream += "ET\n";
+
+          /* Footer Divider & Page Numbers */
+          stream += `q\n0.86 0.89 0.93 RG\n0.6 w\n${MARGIN_X} 52 m\n${PAGE_W - MARGIN_X} 52 l\nS\nQ\n`;
+          stream += `BT\n0.45 0.51 0.60 rg\n/F1 8.5 Tf\n`;
+          stream += `1 0 0 1 ${MARGIN_X} 38 Tm\n(${encodePdfString(footerLeft)}) Tj\n`;
+          stream += `1 0 0 1 ${PAGE_W - MARGIN_X - 54} 38 Tm\n(${encodePdfString(`Page ${pageNum} of ${totalPages}`)}) Tj\nET\n`;
+
+          pageObjects.push(
+            `${pageObjId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObjId} 0 R >>\nendobj\n`,
+            `${contentObjId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`
+          );
         });
-        streamOps += "ET\n";
 
-        const enc = new TextEncoder();
-        const streamLen = enc.encode(streamOps).length;
-
+        const kidsRef = pageObjIds.map(id => `${id} 0 R`).join(" ");
         const objects = [
           "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-          "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-          "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
-          "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
-          `5 0 obj\n<< /Length ${streamLen} >>\nstream\n${streamOps}endstream\nendobj\n`
+          `2 0 obj\n<< /Type /Pages /Kids [${kidsRef}] /Count ${totalPages} >>\nendobj\n`,
+          "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n",
+          "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n",
+          `5 0 obj\n<< /Title (${encodePdfString(cleanTitle)}) /Author (Bajrangi Bhatt) /Creator (ProCMS Client-Side PDF 1.4 Engine) >>\nendobj\n`,
+          ...pageObjects
         ];
 
         let pdf = "%PDF-1.4\n";
         const offsets = [0];
         for (const obj of objects) {
-          offsets.push(enc.encode(pdf).length);
+          offsets.push(pdf.length);
           pdf += obj;
         }
-        const xrefStart = enc.encode(pdf).length;
+
+        const xrefStart = pdf.length;
         pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
         for (let i = 1; i < offsets.length; i++) {
           pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
         }
-        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
-        return pdf;
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
+        return { pdf, totalPages };
       }
 
       function updateWordCount() {
@@ -3194,14 +3366,25 @@
         statsEl.textContent = `${words} words · 100% offline`;
       }
 
+      /* Pressing Enter inside the title cleanly moves focus to the body editor */
+      titleEl.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          bodyEl.focus();
+        }
+      });
+
       titleEl.addEventListener("input", updateWordCount);
       bodyEl.addEventListener("input", updateWordCount);
       updateWordCount();
 
       document.getElementById("download-pdf-btn").addEventListener("click", () => {
         const t0 = performance.now();
-        const pdfStr = buildRealPdfBinary(titleEl.innerText, bodyEl.innerText);
-        const blob = new Blob([pdfStr], { type: "application/pdf" });
+        const { pdf, totalPages } = buildRealPdfBinary(titleEl.innerText, bodyEl.innerText);
+        const bytes = new Uint8Array(pdf.length);
+        for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+
+        const blob = new Blob([bytes], { type: "application/pdf" });
         const ms = Math.max(1, Math.round(performance.now() - t0));
 
         const url = URL.createObjectURL(blob);
@@ -3211,11 +3394,11 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
 
-        byteEl.textContent = `COMPILED ${blob.size}B IN ${ms}ms ✓`;
+        byteEl.textContent = `COMPILED ${blob.size}B (${totalPages}P) IN ${ms}ms ✓`;
         playChord([587.33, 739.99, 880], 0.12);
-        showToast(`Compiled & downloaded real PDF (${blob.size} bytes in ${ms}ms)`);
+        showToast(`Compiled & downloaded ${totalPages}-page PDF (${blob.size} bytes in ${ms}ms)`);
       });
     })();
 
