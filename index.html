@@ -6,21 +6,21 @@
   <title>Bajrangi Bhatt — Full-Stack, Cloud & Systems Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building concurrent backends, 3D real-time web systems, and embedded hardware telemetry."
+    content="Interactive engineering portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building concurrent backends, 3D real-time cloud platforms, and embedded systems."
   />
   <meta property="og:title" content="Bajrangi Bhatt — Full-Stack & Systems Engineer" />
   <meta
     property="og:description"
-    content="Interactive engineering portfolio featuring ParkPulse, RetireRight, ProCMS, DrainSafe (1st Prize), and AskBuild."
+    content="Live 3D architecture twin, 10-thread ACID lock simulator, Monte Carlo engine, client-side PDF compiler, and DrainSafe (1st Prize) telemetry."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bajrangi.me" />
-  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="theme-color" content="#f8fafc" />
 
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EBB%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EBB%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,13 +38,13 @@
     }
 
     :root {
-      --bg: #f6f8fc;
-      --bg-subtle: #eef2f9;
-      --surface: rgba(255, 255, 255, 0.88);
+      --bg: #f8fafd;
+      --bg-alt: #f1f5fb;
+      --surface: rgba(255, 255, 255, 0.9);
       --surface-solid: #ffffff;
       --border: rgba(15, 23, 42, 0.085);
-      --border-strong: rgba(37, 99, 235, 0.34);
-      --ink: #0b1220;
+      --border-hi: rgba(37, 99, 235, 0.38);
+      --ink: #0a101f;
       --ink-2: #334155;
       --muted: #64748b;
       --blue: #2563eb;
@@ -57,13 +57,14 @@
       --amber-soft: #fffbeb;
       --rose: #e11d48;
       --rose-soft: #fff1f2;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 14px -4px rgba(15, 23, 42, 0.06), 0 18px 38px -16px rgba(15, 23, 42, 0.11);
-      --shadow-lg: 0 12px 30px -10px rgba(37, 99, 235, 0.14), 0 28px 60px -22px rgba(15, 23, 42, 0.16);
-      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 26px -12px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 50px -18px rgba(37, 99, 235, 0.16), 0 8px 20px -10px rgba(15, 23, 42, 0.09);
+      --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -81,12 +82,87 @@
     body {
       font-family: var(--font-sans);
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-      background-size: 26px 26px;
+      background-image:
+        radial-gradient(at 14% 4%, rgba(56, 189, 248, 0.16) 0px, transparent 42%),
+        radial-gradient(at 88% 8%, rgba(129, 140, 248, 0.15) 0px, transparent 44%),
+        radial-gradient(at 52% 96%, rgba(52, 211, 153, 0.12) 0px, transparent 45%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
       color: var(--ink);
       line-height: 1.62;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease;
+    }
+
+    /* GLOBAL ARCHITECTURAL BLUEPRINT CAD MODE */
+    body.blueprint-mode {
+      background-color: #eef5ff;
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
+        linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    body.blueprint-mode .bento-card,
+    body.blueprint-mode .studio-stage,
+    body.blueprint-mode .now-inner {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1.5px dashed rgba(37, 99, 235, 0.45) !important;
+      box-shadow: none !important;
+    }
+
+    body.blueprint-mode .cad-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cad-tag {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Live Blueprint Telemetry HUD (only visible in CAD Mode) */
+    #cad-hud {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 1.15rem;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed rgba(37, 99, 235, 0.5);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--blue);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+    }
+
+    body.blueprint-mode #cad-hud {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -106,72 +182,10 @@
       pointer-events: none;
     }
 
-    /* Interactive Daylight Mesh Canvas & Soft Pastel Orbs */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    .aurora-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      will-change: transform;
-    }
-
-    .orb-1 {
-      width: 560px;
-      height: 560px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
-      top: -180px;
-      left: -120px;
-      animation: floatOrb1 18s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 540px;
-      height: 540px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.24) 0%, transparent 70%);
-      top: 8%;
-      right: -140px;
-      animation: floatOrb2 22s ease-in-out infinite alternate;
-    }
-
-    .orb-3 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, transparent 70%);
-      bottom: -160px;
-      left: 30%;
-      animation: floatOrb1 24s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes floatOrb1 {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(60px, 45px) scale(1.1); }
-    }
-
-    @keyframes floatOrb2 {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(-65px, 50px) scale(1.12); }
-    }
-
-    /* Floating Frosted-White Pill Navbar */
+    /* Floating Studio Dock Navbar */
     .nav-shell {
       position: fixed;
-      top: 1rem;
+      top: 0.95rem;
       left: 0;
       right: 0;
       z-index: 50;
@@ -185,14 +199,14 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.42rem 0.55rem 0.42rem 0.9rem;
+      gap: 0.28rem;
+      padding: 0.4rem 0.52rem 0.4rem 0.88rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid rgba(15, 23, 42, 0.09);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .nav-brand {
@@ -200,17 +214,17 @@
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       color: var(--ink);
-      margin-right: 0.55rem;
+      margin-right: 0.45rem;
     }
 
     .brand-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #6366f1);
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
@@ -218,16 +232,16 @@
       width: 1px;
       height: 16px;
       background: rgba(15, 23, 42, 0.1);
-      margin: 0 0.25rem;
+      margin: 0 0.22rem;
     }
 
     .nav-link {
-      font-size: 0.81rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--muted);
-      padding: 0.38rem 0.74rem;
+      padding: 0.36rem 0.7rem;
       border-radius: 999px;
-      transition: all 0.2s var(--ease-out);
+      transition: all 0.18s var(--ease);
     }
 
     .nav-link:hover {
@@ -235,63 +249,86 @@
       background: rgba(15, 23, 42, 0.05);
     }
 
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.35rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #f8fafc;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      transition: all 0.18s var(--ease);
+    }
+
+    .pill-toggle:hover {
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--blue);
+    }
+
+    .pill-toggle.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -3px rgba(37, 99, 235, 0.5);
+    }
+
     .cmd-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.36rem 0.72rem;
+      padding: 0.35rem 0.68rem;
       border-radius: 999px;
-      border: 1px solid rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(37, 99, 235, 0.24);
       background: var(--blue-soft);
       color: var(--blue);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      transition: all 0.2s var(--ease-out);
+      transition: all 0.18s var(--ease);
     }
 
     .cmd-trigger:hover {
       background: #dbeafe;
-      border-color: rgba(37, 99, 235, 0.4);
       transform: translateY(-1px);
     }
 
     /* Main Container */
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 6.75rem 1.4rem 5rem;
+      padding: 6.4rem 1.4rem 5rem;
     }
 
     section {
-      margin-bottom: 5.75rem;
+      margin-bottom: 5.5rem;
     }
 
-    /* Scroll Reveal Choreography */
+    /* Reveal Choreography */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      filter: blur(4px);
-      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s var(--ease-out);
+      transform: translateY(20px);
+      transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
     }
 
     .reveal.in-view {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
 
-    /* Elevated Crisp White Bento Card with Cursor Spotlight Border */
+    /* Elevated Studio Bento Surface */
     .bento-card {
       position: relative;
-      border-radius: 20px;
+      border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       box-shadow: var(--shadow-md);
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.3s ease;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease), box-shadow 0.28s ease;
       --mx: 50%;
       --my: 50%;
     }
@@ -300,7 +337,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(460px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.065), transparent 55%);
+      background: radial-gradient(480px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.06), transparent 55%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -313,7 +350,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1.5px;
-      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.45), rgba(99, 102, 241, 0.25) 40%, transparent 68%);
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.42), rgba(79, 70, 229, 0.22) 45%, transparent 70%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -323,50 +360,40 @@
       z-index: 1;
     }
 
-    .bento-card:hover {
-      box-shadow: var(--shadow-lg);
-    }
+    .bento-card:hover { box-shadow: var(--shadow-lg); }
+    .bento-card:hover::before, .bento-card:hover::after { opacity: 1; }
+    .bento-card > * { position: relative; z-index: 2; }
 
-    .bento-card:hover::before,
-    .bento-card:hover::after {
-      opacity: 1;
-    }
-
-    .bento-card > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* HERO */
+    /* HERO: Editorial Split + Live 3D Architectural WebGL Twin */
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.98fr;
-      gap: 2.35rem;
+      grid-template-columns: 1.04fr 1.06fr;
+      gap: 2.25rem;
       align-items: center;
-      margin-bottom: 5rem;
+      margin-bottom: 4.5rem;
     }
 
     .status-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1.35rem;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.88rem;
+      gap: 0.48rem;
+      padding: 0.36rem 0.85rem;
       border-radius: 999px;
       border: 1px solid rgba(5, 150, 105, 0.24);
       background: var(--emerald-soft);
       color: var(--emerald);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .radar-dot {
@@ -375,6 +402,7 @@
       height: 8px;
       border-radius: 50%;
       background: #10b981;
+      flex-shrink: 0;
     }
 
     .radar-dot::after {
@@ -388,250 +416,269 @@
 
     @keyframes radarPing {
       0% { transform: scale(0.7); opacity: 0.95; }
-      100% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.15); opacity: 0; }
     }
 
-    .clock-pill {
+    .meta-pill {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 0.36rem 0.75rem;
+      padding: 0.34rem 0.72rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: var(--shadow-sm);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-xs);
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.85rem, 6vw, 4.4rem);
+      font-size: clamp(2.8rem, 5.4vw, 4.35rem);
       font-weight: 800;
-      line-height: 1.04;
-      letter-spacing: -0.04em;
+      line-height: 1.03;
+      letter-spacing: -0.042em;
       color: var(--ink);
     }
 
-    .hero-title .accent-word {
-      background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+    .hero-title .grad {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 60%, #0ea5e9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero-role {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       font-family: var(--font-mono);
-      font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+      font-size: clamp(0.92rem, 1.5vw, 1.06rem);
       font-weight: 600;
       color: var(--blue);
-      min-height: 1.7rem;
+      min-height: 1.65rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .role-cursor {
-      display: inline-block;
       width: 8px;
-      height: 1.1em;
+      height: 1.08em;
       background: var(--indigo);
       border-radius: 2px;
       animation: blink 1s steps(1) infinite;
     }
 
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
+    @keyframes blink { 50% { opacity: 0; } }
 
     .hero-bio {
-      margin-top: 1.1rem;
+      margin-top: 1.05rem;
       color: var(--ink-2);
-      font-size: 1.02rem;
-      max-width: 550px;
+      font-size: 1rem;
+      max-width: 530px;
       line-height: 1.72;
     }
 
-    .hero-bio strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.68rem;
-      margin-top: 1.85rem;
+      gap: 0.65rem;
+      margin-top: 1.65rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.18rem;
+      gap: 0.48rem;
+      padding: 0.68rem 1.15rem;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       border: 1px solid rgba(15, 23, 42, 0.11);
       background: #ffffff;
       color: var(--ink);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+      will-change: transform;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
       border-color: rgba(37, 99, 235, 0.35);
-      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.18);
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 10px 26px -8px rgba(37, 99, 235, 0.55);
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.55);
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
-      border-color: transparent;
-      box-shadow: 0 14px 32px -8px rgba(37, 99, 235, 0.68);
+      box-shadow: 0 16px 34px -8px rgba(37, 99, 235, 0.7);
     }
 
-    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    .kbd-hint {
-      margin-top: 1.3rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.79rem;
-      color: var(--muted);
+    .hero-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.7rem;
+      max-width: 520px;
     }
 
-    kbd {
+    .proof-box {
+      padding: 0.7rem 0.82rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .proof-val {
       font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .proof-lbl {
       font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-      border: 1px solid rgba(15, 23, 42, 0.15);
-      background: #ffffff;
-      color: var(--ink-2);
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
-    /* Daylight Warp-Style Interactive Developer Console */
-    .terminal-card {
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow: 0 24px 60px -22px rgba(15, 23, 42, 0.16), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+    /* Interactive 3D WebGL Studio Stage */
+    .studio-stage {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 244, 255, 0.9) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 28px 65px -24px rgba(37, 99, 235, 0.2), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
       overflow: hidden;
-      backdrop-filter: blur(20px);
+      height: 445px;
+      display: flex;
+      flex-direction: column;
     }
 
-    .term-header {
+    .stage-topbar {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.95rem;
+      right: 0.95rem;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.78rem 1.05rem;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
+      gap: 0.5rem;
+      pointer-events: none;
     }
 
-    .term-dots {
-      display: flex;
+    .stage-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
       gap: 0.42rem;
-    }
-
-    .term-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .term-dots span:nth-child(1) { background: #f43f5e; }
-    .term-dots span:nth-child(2) { background: #f59e0b; }
-    .term-dots span:nth-child(3) { background: #10b981; }
-
-    .term-title {
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      backdrop-filter: blur(10px);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .term-body {
-      padding: 1.05rem 1.15rem;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      line-height: 1.68;
-      height: 288px;
-      overflow-y: auto;
+      font-size: 0.68rem;
+      font-weight: 700;
       color: var(--ink-2);
-      background: #ffffff;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(15, 23, 42, 0.15) transparent;
+      box-shadow: var(--shadow-xs);
     }
 
-    .term-line { margin-bottom: 0.35rem; white-space: pre-wrap; word-break: break-word; }
-    .t-prompt { color: var(--emerald); font-weight: 700; }
-    .t-cmd { color: var(--ink); font-weight: 700; }
-    .t-blue { color: var(--blue); font-weight: 600; }
-    .t-amber { color: var(--amber); font-weight: 600; }
-    .t-indigo { color: var(--indigo); font-weight: 600; }
-    .t-muted { color: var(--muted); }
+    #hero-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
 
-    .term-input-row {
+    #hero-3d-canvas:active { cursor: grabbing; }
+
+    /* Floating Layer Legend inside 3D Stage */
+    .stage-legend {
+      position: absolute;
+      left: 0.95rem;
+      bottom: 3.65rem;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      pointer-events: none;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .legend-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+    }
+
+    .stage-controls {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.95rem;
+      right: 0.95rem;
+      z-index: 5;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.15rem;
-      border-top: 1px solid var(--border);
-      background: #f8fafc;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .term-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .term-input::placeholder { color: #94a3b8; }
-
-    .term-chips {
-      display: flex;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.4rem;
-      padding: 0.6rem 1.05rem 0.85rem;
-      background: #f8fafc;
-      border-top: 1px solid rgba(15, 23, 42, 0.05);
     }
 
-    .term-chip {
+    .stage-btn-group {
+      display: flex;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }
+
+    .stage-btn {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--blue);
-      padding: 0.25rem 0.6rem;
-      border-radius: 7px;
-      background: #ffffff;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      transition: all 0.16s ease;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.38rem 0.72rem;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      color: var(--ink);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s var(--ease);
     }
 
-    .term-chip:hover {
-      background: var(--blue-soft);
+    .stage-btn:hover {
       border-color: var(--blue);
+      color: var(--blue);
       transform: translateY(-1px);
+    }
+
+    .stage-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
     }
 
     /* Section Headers */
@@ -641,51 +688,49 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.65rem;
     }
 
     .section-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
       color: var(--blue);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .section-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    /* Currently Building — Shimmering Conic Border Beam on Pure White */
+    /* Currently Building — Shimmering Conic Beam */
     .beam-wrapper {
       position: relative;
-      border-radius: 22px;
+      border-radius: 23px;
       padding: 2px;
       background: conic-gradient(
         from var(--angle),
         rgba(37, 99, 235, 0.14) 0deg,
         #2563eb 60deg,
-        #6366f1 115deg,
-        #10b981 170deg,
-        rgba(37, 99, 235, 0.14) 235deg,
+        #6366f1 120deg,
+        #10b981 175deg,
+        rgba(37, 99, 235, 0.14) 240deg,
         rgba(37, 99, 235, 0.14) 360deg
       );
       animation: rotateBeam 7s linear infinite;
-      box-shadow: 0 20px 50px -24px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 22px 50px -24px rgba(37, 99, 235, 0.24);
     }
 
-    @keyframes rotateBeam {
-      to { --angle: 360deg; }
-    }
+    @keyframes rotateBeam { to { --angle: 360deg; } }
 
     .now-inner {
-      border-radius: 20px;
+      border-radius: 21px;
       background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
       padding: 1.85rem 2rem;
       display: grid;
@@ -694,17 +739,16 @@
       align-items: center;
     }
 
-    /* High-Contrast Daylight Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
-      padding: 0.24rem 0.66rem;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.03em;
     }
 
     .b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37, 99, 235, 0.22); }
@@ -716,7 +760,7 @@
     .stage-track {
       display: flex;
       flex-direction: column;
-      gap: 0.68rem;
+      gap: 0.65rem;
       padding: 1.05rem 1.2rem;
       border-radius: 14px;
       background: #f8fafc;
@@ -728,7 +772,7 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
 
     .stage-bar {
@@ -746,52 +790,48 @@
       animation: pulseWidth 3s ease-in-out infinite alternate;
     }
 
-    @keyframes pulseWidth {
-      from { width: 42%; }
-      to { width: 56%; }
-    }
+    @keyframes pulseWidth { from { width: 42%; } to { width: 58%; } }
 
     /* Filter Segmented Control */
     .filter-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem;
-      padding: 0.32rem;
+      gap: 0.28rem;
+      padding: 0.3rem;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .filter-tab {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.4rem 0.82rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.38rem 0.8rem;
       border-radius: 9px;
       color: var(--muted);
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .filter-tab:hover { color: var(--ink); }
     .filter-tab.active {
       background: var(--ink);
       color: #ffffff;
-      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35);
     }
 
-    /* Interactive Bento Projects Grid */
+    /* Interactive Bento Lab Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 1.3rem;
+      gap: 1.35rem;
     }
 
     .span-12 { grid-column: span 12; }
     .span-6 { grid-column: span 6; }
 
     .project-card {
-      padding: 1.7rem;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -801,8 +841,8 @@
 
     .project-split {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 1.7rem;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 1.75rem;
       align-items: stretch;
     }
 
@@ -811,8 +851,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 0.75rem;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
     }
 
     .project-title {
@@ -825,20 +865,20 @@
 
     .project-desc {
       color: var(--ink-2);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       line-height: 1.66;
-      margin-top: 0.55rem;
+      margin-top: 0.5rem;
     }
 
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-top: 1.2rem;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
     }
 
     .mini-stat {
-      padding: 0.68rem 0.8rem;
+      padding: 0.65rem 0.78rem;
       border-radius: 12px;
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -847,13 +887,13 @@
     .mini-stat strong {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--ink);
     }
 
     .mini-stat span {
       display: block;
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       color: var(--muted);
       margin-top: 0.1rem;
     }
@@ -861,17 +901,17 @@
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.38rem;
+      gap: 0.36rem;
     }
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--ink-2);
       background: #f1f5f9;
       border: 1px solid rgba(15, 23, 42, 0.07);
-      padding: 0.24rem 0.56rem;
+      padding: 0.22rem 0.54rem;
       border-radius: 7px;
     }
 
@@ -888,11 +928,11 @@
     .link-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.28rem;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      padding: 0.34rem 0.72rem;
+      padding: 0.32rem 0.7rem;
       border-radius: 8px;
       background: var(--blue-soft);
       border: 1px solid rgba(37, 99, 235, 0.22);
@@ -908,16 +948,16 @@
 
     .xray-btn {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink);
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.36rem 0.76rem;
+      padding: 0.36rem 0.78rem;
       border-radius: 9px;
       background: #f8fafc;
-      border: 1px solid rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.11);
       transition: all 0.2s ease;
     }
 
@@ -927,155 +967,213 @@
       color: #ffffff;
     }
 
-    /* Live Interactive Daylight Demo Panels Inside Cards */
-    .demo-panel {
-      border-radius: 15px;
+    /* INTERACTIVE LIVE LAB WORKBENCHES INSIDE CARDS */
+    .lab-panel {
+      border-radius: 16px;
       background: #f8fafc;
       border: 1px solid rgba(15, 23, 42, 0.09);
       padding: 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
-    .demo-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .demo-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    /* ParkPulse Daylight Parking Bay Matrix */
-    .bay-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.48rem;
-    }
-
-    .bay-cell {
-      padding: 0.56rem 0.4rem;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 700;
-      text-align: center;
-      transition: all 0.22s var(--ease-out);
-      cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .bay-cell:hover { transform: translateY(-2px) scale(1.03); }
-    .bay-open { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
-    .bay-occupied { background: #eef2ff; border-color: #c7d2fe; color: #4338ca; }
-    .bay-reserved { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
-    .bay-locked { background: #fef3c7; border-color: #f59e0b; color: #b45309; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
-
-    .bay-sub { display: block; font-size: 0.56rem; font-weight: 600; opacity: 0.85; margin-top: 0.14rem; }
-
-    /* RetireRight Interactive Monte Carlo Widget */
-    .mc-chart-box {
-      position: relative;
-      height: 124px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 10px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      padding: 0.35rem;
-    }
-
-    .mc-controls {
+    .lab-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .shock-toggle {
+    .lab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.3rem 0.68rem;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #ffffff;
+      border: 1px solid var(--blue);
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.5);
+      transition: all 0.16s ease;
+    }
+
+    .lab-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .lab-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .lab-btn-outline {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
       padding: 0.28rem 0.62rem;
       border-radius: 7px;
-      border: 1px solid rgba(15, 23, 42, 0.13);
       background: #ffffff;
       color: var(--ink-2);
-      transition: all 0.18s ease;
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      transition: all 0.16s ease;
     }
 
-    .shock-toggle:hover {
-      border-color: rgba(15, 23, 42, 0.3);
+    .lab-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .lab-btn-outline.on { background: var(--rose-soft); border-color: #fb7185; color: var(--rose); }
+
+    /* 1. ParkPulse 10-Thread Concurrency Race Matrix */
+    .thread-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.42rem;
     }
 
-    .shock-toggle.on {
-      background: var(--rose-soft);
-      border-color: #fb7185;
-      color: var(--rose);
-    }
-
-    /* ProCMS Mini Editor Widget */
-    .editor-blocks {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .ed-block {
+    .thread-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.5rem 0.72rem;
+      gap: 0.45rem;
+      padding: 0.36rem 0.55rem;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .thread-bar-bg {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .thread-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 0.35s var(--ease), background 0.2s ease;
+    }
+
+    .thread-code {
+      font-weight: 700;
+      min-width: 54px;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .thread-row.win { border-color: #6ee7b7; background: #ecfdf5; }
+    .thread-row.win .thread-bar { background: #059669; }
+    .thread-row.win .thread-code { color: #059669; }
+
+    .thread-row.conflict { border-color: #fecdd3; background: #fff1f2; }
+    .thread-row.conflict .thread-bar { background: #e11d48; }
+    .thread-row.conflict .thread-code { color: #e11d48; }
+
+    .sql-trace {
+      padding: 0.55rem 0.72rem;
       border-radius: 9px;
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       color: var(--ink-2);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      line-height: 1.5;
+      min-height: 44px;
     }
 
-    .ed-block.highlight {
-      border-color: rgba(37, 99, 235, 0.35);
-      background: #eff6ff;
+    /* 2. RetireRight Real Box-Muller Monte Carlo Chart */
+    .mc-canvas-wrap {
+      background: #ffffff;
+      border-radius: 11px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0.45rem;
+      height: 146px;
+      position: relative;
+    }
+
+    .mc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+    }
+
+    .mc-metric {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 8px;
+      padding: 0.42rem 0.55rem;
+    }
+
+    .mc-metric span { display: block; font-size: 0.6rem; color: var(--muted); }
+    .mc-metric strong { font-size: 0.76rem; color: var(--ink); }
+
+    /* 3. ProCMS Live Editable Block Canvas & Real PDF Compiler */
+    .procms-surface {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 11px;
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .procms-h1 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--ink);
+      outline: none;
+      border-bottom: 1px dashed rgba(37, 99, 235, 0.25);
+      padding-bottom: 0.25rem;
     }
 
-    /* DrainSafe Sensor Telemetry Panel */
+    .procms-body {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      outline: none;
+      line-height: 1.55;
+      min-height: 62px;
+    }
+
+    .procms-h1:focus, .procms-body:focus {
+      background: #f8fbff;
+      border-radius: 4px;
+    }
+
+    /* 4. DrainSafe Animated Pipe Cross-Section & Sensor Array */
+    .drain-viz-box {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0.55rem;
+      overflow: hidden;
+    }
+
     .sensor-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.58rem;
+      gap: 0.5rem;
     }
 
     .sensor-gauge {
-      padding: 0.72rem;
-      border-radius: 11px;
+      padding: 0.62rem;
+      border-radius: 10px;
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
       font-family: var(--font-mono);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .sensor-val {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--emerald);
-      margin-top: 0.2rem;
+      margin-top: 0.16rem;
       transition: color 0.25s ease;
     }
 
@@ -1085,7 +1183,7 @@
       height: 5px;
       border-radius: 999px;
       background: #e2e8f0;
-      margin-top: 0.45rem;
+      margin-top: 0.4rem;
       overflow: hidden;
     }
 
@@ -1093,7 +1191,7 @@
       height: 100%;
       border-radius: 999px;
       background: #10b981;
-      transition: width 0.5s var(--ease-out), background 0.3s ease;
+      transition: width 0.5s var(--ease), background 0.3s ease;
     }
 
     .sensor-bar-fill.warn { background: #e11d48; }
@@ -1109,7 +1207,7 @@
 
     .marquee-track {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.72rem;
       width: max-content;
       padding: 0.35rem 0;
       animation: marqueeLeft 32s linear infinite;
@@ -1117,53 +1215,33 @@
 
     .marquee-track.reverse {
       animation: marqueeRight 36s linear infinite;
-      margin-top: 0.45rem;
+      margin-top: 0.4rem;
     }
 
-    .marquee-shell:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes marqueeLeft {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    @keyframes marqueeRight {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
-    }
+    .marquee-shell:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marqueeRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
     .marquee-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.52rem;
-      padding: 0.58rem 1.05rem;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
       border-radius: 12px;
       background: #ffffff;
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
       font-family: var(--font-mono);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink-2);
       white-space: nowrap;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: all 0.2s ease;
     }
 
-    .marquee-pill:hover {
-      border-color: var(--blue);
-      color: var(--ink);
-      transform: translateY(-1px);
-    }
+    .marquee-pill:hover { border-color: var(--blue); color: var(--ink); transform: translateY(-1px); }
+    .mp-dot { width: 7px; height: 7px; border-radius: 50%; }
 
-    .mp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
-    /* Stack Pillars */
     .stack-pillars {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1171,15 +1249,76 @@
     }
 
     .pillar-card { padding: 1.3rem; }
-
     .pillar-title {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--blue);
       margin-bottom: 0.85rem;
+    }
+
+    /* Interactive Terminal Section (Compact Studio CLI) */
+    .cli-card {
+      padding: 0;
+    }
+
+    .cli-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.15rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cli-dots { display: flex; gap: 0.4rem; }
+    .cli-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .cli-dots span:nth-child(1) { background: #f43f5e; }
+    .cli-dots span:nth-child(2) { background: #f59e0b; }
+    .cli-dots span:nth-child(3) { background: #10b981; }
+
+    .cli-body {
+      padding: 1rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.68;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #ffffff;
+      color: var(--ink-2);
+    }
+
+    .cli-line { margin-bottom: 0.32rem; white-space: pre-wrap; }
+    .cli-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.2rem;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+    }
+
+    .cli-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: var(--ink);
+    }
+
+    .cli-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem 0.85rem;
+      background: #f8fafc;
+      border-top: 1px solid rgba(15, 23, 42, 0.05);
     }
 
     /* Milestones Grid */
@@ -1221,7 +1360,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Conditional Certificates Grid */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1240,7 +1378,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 2.25rem;
+      padding-top: 2.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1261,22 +1399,19 @@
 
     .footer-right a:hover { color: var(--blue); }
 
-    /* Slide-Over Architecture X-Ray Drawer (Daylight Glass) */
+    /* Slide-Over Architecture X-Ray Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(15, 23, 42, 0.36);
+      background: rgba(15, 23, 42, 0.34);
       backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
 
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .drawer-panel {
       position: fixed;
@@ -1292,12 +1427,10 @@
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.36s var(--ease-out);
+      transition: transform 0.36s var(--ease);
     }
 
-    .drawer-backdrop.open .drawer-panel {
-      transform: translateX(0);
-    }
+    .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
 
     .drawer-head {
       padding: 1.4rem 1.6rem;
@@ -1319,12 +1452,11 @@
 
     .drawer-tab {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 0.4rem 0.8rem;
       border-radius: 9px;
       color: var(--muted);
-      transition: all 0.15s ease;
     }
 
     .drawer-tab.active {
@@ -1333,11 +1465,7 @@
       border: 1px solid rgba(37, 99, 235, 0.24);
     }
 
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.55rem 1.6rem;
-    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1.55rem 1.6rem; }
 
     .arch-box {
       background: #f8fafc;
@@ -1345,22 +1473,17 @@
       border-radius: 13px;
       padding: 1.05rem 1.15rem;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1.64;
       color: var(--ink);
       overflow-x: auto;
       white-space: pre;
     }
 
-    .spec-list {
-      list-style: none;
-      display: grid;
-      gap: 0.75rem;
-    }
-
+    .spec-list { list-style: none; display: grid; gap: 0.75rem; }
     .spec-list li {
       position: relative;
-      padding: 0.9rem 1.05rem 0.9rem 2.15rem;
+      padding: 0.88rem 1.05rem 0.88rem 2.1rem;
       border-radius: 12px;
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -1368,12 +1491,11 @@
       color: var(--ink-2);
       line-height: 1.6;
     }
-
     .spec-list li::before {
       content: "→";
       position: absolute;
       left: 0.85rem;
-      top: 0.9rem;
+      top: 0.88rem;
       color: var(--blue);
       font-family: var(--font-mono);
       font-weight: 700;
@@ -1390,7 +1512,7 @@
       background: #f8fafc;
     }
 
-    /* Command Palette (Ctrl+K / Cmd+K) — Crisp Daylight Modal */
+    /* Command Palette */
     .cmd-backdrop {
       position: fixed;
       inset: 0;
@@ -1413,7 +1535,7 @@
       border: 1px solid rgba(15, 23, 42, 0.12);
       box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.25);
       overflow: hidden;
-      animation: cmdPop 0.16s var(--ease-out);
+      animation: cmdPop 0.16s var(--ease);
     }
 
     @keyframes cmdPop {
@@ -1429,20 +1551,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .cmd-search {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-
-    .cmd-results {
-      max-height: 320px;
-      overflow-y: auto;
-      padding: 0.45rem;
-    }
+    .cmd-search { flex: 1; border: none; outline: none; font-size: 0.92rem; color: var(--ink); }
+    .cmd-results { max-height: 320px; overflow-y: auto; padding: 0.45rem; }
 
     .cmd-item {
       width: 100%;
@@ -1455,19 +1565,20 @@
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--ink-2);
-      transition: background 0.12s ease;
     }
 
-    .cmd-item:hover, .cmd-item.selected {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
+    .cmd-item:hover, .cmd-item.selected { background: var(--blue-soft); color: var(--blue); }
+    .cmd-item-tag { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; color: var(--muted); }
 
-    .cmd-item-tag {
+    kbd {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      color: var(--muted);
+      padding: 0.14rem 0.42rem;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+      color: var(--ink-2);
     }
 
     /* Toast */
@@ -1487,38 +1598,40 @@
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
-      transition: all 0.22s var(--ease-out);
+      transition: all 0.22s var(--ease);
     }
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .hero-grid, .now-inner, .project-split { grid-template-columns: 1fr; }
       .span-6 { grid-column: span 12; }
       .stack-pillars { grid-template-columns: repeat(2, 1fr); }
       .milestones-grid { grid-template-columns: 1fr; }
+      .studio-stage { height: 390px; }
     }
 
     @media (max-width: 640px) {
-      .nav-link.hide-sm { display: none; }
-      .stack-pillars, .cert-grid, .mini-stats, .sensor-grid { grid-template-columns: 1fr; }
-      .bay-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-link.hide-sm, .hide-sm { display: none; }
+      .stack-pillars, .cert-grid, .mini-stats, .sensor-grid, .thread-list, .hero-proof-strip { grid-template-columns: 1fr; }
       .now-inner { padding: 1.35rem; }
-      .container { padding-top: 5.75rem; }
+      .container { padding-top: 5.6rem; }
+      .stage-legend { display: none; }
     }
   </style>
 </head>
 <body>
   <div id="scroll-progress"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="aurora-wrap" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+
+  <!-- Live CAD Telemetry HUD (visible in Blueprint Mode) -->
+  <div id="cad-hud" aria-live="polite">
+    <span>CAD BLUEPRINT</span>
+    <span id="cad-fps">60 FPS</span>
+    <span id="cad-vp">1440×900</span>
+    <span id="cad-xy">X:0 Y:0</span>
   </div>
 
-  <!-- Floating Frosted-White Pill Navigation -->
+  <!-- Floating Daylight Glass Dock -->
   <nav class="nav-shell" aria-label="Primary Navigation">
     <div class="nav-pill">
       <a href="#" class="nav-brand">
@@ -1527,19 +1640,25 @@
       </a>
       <span class="nav-divider"></span>
       <a href="#now" class="nav-link hide-sm">Now</a>
-      <a href="#projects" class="nav-link">Work</a>
+      <a href="#projects" class="nav-link">Labs</a>
       <a href="#stack" class="nav-link hide-sm">Stack</a>
-      <a href="#milestones" class="nav-link">Milestones</a>
+      <a href="#milestones" class="nav-link hide-sm">Milestones</a>
       <span id="nav-resume-slot"></span>
       <span class="nav-divider"></span>
-      <button type="button" class="cmd-trigger" id="open-cmd-btn" title="Open Command Palette">
+      <button type="button" class="pill-toggle" id="cad-toggle-btn" title="Toggle Architectural CAD Blueprint Mode">
+        <span>CAD</span>
+      </button>
+      <button type="button" class="pill-toggle hide-sm" id="sfx-toggle-btn" title="Toggle Subtle Tactile Audio">
+        <span>SFX: OFF</span>
+      </button>
+      <button type="button" class="cmd-trigger" id="open-cmd-btn" title="Command Palette (Ctrl+K)">
         <span>⌘K</span>
       </button>
     </div>
   </nav>
 
   <main class="container">
-    <!-- HERO -->
+    <!-- HERO: Studio Typography + Real Interactive 3D WebGL Architecture Stack -->
     <header class="hero-grid">
       <div class="reveal in-view">
         <div class="status-row">
@@ -1547,11 +1666,11 @@
             <span class="radar-dot"></span>
             <span>Open to SWE Internships & Hackathon Teams</span>
           </span>
-          <span class="clock-pill" id="blr-clock">BLR · IST</span>
+          <span class="meta-pill" id="blr-clock">BLR · IST</span>
         </div>
 
         <h1 class="hero-title">
-          Bajrangi <span class="accent-word">Bhatt</span>
+          Bajrangi <span class="grad">Bhatt</span>
         </h1>
 
         <div class="hero-role" aria-live="polite">
@@ -1560,26 +1679,26 @@
         </div>
 
         <p class="hero-bio">
-          Engineering <strong>ACID-safe web backends</strong>, <strong>3D real-time cloud platforms</strong>, and <strong>embedded hardware prototypes</strong>. Pursuing B.E. in Computer Science & Engineering at DSATM, Bengaluru.
+          Engineering <strong>ACID-safe backends</strong>, <strong>3D real-time cloud twins</strong>, and <strong>embedded sensor hardware</strong>. B.E. CSE undergraduate at DSATM, Bengaluru—every card below runs a live interactive slice of the real system.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://parkpulse.software" target="_blank" rel="noopener">
+          <a class="btn btn-primary magnetic" href="https://parkpulse.software" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>ParkPulse Live ↗</span>
           </a>
 
-          <a class="btn" href="https://github.com/takkutiwari32" target="_blank" rel="noopener">
+          <a class="btn magnetic" href="https://github.com/takkutiwari32" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             <span>GitHub</span>
           </a>
 
-          <a class="btn" href="https://www.linkedin.com/in/bajrangi-bhatt-ab103a434" target="_blank" rel="noopener">
+          <a class="btn magnetic" href="https://www.linkedin.com/in/bajrangi-bhatt-ab103a434" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             <span>LinkedIn</span>
           </a>
 
-          <button type="button" class="btn" id="copy-email-btn">
+          <button type="button" class="btn magnetic" id="copy-email-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>Copy Email</span>
           </button>
@@ -1587,61 +1706,68 @@
           <span id="hero-resume-slot"></span>
         </div>
 
-        <div class="kbd-hint">
-          <span>Tip: Press</span>
-          <kbd>Ctrl</kbd> + <kbd>K</kbd>
-          <span>for instant navigation, or run commands on the right →</span>
+        <div class="hero-proof-strip">
+          <div class="proof-box">
+            <div class="proof-val" id="gh-repos-val">Production</div>
+            <div class="proof-lbl" id="gh-repos-lbl">Live Cloud Systems</div>
+          </div>
+          <div class="proof-box">
+            <div class="proof-val">1st Prize</div>
+            <div class="proof-lbl">DrainSafe IoT Award</div>
+          </div>
+          <div class="proof-box">
+            <div class="proof-val">4 Live Labs</div>
+            <div class="proof-lbl">Interactive Below ↓</div>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Daylight Developer Console -->
-      <div class="terminal-card reveal in-view" style="transition-delay: 100ms;">
-        <div class="term-header">
-          <div class="term-dots"><span></span><span></span><span></span></div>
-          <div class="term-title">bajrangi@bengaluru: ~/portfolio</div>
-          <span class="badge b-emerald" style="font-size: 0.62rem; padding: 0.14rem 0.48rem;">INTERACTIVE</span>
+      <!-- Real-Time Interactive 3D WebGL Systems Stack -->
+      <div class="studio-stage reveal in-view" style="transition-delay: 90ms;">
+        <span class="cad-tag">WEBGL // THREE.JS 4-TIER TWIN</span>
+        <div class="stage-topbar">
+          <span class="stage-chip">
+            <span class="radar-dot" style="width:6px;height:6px;"></span>
+            <span>LIVE 3D STACK · DRAG TO ORBIT</span>
+          </span>
+          <span class="stage-chip" id="stage-telemetry">PACKETS: IDLE</span>
         </div>
 
-        <div class="term-body" id="term-output" aria-live="polite"></div>
+        <canvas id="hero-3d-canvas" aria-label="Interactive 3D Multi-Layer Software & Hardware Architecture"></canvas>
 
-        <form class="term-input-row" id="term-form">
-          <span class="t-prompt">❯</span>
-          <input
-            type="text"
-            id="term-input"
-            class="term-input"
-            placeholder="Type 'help', 'parkpulse', 'stack', 'contact'..."
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="Interactive portfolio terminal input"
-          />
-        </form>
+        <div class="stage-legend">
+          <div class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>L4 · React / Three.js 3D</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>L3 · Spring Boot / STOMP WS</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>L2 · MySQL / TiDB ACID Locks</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span>L1 · Docker / Azure / ESP32</div>
+        </div>
 
-        <div class="term-chips">
-          <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
-          <button type="button" class="term-chip" data-cmd="parkpulse">parkpulse</button>
-          <button type="button" class="term-chip" data-cmd="retireright">retireright</button>
-          <button type="button" class="term-chip" data-cmd="drainsafe">drainsafe</button>
-          <button type="button" class="term-chip" data-cmd="contact">contact</button>
+        <div class="stage-controls">
+          <div class="stage-btn-group">
+            <button type="button" class="stage-btn" id="btn-3d-explode">Explode Layers</button>
+            <button type="button" class="stage-btn" id="btn-3d-burst">⚡ Fire Traffic Burst</button>
+          </div>
+          <button type="button" class="stage-btn" id="btn-3d-wire">Wireframe</button>
         </div>
       </div>
     </header>
 
-    <!-- CURRENTLY WORKING ON: Shimmering Beam Spotlight -->
+    <!-- 01 / CURRENTLY BUILDING -->
     <section id="now" class="reveal">
       <div class="section-header">
         <div>
           <div class="section-eyebrow">01 / Active Workbench</div>
           <h2 class="section-heading">Currently Building</h2>
         </div>
-        <span class="mono" style="font-size: 0.76rem; color: var(--muted);">Dec 2026 · Active Sprint</span>
+        <span class="mono" style="font-size: 0.75rem; color: var(--muted);">Dec 2026 · Active Sprint</span>
       </div>
 
       <div class="beam-wrapper">
         <div class="now-inner">
+          <span class="cad-tag">SPRINT // ACTIVE</span>
           <div>
-            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-              <h3 class="display" style="font-size: 1.6rem; font-weight: 800; color: var(--ink);">AskBuild</h3>
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.6rem;">
+              <h3 class="display" style="font-size: 1.62rem; font-weight: 800; color: var(--ink);">AskBuild</h3>
               <span class="badge b-blue"><span class="radar-dot" style="width:6px;height:6px;background:var(--blue);"></span> PROTOTYPING</span>
             </div>
             <p style="color: var(--ink-2); font-size: 0.96rem; line-height: 1.7; margin-bottom: 1.15rem;">
@@ -1670,22 +1796,22 @@
             <button
               type="button"
               class="btn"
-              style="width: 100%; justify-content: center; margin-top: 0.35rem; font-size: 0.78rem; padding: 0.56rem;"
+              style="width: 100%; justify-content: center; margin-top: 0.3rem; font-size: 0.78rem; padding: 0.56rem;"
               onclick="copyEmailAddress()"
             >
-              <span>Want to collaborate? Copy my email ↗</span>
+              <span>Want to build together? Copy email ↗</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED ENGINEERING WORK -->
+    <!-- 02 / INTERACTIVE ENGINEERING LABS (REAL EXECUTABLE DEMOS) -->
     <section id="projects" class="reveal">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">02 / Interactive Engineering Showcase</div>
-          <h2 class="section-heading">Selected Systems & Builds</h2>
+          <div class="section-eyebrow">02 / Proof Over Claims — Live Interactive Labs</div>
+          <h2 class="section-heading">Systems You Can Test Right Here</h2>
         </div>
 
         <div class="filter-group" role="tablist" aria-label="Filter projects">
@@ -1697,34 +1823,25 @@
       </div>
 
       <div class="bento-grid">
-        <!-- 1. PARKPULSE -->
-        <article
-          class="bento-card project-card span-12 tilt-card"
-          data-category="cloud"
-          data-project="parkpulse"
-        >
+        <!-- 1. PARKPULSE: Live 10-Thread Concurrency Stress Simulator -->
+        <article class="bento-card project-card span-12" data-category="cloud" data-project="parkpulse">
+          <span class="cad-tag">LAB-01 // ACID CONCURRENCY</span>
           <div class="project-split">
             <div style="display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div class="project-meta-top">
-                  <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
                     <span class="badge b-emerald">LIVE PRODUCTION</span>
                     <span class="badge b-muted">SOLO END-TO-END</span>
                   </div>
-                  <a
-                    class="link-chip"
-                    href="https://parkpulse.software"
-                    target="_blank"
-                    rel="noopener"
-                    onclick="event.stopPropagation()"
-                  >
+                  <a class="link-chip" href="https://parkpulse.software" target="_blank" rel="noopener" onclick="event.stopPropagation()">
                     parkpulse.software ↗
                   </a>
                 </div>
 
                 <h3 class="project-title">ParkPulse — Smart Parking & 3D Gate OS</h3>
                 <p class="project-desc">
-                  Multi-tenant parking management platform featuring ACID row-locked bay allocation, live STOMP WebSockets, a Three.js 3D multi-floor digital twin, and self-hosted Docker/Caddy CI/CD on Azure.
+                  Multi-tenant smart parking platform with ACID row-locked bay allocation, STOMP WebSockets, a Three.js 3D multi-floor digital twin, and self-hosted Docker/Caddy CI/CD on Azure.
                 </p>
 
                 <div class="mini-stats">
@@ -1734,7 +1851,7 @@
                   </div>
                   <div class="mini-stat">
                     <strong>10-Thread</strong>
-                    <span>ACID Lock Proof</span>
+                    <span>Testcontainers Proof</span>
                   </div>
                   <div class="mini-stat">
                     <strong>AES-256</strong>
@@ -1743,7 +1860,7 @@
                 </div>
               </div>
 
-              <div class="card-actions-bar" style="margin-top: 1.2rem;">
+              <div class="card-actions-bar" style="margin-top: 1.25rem;">
                 <div class="tags">
                   <span class="tag">Spring Boot 3</span>
                   <span class="tag">React & Three.js</span>
@@ -1755,29 +1872,25 @@
               </div>
             </div>
 
-            <!-- Live Interactive Parking Bay Matrix -->
-            <div class="demo-panel" onclick="event.stopPropagation()">
-              <div class="demo-head">
-                <span class="demo-live"><span class="radar-dot" style="width:6px;height:6px;"></span> STOMP /ws LIVE</span>
-                <span id="pp-lock-readout">LOCK: PESSIMISTIC_WRITE</span>
+            <!-- Interactive 10-Thread PESSIMISTIC_WRITE Race Test -->
+            <div class="lab-panel" onclick="event.stopPropagation()">
+              <div class="lab-head">
+                <span style="color: var(--ink);">RACE SIMULATOR · TARGET BAY <code style="color:var(--blue);">EV-01</code></span>
+                <button type="button" class="lab-btn" id="run-race-btn">▶ Fire 10 Threads</button>
               </div>
 
-              <div class="bay-grid" id="pp-bay-grid"></div>
+              <div class="thread-list" id="thread-list"></div>
 
-              <div class="demo-head" style="border-top: 1px solid var(--border); padding-top: 0.65rem;">
-                <span>Click any bay to test row lock</span>
-                <span class="mono" style="color: var(--blue);" id="pp-occ-count">Occupancy: 58%</span>
+              <div class="sql-trace" id="sql-trace">
+                <span style="color: var(--blue); font-weight: 700;">READY:</span> Click <strong>Fire 10 Threads</strong> to replicate <code>ParkPulseIntegrationTest</code> (JPA <code>PESSIMISTIC_WRITE</code> lock → exactly 1 winner, 9 HTTP 409 conflicts).
               </div>
             </div>
           </div>
         </article>
 
-        <!-- 2. RETIRERIGHT -->
-        <article
-          class="bento-card project-card span-6 tilt-card"
-          data-category="systems"
-          data-project="retireright"
-        >
+        <!-- 2. RETIRERIGHT: Real Box-Muller NumPy-Equivalent Monte Carlo Simulator -->
+        <article class="bento-card project-card span-6" data-category="systems" data-project="retireright">
+          <span class="cad-tag">LAB-02 // MONTE CARLO N=200</span>
           <div>
             <div class="project-meta-top">
               <span class="badge b-blue">ANVATION 2026 · 24H</span>
@@ -1789,41 +1902,42 @@
 
             <h3 class="project-title">RetireRight</h3>
             <p class="project-desc">
-              Vectorized NumPy Monte Carlo retirement engine with live S&P 500 volatility ingestion (2.0s timeout fallback) modeling P10/P50/P90 trajectories under real financial shocks.
+              Stochastic Monte Carlo retirement engine with live S&P 500 volatility ingestion (2.0s timeout fallback). Run a real 200-path simulation right here and toggle macro shocks:
             </p>
           </div>
 
-          <!-- Live Interactive Monte Carlo Chart -->
-          <div class="demo-panel" onclick="event.stopPropagation()">
-            <div class="demo-head">
-              <span style="color: var(--blue); font-weight: 700;">MONTE CARLO · N=200</span>
-              <span id="mc-survival" style="color: var(--emerald); font-weight: 700;">Survival: 94.5%</span>
+          <div class="lab-panel" onclick="event.stopPropagation()">
+            <div class="lab-head">
+              <span style="color: var(--blue);">LIVE GAUSSIAN ENGINE · N=200</span>
+              <button type="button" class="lab-btn" id="mc-rerun-btn">↻ Re-Run 200 Paths</button>
             </div>
 
-            <div class="mc-chart-box">
-              <svg id="mc-svg" viewBox="0 0 360 115" width="100%" height="100%" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="mcFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
-                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="30" x2="360" y2="30" stroke="rgba(15,23,42,0.08)" stroke-dasharray="4 4"/>
-                <line x1="0" y1="65" x2="360" y2="65" stroke="rgba(15,23,42,0.08)" stroke-dasharray="4 4"/>
-                <line x1="0" y1="100" x2="360" y2="100" stroke="rgba(15,23,42,0.12)"/>
-                <path id="mc-band" fill="url(#mcFill)"/>
-                <path id="mc-p90" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
-                <path id="mc-p50" fill="none" stroke="#2563eb" stroke-width="2.6"/>
-                <path id="mc-p10" fill="none" stroke="#e11d48" stroke-width="2"/>
-              </svg>
+            <div class="mc-canvas-wrap">
+              <canvas id="mc-canvas" style="width:100%;height:100%;display:block;"></canvas>
             </div>
 
-            <div class="mc-controls">
-              <div style="display: flex; gap: 0.38rem; flex-wrap: wrap;">
-                <button type="button" class="shock-toggle" id="toggle-inf">+4% Inflation</button>
-                <button type="button" class="shock-toggle" id="toggle-med">Medical Shock</button>
+            <div class="mc-metrics">
+              <div class="mc-metric">
+                <span>SURVIVAL RATE</span>
+                <strong id="mc-surv-val" style="color:var(--emerald);">--%</strong>
               </div>
-              <span class="mono" style="font-size: 0.66rem; color: var(--muted);">P90 / P50 / P10</span>
+              <div class="mc-metric">
+                <span>MEDIAN AT 60</span>
+                <strong id="mc-p50-val">$--</strong>
+              </div>
+              <div class="mc-metric">
+                <span>STATUS</span>
+                <strong id="mc-status-val">Surplus</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.35rem;">
+              <div style="display:flex;gap:0.32rem;flex-wrap:wrap;">
+                <button type="button" class="lab-btn-outline" id="shk-inf">+4% Inflation</button>
+                <button type="button" class="lab-btn-outline" id="shk-med">Medical -$45k</button>
+                <button type="button" class="lab-btn-outline" id="shk-car">Career Gap</button>
+              </div>
+              <span class="mono" style="font-size:0.62rem;color:var(--muted);">P90 / P50 / P10</span>
             </div>
           </div>
 
@@ -1838,12 +1952,9 @@
           </div>
         </article>
 
-        <!-- 3. PROCMS -->
-        <article
-          class="bento-card project-card span-6 tilt-card"
-          data-category="systems"
-          data-project="procms"
-        >
+        <!-- 3. PROCMS: Live Editable Block Surface + Real Binary PDF 1.4 Compiler -->
+        <article class="bento-card project-card span-6" data-category="systems" data-project="procms">
+          <span class="cad-tag">LAB-03 // CLIENT PDF COMPILER</span>
           <div>
             <div class="project-meta-top">
               <span class="badge b-muted">ANDROID & DESKTOP</span>
@@ -1852,35 +1963,28 @@
 
             <h3 class="project-title">ProCMS</h3>
             <p class="project-desc">
-              Cross-platform block-based rich-text & PDF workspace built in Android Studio and Electron, powered by a custom client-side PDF editing and offline saving engine.
+              Cross-platform rich-text & PDF workspace built in Android Studio and Electron with a custom client-side PDF engine. Edit the document below and compile a real downloadable PDF on-device:
             </p>
           </div>
 
-          <!-- Interactive Mini Document Compiler -->
-          <div class="demo-panel" onclick="event.stopPropagation()">
-            <div class="demo-head">
-              <span style="color: var(--indigo); font-weight: 700;">CUSTOM PDF ENGINE</span>
-              <span id="pdf-status" style="color: var(--emerald); font-weight: 700;">READY · OFFLINE</span>
+          <div class="lab-panel" onclick="event.stopPropagation()">
+            <div class="lab-head">
+              <span style="color: var(--indigo);">LIVE EDITOR → BINARY PDF 1.4</span>
+              <span id="pdf-byte-info" style="color: var(--emerald);">EDITABLE CANVAS</span>
             </div>
 
-            <div class="editor-blocks">
-              <div class="ed-block highlight">
-                <span><strong style="color:var(--blue);">H1</strong> Architecture_Spec.pdf</span>
-                <span style="color: var(--muted); font-size: 0.64rem;">block_01</span>
+            <div class="procms-surface">
+              <div class="procms-h1" id="procms-title" contenteditable="true" spellcheck="false">
+                Architecture Note — Bajrangi Bhatt
               </div>
-              <div class="ed-block">
-                <span><strong style="color:var(--indigo);">¶</strong> Client-side PDF layer serializer</span>
-                <span style="color: var(--muted); font-size: 0.64rem;">block_02</span>
-              </div>
-              <div class="ed-block">
-                <span><strong style="color:var(--emerald);">✓</strong> Android local filesystem write</span>
-                <span style="color: var(--muted); font-size: 0.64rem;">block_03</span>
+              <div class="procms-body" id="procms-body" contenteditable="true" spellcheck="false">
+                Type anything here! Clicking Compile PDF serializes these blocks into a valid PDF 1.4 binary with exact xref byte offsets—100% offline in your browser, zero server round-trip.
               </div>
             </div>
 
-            <div class="mc-controls">
-              <span class="mono" style="font-size: 0.66rem; color: var(--muted);">Editor.js → Binary PDF Stream</span>
-              <button type="button" class="term-chip" id="compile-pdf-btn">▶ Test Export</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;">
+              <span class="mono" style="font-size:0.65rem;color:var(--muted);" id="procms-stats">0 words · client-side</span>
+              <button type="button" class="lab-btn" id="download-pdf-btn">⬇ Compile & Download Real PDF</button>
             </div>
           </div>
 
@@ -1895,25 +1999,22 @@
           </div>
         </article>
 
-        <!-- 4. DRAINSAFE -->
-        <article
-          class="bento-card project-card span-12 tilt-card"
-          data-category="hardware"
-          data-project="drainsafe"
-        >
+        <!-- 4. DRAINSAFE: 1st Prize Animated Pipe Cross-Section & ESP32 Sensor Node -->
+        <article class="bento-card project-card span-12" data-category="hardware" data-project="drainsafe">
+          <span class="cad-tag">LAB-04 // ESP32 TELEMETRY</span>
           <div class="project-split">
             <div style="display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div class="project-meta-top">
-                  <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
                     <span class="badge b-amber">★ 1ST PRIZE WINNER</span>
                     <span class="badge b-muted">IDT PROJECT COMPETITION</span>
                   </div>
                 </div>
 
-                <h3 class="project-title">DrainSafe — Flood & Blockage Telemetry Node</h3>
+                <h3 class="project-title">DrainSafe — Urban Flood & Blockage Node</h3>
                 <p class="project-desc">
-                  Award-winning embedded drainage safety prototype fusing MQ-135 toxic gas concentration, water flow rate, and water level sensing to catch urban drain clogs and hazardous gas buildup before flooding strikes.
+                  Award-winning embedded drainage safety prototype fusing MQ-135 toxic gas telemetry, water flow rate, and water level sensing to catch urban drain clogs before flash flooding or gas hazards escalate.
                 </p>
               </div>
 
@@ -1928,36 +2029,64 @@
               </div>
             </div>
 
-            <!-- Live Multi-Sensor Telemetry Console -->
-            <div class="demo-panel" onclick="event.stopPropagation()">
-              <div class="demo-head">
-                <span id="ds-status-label" class="demo-live">● NODE HEALTHY · NORMAL FLOW</span>
-                <button type="button" class="shock-toggle" id="ds-clog-btn">Simulate Clog</button>
+            <!-- Live Animated Pipe Cross-Section + Multi-Sensor Array -->
+            <div class="lab-panel" onclick="event.stopPropagation()">
+              <div class="lab-head">
+                <span id="ds-status-label" style="color: var(--emerald);">● NODE ONLINE · FLOW NOMINAL</span>
+                <button type="button" class="lab-btn-outline" id="ds-clog-btn">Drop Debris Clog</button>
+              </div>
+
+              <div class="drain-viz-box">
+                <svg viewBox="0 0 420 96" width="100%" height="84" aria-label="Animated drainage pipe sensor simulation">
+                  <defs>
+                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.92"/>
+                    </linearGradient>
+                    <linearGradient id="warnGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#e11d48" stop-opacity="0.9"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Storm Pipe Walls -->
+                  <rect x="6" y="18" width="408" height="66" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+                  <!-- Dynamic Water Level Fill -->
+                  <rect id="pipe-water" x="8" y="62" width="404" height="20" rx="6" fill="url(#waterGrad)" style="transition: all 0.6s cubic-bezier(0.16,1,0.3,1);"/>
+                  <!-- Sensor Probes on Pipe Ceiling -->
+                  <rect x="74" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
+                  <text x="88" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">MQ135</text>
+                  <rect x="196" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
+                  <text x="210" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">FLOW</text>
+                  <rect x="318" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
+                  <text x="332" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">LEVEL</text>
+                  <!-- Animated Flow Particles -->
+                  <g id="pipe-particles" fill="#ffffff" opacity="0.9"></g>
+                  <!-- Debris Clog Block (Hidden until simulated) -->
+                  <g id="pipe-debris" opacity="0" style="transition: opacity 0.35s ease;">
+                    <rect x="255" y="42" width="26" height="40" rx="5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+                    <circle cx="264" cy="54" r="5" fill="#78350f"/>
+                    <circle cx="274" cy="68" r="6" fill="#78350f"/>
+                    <text x="268" y="37" text-anchor="middle" fill="#e11d48" font-size="7.5" font-family="monospace" font-weight="800">CLOG</text>
+                  </g>
+                </svg>
               </div>
 
               <div class="sensor-grid">
                 <div class="sensor-gauge">
-                  <div style="font-size: 0.65rem; color: var(--muted); font-weight: 600;">MQ-135 GAS</div>
-                  <div class="sensor-val" id="ds-gas-val">142 ppm</div>
-                  <div class="sensor-bar"><div class="sensor-bar-fill" id="ds-gas-bar" style="width: 24%;"></div></div>
+                  <div style="font-size: 0.63rem; color: var(--muted); font-weight: 700;">MQ-135 GAS</div>
+                  <div class="sensor-val" id="ds-gas-val">138 ppm</div>
+                  <div class="sensor-bar"><div class="sensor-bar-fill" id="ds-gas-bar" style="width: 22%;"></div></div>
                 </div>
-
                 <div class="sensor-gauge">
-                  <div style="font-size: 0.65rem; color: var(--muted); font-weight: 600;">FLOW RATE</div>
-                  <div class="sensor-val" id="ds-flow-val">14.2 L/m</div>
+                  <div style="font-size: 0.63rem; color: var(--muted); font-weight: 700;">FLOW RATE</div>
+                  <div class="sensor-val" id="ds-flow-val">14.1 L/m</div>
                   <div class="sensor-bar"><div class="sensor-bar-fill" id="ds-flow-bar" style="width: 72%;"></div></div>
                 </div>
-
                 <div class="sensor-gauge">
-                  <div style="font-size: 0.65rem; color: var(--muted); font-weight: 600;">WATER LVL</div>
-                  <div class="sensor-val" id="ds-lvl-val">28%</div>
-                  <div class="sensor-bar"><div class="sensor-bar-fill" id="ds-lvl-bar" style="width: 28%;"></div></div>
+                  <div style="font-size: 0.63rem; color: var(--muted); font-weight: 700;">WATER LVL</div>
+                  <div class="sensor-val" id="ds-lvl-val">26%</div>
+                  <div class="sensor-bar"><div class="sensor-bar-fill" id="ds-lvl-bar" style="width: 26%;"></div></div>
                 </div>
-              </div>
-
-              <div class="demo-head" style="border-top: 1px solid var(--border); padding-top: 0.6rem;">
-                <span id="ds-logic-msg">Rule: Flow > 5 L/m & Level < 75% → CLEAR</span>
-                <span style="color: var(--amber); font-weight: 700;">DSATM 1st Place</span>
               </div>
             </div>
           </div>
@@ -1965,7 +2094,7 @@
       </div>
     </section>
 
-    <!-- KINETIC TECH STACK -->
+    <!-- 03 / KINETIC TECH STACK -->
     <section id="stack" class="reveal">
       <div class="section-header">
         <div>
@@ -1984,68 +2113,44 @@
         <div class="bento-card pillar-card">
           <div class="pillar-title">Languages</div>
           <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">Python</span>
-            <span class="tag">C / C++</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Verilog HDL</span>
+            <span class="tag">Java</span><span class="tag">Python</span><span class="tag">C / C++</span>
+            <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Verilog HDL</span>
           </div>
         </div>
-
         <div class="bento-card pillar-card">
           <div class="pillar-title">Backend & Concurrency</div>
           <div class="tags">
-            <span class="tag">Spring Boot 3</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">STOMP WebSockets</span>
-            <span class="tag">Flyway</span>
-            <span class="tag">JWT / RBAC</span>
-            <span class="tag">Bucket4j</span>
-            <span class="tag">Testcontainers</span>
+            <span class="tag">Spring Boot 3</span><span class="tag">FastAPI</span><span class="tag">STOMP WS</span>
+            <span class="tag">Flyway</span><span class="tag">JWT / RBAC</span><span class="tag">Bucket4j</span><span class="tag">Testcontainers</span>
           </div>
         </div>
-
         <div class="bento-card pillar-card">
-          <div class="pillar-title">Frontend & 3D</div>
+          <div class="pillar-title">Frontend, 3D & Mobile</div>
           <div class="tags">
-            <span class="tag">React 18</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">Three.js</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">Android Studio</span>
-            <span class="tag">Capacitor</span>
-            <span class="tag">Electron</span>
+            <span class="tag">React 18</span><span class="tag">Next.js</span><span class="tag">Three.js</span>
+            <span class="tag">Tailwind CSS</span><span class="tag">Android Studio</span><span class="tag">Capacitor</span><span class="tag">Electron</span>
           </div>
         </div>
-
         <div class="bento-card pillar-card">
-          <div class="pillar-title">Infra, Data & IoT</div>
+          <div class="pillar-title">Cloud, Data & IoT</div>
           <div class="tags">
-            <span class="tag">MySQL 8</span>
-            <span class="tag">TiDB Cloud</span>
-            <span class="tag">Supabase</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Caddy & Nginx</span>
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">Azure / Vercel</span>
-            <span class="tag">ESP32</span>
+            <span class="tag">MySQL 8</span><span class="tag">TiDB Cloud</span><span class="tag">Supabase</span>
+            <span class="tag">Docker</span><span class="tag">Caddy & Nginx</span><span class="tag">GitHub Actions</span><span class="tag">Azure / Vercel</span><span class="tag">ESP32</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MILESTONES, EDUCATION & HIDDEN-UNTIL-POPULATED CERTIFICATES -->
+    <!-- 04 / INTERACTIVE DEVELOPER CLI + MILESTONES -->
     <section id="milestones" class="reveal">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">04 / Track Record</div>
+          <div class="section-eyebrow">04 / Track Record & Quick Console</div>
           <h2 class="section-heading">Achievements & Education</h2>
         </div>
       </div>
 
-      <div class="milestones-grid">
+      <div class="milestones-grid" style="margin-bottom: 1.4rem;">
         <div class="bento-card milestone-card">
           <div>
             <span class="badge b-amber">★ 1ST PRIZE</span>
@@ -2080,8 +2185,31 @@
         </div>
       </div>
 
-      <!-- Automatically stays hidden until SITE_CONFIG.certificates has entries -->
-      <div id="certificates-wrapper" hidden style="margin-top: 2.5rem;">
+      <!-- Compact Interactive CLI for Power Users & Recruiters -->
+      <div class="bento-card cli-card">
+        <div class="cli-head">
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <div class="cli-dots"><span></span><span></span><span></span></div>
+            <span class="mono" style="font-size:0.72rem;font-weight:700;color:var(--muted);">bajrangi@bengaluru: ~/quick-cli</span>
+          </div>
+          <span class="badge b-blue">INTERACTIVE SHELL</span>
+        </div>
+        <div class="cli-body" id="cli-out"></div>
+        <form class="cli-input-row" id="cli-form">
+          <span style="color:var(--emerald);font-weight:800;">❯</span>
+          <input type="text" id="cli-input" class="cli-input" placeholder="Try 'help', 'whoami', 'parkpulse', 'blueprint', 'contact'..." autocomplete="off" spellcheck="false" />
+        </form>
+        <div class="cli-chips">
+          <button type="button" class="lab-btn-outline" data-cmd="whoami">whoami</button>
+          <button type="button" class="lab-btn-outline" data-cmd="parkpulse">xray parkpulse</button>
+          <button type="button" class="lab-btn-outline" data-cmd="blueprint">toggle blueprint</button>
+          <button type="button" class="lab-btn-outline" data-cmd="burst">3d traffic burst</button>
+          <button type="button" class="lab-btn-outline" data-cmd="contact">contact</button>
+        </div>
+      </div>
+
+      <!-- Hidden-Until-Populated Certificates Container -->
+      <div id="certificates-wrapper" hidden style="margin-top: 2.25rem;">
         <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Verified Credentials</div>
         <div class="cert-grid" id="certificates-grid"></div>
       </div>
@@ -2106,24 +2234,21 @@
     <aside class="drawer-panel" onclick="event.stopPropagation()">
       <div class="drawer-head">
         <div>
-          <div id="drawer-badges" style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.5rem;"></div>
-          <h3 id="drawer-title" class="display" style="font-size: 1.4rem; font-weight: 800; color: var(--ink);"></h3>
-          <p id="drawer-sub" style="font-size: 0.83rem; color: var(--muted); margin-top: 0.2rem;"></p>
+          <div id="drawer-badges" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.5rem;"></div>
+          <h3 id="drawer-title" class="display" style="font-size:1.4rem;font-weight:800;color:var(--ink);"></h3>
+          <p id="drawer-sub" style="font-size:0.83rem;color:var(--muted);margin-top:0.2rem;"></p>
         </div>
-        <button type="button" class="term-chip" id="drawer-close-btn">ESC ✕</button>
+        <button type="button" class="lab-btn-outline" id="drawer-close-btn">ESC ✕</button>
       </div>
-
       <div class="drawer-tabs" role="tablist">
         <button type="button" class="drawer-tab active" data-dtab="arch">Architecture Flow</button>
         <button type="button" class="drawer-tab" data-dtab="specs">Solved Constraints</button>
         <button type="button" class="drawer-tab" data-dtab="stack">Stack & Links</button>
       </div>
-
       <div class="drawer-body" id="drawer-content"></div>
-
       <div class="drawer-foot">
-        <span class="mono" style="font-size: 0.72rem; color: var(--muted); font-weight: 600;">SYSTEM X-RAY · BAJRANGI.ME</span>
-        <div id="drawer-links" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+        <span class="mono" style="font-size:0.72rem;color:var(--muted);font-weight:600;">SYSTEM X-RAY · BAJRANGI.ME</span>
+        <div id="drawer-links" style="display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
       </div>
     </aside>
   </div>
@@ -2132,14 +2257,8 @@
   <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
     <div class="cmd-box" onclick="event.stopPropagation()">
       <div class="cmd-search-row">
-        <span class="mono" style="color: var(--blue); font-weight: 700;">❯</span>
-        <input
-          type="text"
-          id="cmd-input"
-          class="cmd-search"
-          placeholder="Jump to project, copy email, open links..."
-          autocomplete="off"
-        />
+        <span class="mono" style="color:var(--blue);font-weight:700;">❯</span>
+        <input type="text" id="cmd-input" class="cmd-search" placeholder="Jump to lab, run simulation, toggle CAD mode..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" id="cmd-results"></div>
@@ -2148,12 +2267,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- MAIN APPLICATION ENGINE -->
   <script>
     /**
      * =========================================================================
      * HIDDEN-UNTIL-POPULATED SITE CONFIGURATION
      * Leave resumeUrl, cgpa, and certificates empty until ready.
-     * Nothing renders publicly until you populate them and push.
+     * Nothing renders publicly until you add entries here and push.
      * =========================================================================
      */
     const SITE_CONFIG = {
@@ -2182,16 +2302,14 @@
                                    [MySQL 8 / TiDB Cloud]                  [Cashfree / BYO UPI]
                                   (34 Flyway SQL Migrations)               (AES-256-GCM Vault)`,
         bullets: [
-          "Eliminated double-booking race conditions on physical bays using JPA PESSIMISTIC_WRITE locks and idempotency keys—verified via 10-thread Testcontainers stress tests (1 winner HTTP 201, 9 conflicts HTTP 409).",
+          "Eliminated double-booking race conditions on physical bays using JPA PESSIMISTIC_WRITE locks and idempotency keys—proven via 10-thread Testcontainers stress tests (1 winner HTTP 201, 9 conflicts HTTP 409).",
           "Built TiDbLockSqlInspector (Hibernate StatementInspector) to sanitize MySQL 'FOR UPDATE OF alias' SQL clauses for seamless TiDB Cloud execution.",
           "Engineered real-time STOMP WebSocket channels (/ws) streaming live bay state transitions, operator-guard dispatch comms, and tenant-scoped Hibernate SQL logs.",
-          "Signed gate QR tokens with HMAC-SHA256 (QrTokenSigner) and encrypted per-tenant payment gateway credentials at rest with AES-256-GCM.",
+          "Signed gate QR tokens with HMAC-SHA256 (QrTokenSigner) and encrypted per-tenant payment gateway credentials at rest using AES-256-GCM.",
           "Built automated self-hosted GitHub Actions CI/CD that rebuilds Docker containers on Azure VM and probes /v3/api-docs before completing deployment."
         ],
         tags: ["Java", "Spring Boot 3", "React 18", "Three.js", "MySQL 8", "TiDB Cloud", "Flyway", "STOMP WS", "Bucket4j", "Docker", "Caddy", "GitHub Actions", "Azure"],
-        links: [
-          { label: "Open parkpulse.software ↗", url: "https://parkpulse.software", primary: true }
-        ]
+        links: [{ label: "Open parkpulse.software ↗", url: "https://parkpulse.software", primary: true }]
       },
       retireright: {
         title: "RetireRight",
@@ -2218,9 +2336,9 @@
                ▼
 [P10 / P50 / P90 + 25x Gap & Depletion Age]`,
         bullets: [
-          "Wrapped live S&P 500 (^GSPC) return and volatility pulls in a ThreadPoolExecutor with a strict 2.0-second timeout so unstable hackathon Wi-Fi seamlessly falls back to calibrated baselines.",
-          "Vectorized 200 stochastic multi-decade wealth trajectories in NumPy to return P10 (pessimistic), P50 (median), and P90 (optimistic) percentiles with survival rate and depletion age.",
-          "Modeled real-life financial stressors: +4% inflation surges, career interruption gaps (ages 40–41), and $45k acute medical shocks (age 48) with dynamic equity/bond glide paths."
+          "Wrapped live S&P 500 (^GSPC) return and volatility pulls in a ThreadPoolExecutor with a strict 2.0-second timeout so unstable hackathon Wi-Fi cleanly falls back to calibrated baselines.",
+          "Vectorized 200 stochastic multi-decade wealth trajectories in NumPy to compute P10 (pessimistic), P50 (median), and P90 (optimistic) percentiles with survival probability and depletion age.",
+          "Modeled +4% inflation surges, career interruption gaps (ages 40–41), and $45k acute medical shocks (age 48) with dynamic equity/bond glide-path allocation."
         ],
         tags: ["Python", "FastAPI", "NumPy", "yfinance", "Monte Carlo", "Render"],
         links: [
@@ -2231,28 +2349,24 @@
       procms: {
         title: "ProCMS",
         subtitle: "Cross-Platform Block & PDF Document Editor (Android & Desktop)",
-        badges: [
-          { text: "ANDROID & DESKTOP", cls: "b-muted" }
-        ],
+        badges: [{ text: "ANDROID & DESKTOP", cls: "b-muted" }],
         arch:
 `[Editor.js Structured Block Canvas]
                  │
                  ▼
   [Custom PDF Editing & Saving Engine]
-    (Client-Side Layout & Export)
+    (Client-Side Layout & Binary Stream)
                  │
       ┌──────────┴──────────┐
       ▼                     ▼
 [Android Studio /      [Electron Desktop
  Capacitor APK]         Packaging]`,
         bullets: [
-          "Built a custom client-side PDF editing and saving engine capable of modifying, compiling, and persisting documents offline without remote server round-trips.",
-          "Packaged a unified block-based writing workflow across Android (Android Studio / Capacitor) and desktop (Electron)."
+          "Engineered a custom client-side PDF editing and saving engine capable of modifying, serializing, and persisting documents completely offline with zero server round-trips.",
+          "Unified block-based editing across Android (Android Studio / Capacitor) and desktop (Electron)."
         ],
         tags: ["JavaScript", "Editor.js", "Android Studio", "Capacitor", "Electron", "PDF Engine"],
-        links: [
-          { label: "GitHub Repo ↗", url: "https://github.com/takkutiwari32/text-editor", primary: true }
-        ]
+        links: [{ label: "GitHub Repo ↗", url: "https://github.com/takkutiwari32/text-editor", primary: true }]
       },
       drainsafe: {
         title: "DrainSafe",
@@ -2268,22 +2382,54 @@
                                                                       ▼
                                                      [Early Flood & Toxic Gas Alerts]`,
         bullets: [
-          "Correlated water level rise against flow-rate drop to separate harmless rainwater runoff from physical drainage blockages before urban surface flooding occurs.",
-          "Monitored hazardous sewer gas accumulation via MQ-135 telemetry for civic maintenance safety.",
-          "Won 1st Prize at DSATM's Inter-Class IDT Project Competition."
+          "Correlated rising water levels against falling flow velocity to distinguish normal storm runoff from physical drainage blockages before surface flooding begins.",
+          "Tracked hazardous sewer gas buildup via MQ-135 sensor telemetry for civic maintenance safety.",
+          "Awarded 1st Prize at DSATM's Inter-Class IDT Project Competition."
         ],
         tags: ["ESP32", "Embedded C++", "MQ-135", "Water Flow Sensor", "Water Level Sensor"],
         links: []
       }
     };
 
+    /* 0. Optional Web Audio Tactile Sound Engine (Off by Default) */
+    let sfxEnabled = false;
+    let audioCtx = null;
+
+    function playTone(freq = 640, dur = 0.045, type = "sine", vol = 0.05) {
+      if (!sfxEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    const sfxBtn = document.getElementById("sfx-toggle-btn");
+    sfxBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.classList.toggle("active", sfxEnabled);
+      sfxBtn.innerHTML = `<span>SFX: ${sfxEnabled ? "ON" : "OFF"}</span>`;
+      if (sfxEnabled) playTone(880, 0.08, "triangle", 0.06);
+    });
+
     /* 1. Hydrate Hidden-Until-Populated Config */
     (function hydrateConfig() {
       if (SITE_CONFIG.resumeUrl.trim()) {
         document.getElementById("nav-resume-slot").innerHTML =
-          `<a href="${SITE_CONFIG.resumeUrl}" target="_blank" rel="noopener" class="nav-link" style="color:var(--blue);font-weight:600;">Resume ↗</a>`;
+          `<a href="${SITE_CONFIG.resumeUrl}" target="_blank" rel="noopener" class="nav-link" style="color:var(--blue);">Resume ↗</a>`;
         document.getElementById("hero-resume-slot").innerHTML =
-          `<a class="btn" href="${SITE_CONFIG.resumeUrl}" target="_blank" rel="noopener"><span>Resume PDF ↗</span></a>`;
+          `<a class="btn magnetic" href="${SITE_CONFIG.resumeUrl}" target="_blank" rel="noopener"><span>Resume PDF ↗</span></a>`;
       }
       if (SITE_CONFIG.cgpa.trim()) {
         document.getElementById("education-foot").textContent =
@@ -2304,15 +2450,23 @@
       }
     })();
 
-    /* 2. Live Bengaluru Clock & Scroll Progress */
+    /* 2. Silent Live GitHub Profile Hydration */
+    fetch("https://api.github.com/users/takkutiwari32")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data.public_repos === "number") {
+          document.getElementById("gh-repos-val").textContent = `${data.public_repos} Public Repos`;
+          document.getElementById("gh-repos-lbl").textContent = "Live @takkutiwari32";
+        }
+      })
+      .catch(() => {});
+
+    /* 3. Live Bengaluru Clock, Scroll Progress & CAD HUD Telemetry */
     function updateClock() {
       try {
         const t = new Intl.DateTimeFormat("en-IN", {
           timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
         }).format(new Date());
         document.getElementById("blr-clock").textContent = `BLR · ${t} IST`;
       } catch {}
@@ -2322,310 +2476,402 @@
 
     window.addEventListener("scroll", () => {
       const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       document.getElementById("scroll-progress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
     }, { passive: true });
 
-    /* 3. Interactive Daylight Constellation Canvas */
-    (function initCanvas() {
-      const canvas = document.getElementById("bg-canvas");
-      const ctx = canvas.getContext("2d");
-      let w, h, particles = [];
-      const mouse = { x: -999, y: -999 };
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.min(58, Math.floor((w * h) / 24000));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.32,
-          r: Math.random() * 1.6 + 0.9
-        }));
+    function updateViewportHud() {
+      document.getElementById("cad-vp").textContent = `${window.innerWidth}×${window.innerHeight}`;
+    }
+    updateViewportHud();
+    window.addEventListener("resize", updateViewportHud);
+    window.addEventListener("mousemove", e => {
+      if (document.body.classList.contains("blueprint-mode")) {
+        document.getElementById("cad-xy").textContent = `X:${e.clientX} Y:${e.clientY}`;
       }
+    }, { passive: true });
 
-      window.addEventListener("resize", resize);
-      window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-      resize();
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (!prefersReduced) {
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < 0 || p.x > w) p.vx *= -1;
-            if (p.y < 0 || p.y > h) p.vy *= -1;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
-          ctx.fill();
-
-          const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-          if (dm < 165) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - dm / 165) * 0.28})`;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const q = particles[j];
-            const dist = Math.hypot(p.x - q.x, p.y - q.y);
-            if (dist < 120) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 120) * 0.11})`;
-              ctx.lineWidth = 0.65;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
+    let fpsFrames = 0, fpsLast = performance.now();
+    (function measureFps(now) {
+      fpsFrames++;
+      if (now - fpsLast >= 600) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+        document.getElementById("cad-fps").textContent = `${fps} FPS`;
+        fpsFrames = 0;
+        fpsLast = now;
       }
-      draw();
-    })();
+      requestAnimationFrame(measureFps);
+    })(performance.now());
+
+    /* Global Blueprint CAD Toggle */
+    const cadBtn = document.getElementById("cad-toggle-btn");
+    function toggleBlueprintMode(force) {
+      const next = typeof force === "boolean" ? force : !document.body.classList.contains("blueprint-mode");
+      document.body.classList.toggle("blueprint-mode", next);
+      cadBtn.classList.toggle("active", next);
+      window.__HERO_3D__?.setWireframe(next);
+      document.getElementById("btn-3d-wire")?.classList.toggle("active", next);
+      playTone(next ? 740 : 520, 0.06, "sine", 0.05);
+      showToast(next ? "Blueprint CAD Mode Active" : "Studio Daylight Mode Active");
+    }
+    cadBtn.addEventListener("click", () => toggleBlueprintMode());
 
     /* 4. Smooth Typewriter Role Cycler */
     (function initRoleCycler() {
       const roles = [
         "Full-Stack & Systems Developer",
-        "Distributed Backends & Cloud DevOps",
+        "Distributed Backends & Cloud CI/CD",
         "3D Real-Time Web & Embedded Builder"
       ];
       const el = document.getElementById("role-text");
-      let roleIdx = 0;
-      let charIdx = roles[0].length;
-      let deleting = false;
-
+      let roleIdx = 0, charIdx = roles[0].length, deleting = false;
       function step() {
         const current = roles[roleIdx];
         if (!deleting) {
           el.textContent = current.slice(0, charIdx);
-          if (charIdx < current.length) {
-            charIdx++;
-            setTimeout(step, 42);
-          } else {
-            deleting = true;
-            setTimeout(step, 2600);
-          }
+          if (charIdx < current.length) { charIdx++; setTimeout(step, 40); }
+          else { deleting = true; setTimeout(step, 2600); }
         } else {
           el.textContent = current.slice(0, charIdx);
-          if (charIdx > 0) {
-            charIdx--;
-            setTimeout(step, 22);
-          } else {
-            deleting = false;
-            roleIdx = (roleIdx + 1) % roles.length;
-            setTimeout(step, 220);
-          }
+          if (charIdx > 0) { charIdx--; setTimeout(step, 20); }
+          else { deleting = false; roleIdx = (roleIdx + 1) % roles.length; setTimeout(step, 200); }
         }
       }
       setTimeout(() => { deleting = true; step(); }, 2800);
     })();
 
-    /* 5. Interactive Daylight Terminal */
-    const termOut = document.getElementById("term-output");
-    const termInput = document.getElementById("term-input");
-
-    function printTerm(html) {
-      const div = document.createElement("div");
-      div.className = "term-line";
-      div.innerHTML = html;
-      termOut.appendChild(div);
-      termOut.scrollTop = termOut.scrollHeight;
-    }
-
-    function runCommand(raw) {
-      const cmd = raw.trim().toLowerCase();
-      if (!cmd) return;
-      printTerm(`<span class="t-prompt">❯</span> <span class="t-cmd">${raw}</span>`);
-
-      if (cmd === "clear") { termOut.innerHTML = ""; return; }
-
-      const responses = {
-        help:
-`<span class="t-blue">Available commands:</span>
-  whoami       → developer profile & education
-  parkpulse    → open ParkPulse architecture X-Ray
-  retireright  → open RetireRight Monte Carlo specs
-  procms       → open ProCMS PDF engine specs
-  drainsafe    → open DrainSafe (1st Prize) telemetry
-  askbuild     → view active build (AskBuild)
-  stack        → jump to technical capabilities
-  contact      → copy email & display links
-  clear        → clear terminal`,
-        whoami:
-`<span class="t-blue">name:</span>     Bajrangi Bhatt
-<span class="t-blue">degree:</span>   B.E. CSE @ DSATM Bengaluru (2025–2029)
-<span class="t-blue">focus:</span>    Concurrent Backends · Cloud CI/CD · 3D Web · Embedded
-<span class="t-blue">status:</span>   <span class="t-amber">Open to SWE Internships & Hackathon Teams</span>`,
-        askbuild:
-`<span class="t-indigo">[ACTIVE SPRINT] AskBuild (Prototyping)</span>
-Environment where developers meet & fulfill public demands.
-Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
-        contact:
-`<span class="t-blue">email:</span>    bajrangibhatt572@gmail.com (copied!)
-<span class="t-blue">github:</span>   github.com/takkutiwari32
-<span class="t-blue">linkedin:</span> linkedin.com/in/bajrangi-bhatt-ab103a434`
-      };
-
-      if (cmd === "contact") copyEmailAddress();
-
-      if (PROJECTS[cmd]) {
-        printTerm(`<span class="t-indigo">Opening System X-Ray for ${PROJECTS[cmd].title}...</span>`);
-        openXRay(cmd);
-        return;
-      }
-
-      if (cmd === "stack") {
-        printTerm(`<span class="t-blue">Scrolling to Engineering Stack...</span>`);
-        document.getElementById("stack").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-
-      if (responses[cmd]) {
-        printTerm(responses[cmd]);
-      } else {
-        printTerm(`<span style="color:var(--rose);font-weight:600;">command not found:</span> ${cmd}. Type <span class="t-blue">help</span> for options.`);
-      }
-    }
-
-    [
-      `<span class="t-muted"># bajrangi.me interactive console ready</span>`,
-      `<span class="t-prompt">❯</span> <span class="t-cmd">neofetch --dev</span>`,
-      `<span class="t-blue">engineer</span>   Bajrangi Bhatt (B.E. CSE · DSATM Bengaluru)`,
-      `<span class="t-blue">flagship</span>   ParkPulse <span class="t-muted">(Spring Boot + Three.js + Azure CI/CD)</span>`,
-      `<span class="t-blue">awards</span>     <span class="t-amber">★ 1st Prize — DrainSafe Hardware Telemetry</span>`,
-      `<span class="t-blue">building</span>   AskBuild <span class="t-indigo">[Next.js · TypeScript · Supabase]</span>`,
-      `<span class="t-muted">Type 'help' or click any shortcut pill below ↓</span>`
-    ].forEach((line, i) => setTimeout(() => printTerm(line), i * 100));
-
-    document.getElementById("term-form").addEventListener("submit", e => {
-      e.preventDefault();
-      runCommand(termInput.value);
-      termInput.value = "";
-    });
-
-    document.querySelectorAll(".term-chip[data-cmd]").forEach(btn => {
-      btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
-    });
-
-    /* 6. Live Interactive ParkPulse Bay Grid */
-    (function initParkPulseWidget() {
-      const grid = document.getElementById("pp-bay-grid");
-      const occEl = document.getElementById("pp-occ-count");
-      const lockEl = document.getElementById("pp-lock-readout");
-      const states = ["open", "occupied", "reserved"];
-      const bays = [
-        { code: "EV-01", state: "occupied" }, { code: "EV-02", state: "open" },
-        { code: "4W-01", state: "occupied" }, { code: "4W-02", state: "reserved" },
-        { code: "4W-03", state: "open" },     { code: "4W-04", state: "occupied" },
-        { code: "SUV-1", state: "occupied" }, { code: "SUV-2", state: "open" }
-      ];
-
-      function renderBays() {
-        grid.innerHTML = bays.map((b, i) => `
-          <button type="button" class="bay-cell bay-${b.state}" data-idx="${i}">
-            ${b.code}
-            <span class="bay-sub">${b.state.toUpperCase()}</span>
-          </button>`).join("");
-        const used = bays.filter(b => b.state !== "open").length;
-        occEl.textContent = `Occupancy: ${Math.round((used / bays.length) * 100)}%`;
-
-        grid.querySelectorAll(".bay-cell").forEach(el => {
-          el.addEventListener("click", () => {
-            const idx = Number(el.dataset.idx);
-            const prev = bays[idx].state;
-            bays[idx].state = "locked";
-            lockEl.textContent = `TX LOCK → ${bays[idx].code} (201 OK)`;
-            lockEl.style.color = "var(--amber)";
-            renderBays();
-            setTimeout(() => {
-              bays[idx].state = prev === "open" ? "reserved" : prev === "reserved" ? "occupied" : "open";
-              lockEl.textContent = "LOCK: PESSIMISTIC_WRITE";
-              lockEl.style.color = "";
-              renderBays();
-            }, 650);
-          });
+    /* 5. Magnetic Physics Buttons + Bento Spotlight */
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    if (canHover) {
+      document.querySelectorAll(".magnetic").forEach(btn => {
+        btn.addEventListener("mousemove", e => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
         });
-      }
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+      });
+    }
 
-      renderBays();
-      setInterval(() => {
-        const i = Math.floor(Math.random() * bays.length);
-        if (bays[i].state === "locked") return;
-        bays[i].state = states[Math.floor(Math.random() * states.length)];
-        renderBays();
-      }, 2800);
-    })();
-
-    /* 7. Live Interactive RetireRight Monte Carlo Chart */
-    (function initMonteCarloWidget() {
-      let infShock = false;
-      let medShock = false;
-      const infBtn = document.getElementById("toggle-inf");
-      const medBtn = document.getElementById("toggle-med");
-      const survEl = document.getElementById("mc-survival");
-
-      function buildCurve(points) {
-        return points.map((y, i) => `${i === 0 ? "M" : "L"}${(i / (points.length - 1)) * 360},${y}`).join(" ");
-      }
-
-      function renderMC() {
-        const drop = (infShock ? 18 : 0) + (medShock ? 14 : 0);
-        const p90 = [96, 86, 72, 56, 40, 26, 18 + drop * 0.4, 22 + drop * 0.55, 26 + drop * 0.7];
-        const p50 = [96, 88, 78, 66, 52 + (medShock ? 8 : 0), 42 + drop * 0.5, 48 + drop * 0.75, 58 + drop * 0.85, Math.min(106, 66 + drop)];
-        const p10 = [96, 91, 86, 80, 74 + (medShock ? 10 : 0), 76 + drop * 0.6, Math.min(108, 86 + drop * 0.8), Math.min(109, 95 + drop * 0.8), Math.min(110, 102 + drop * 0.6)];
-
-        document.getElementById("mc-p90").setAttribute("d", buildCurve(p90));
-        document.getElementById("mc-p50").setAttribute("d", buildCurve(p50));
-        document.getElementById("mc-p10").setAttribute("d", buildCurve(p10));
-
-        const revP10 = [...p10].reverse().map((y, i) => `L${(1 - i / (p10.length - 1)) * 360},${y}`).join(" ");
-        document.getElementById("mc-band").setAttribute("d", `${buildCurve(p90)} ${revP10} Z`);
-
-        const rate = 94.5 - (infShock ? 19.5 : 0) - (medShock ? 12.0 : 0);
-        survEl.textContent = `Survival: ${rate.toFixed(1)}%`;
-        survEl.style.color = rate > 80 ? "var(--emerald)" : rate > 68 ? "var(--amber)" : "var(--rose)";
-      }
-
-      infBtn.addEventListener("click", () => { infShock = !infShock; infBtn.classList.toggle("on", infShock); renderMC(); });
-      medBtn.addEventListener("click", () => { medShock = !medShock; medBtn.classList.toggle("on", medShock); renderMC(); });
-      renderMC();
-    })();
-
-    /* 8. Interactive ProCMS PDF Compile Trigger */
-    document.getElementById("compile-pdf-btn").addEventListener("click", () => {
-      const st = document.getElementById("pdf-status");
-      st.textContent = "COMPILING BLOCKS...";
-      st.style.color = "var(--amber)";
-      setTimeout(() => {
-        st.textContent = "PDF SAVED (42ms) ✓";
-        st.style.color = "var(--emerald)";
-        setTimeout(() => { st.textContent = "READY · OFFLINE"; }, 2200);
-      }, 480);
+    document.querySelectorAll(".bento-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
     });
 
-    /* 9. Interactive DrainSafe Hardware Telemetry Simulator */
-    (function initDrainSafeWidget() {
+    /* 6. LAB-01: ParkPulse Real 10-Thread PESSIMISTIC_WRITE Race Simulator */
+    (function initRaceSimulator() {
+      const list = document.getElementById("thread-list");
+      const trace = document.getElementById("sql-trace");
+      const runBtn = document.getElementById("run-race-btn");
+      let running = false;
+
+      function renderIdle() {
+        list.innerHTML = Array.from({ length: 10 }, (_, i) => `
+          <div class="thread-row" id="th-${i}">
+            <span style="font-weight:700;color:var(--ink);">T-${String(i + 1).padStart(2, "0")}</span>
+            <div class="thread-bar-bg"><div class="thread-bar" id="thb-${i}"></div></div>
+            <span class="thread-code" id="thc-${i}">IDLE</span>
+          </div>`).join("");
+      }
+      renderIdle();
+
+      runBtn.addEventListener("click", () => {
+        if (running) return;
+        running = true;
+        runBtn.disabled = true;
+        renderIdle();
+        playTone(680, 0.05, "triangle", 0.05);
+        window.__HERO_3D__?.triggerBurst();
+
+        const winner = Math.floor(Math.random() * 10);
+        trace.innerHTML = `<span style="color:var(--blue);font-weight:700;">SQL:</span> <code>SELECT * FROM physical_bays WHERE bay_code='EV-01' FOR UPDATE;</code> — 10 threads queued on row lock...`;
+
+        for (let i = 0; i < 10; i++) {
+          const delay = i === winner ? 180 : 250 + Math.floor(Math.random() * 420);
+          setTimeout(() => {
+            const bar = document.getElementById(`thb-${i}`);
+            const code = document.getElementById(`thc-${i}`);
+            bar.style.width = "55%";
+            code.textContent = "LOCK?";
+          }, 50 + i * 18);
+
+          setTimeout(() => {
+            const row = document.getElementById(`th-${i}`);
+            const bar = document.getElementById(`thb-${i}`);
+            const code = document.getElementById(`thc-${i}`);
+            bar.style.width = "100%";
+            if (i === winner) {
+              row.classList.add("win");
+              code.textContent = "201 WIN";
+              playTone(920, 0.09, "sine", 0.06);
+            } else {
+              row.classList.add("conflict");
+              code.textContent = "409 ERR";
+            }
+          }, delay);
+        }
+
+        setTimeout(() => {
+          trace.innerHTML = `<span style="color:var(--emerald);font-weight:700;">COMMITTED:</span> Thread <strong>T-${String(winner + 1).padStart(2, "0")}</strong> acquired exclusive row lock (HTTP 201). <strong>9</strong> competing requests cleanly rejected with <code>HTTP 409 Conflict</code> · Zero double-bookings.`;
+          running = false;
+          runBtn.disabled = false;
+        }, 760);
+      });
+    })();
+
+    /* 7. LAB-02: RetireRight Real Box-Muller Monte Carlo Engine (N=200) */
+    (function initRealMonteCarlo() {
+      const canvas = document.getElementById("mc-canvas");
+      const ctx = canvas.getContext("2d");
+      const state = { inf: false, med: false, car: false };
+
+      function randn() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      function percentile(arr, p) {
+        const sorted = [...arr].sort((a, b) => a - b);
+        const idx = Math.floor((p / 100) * (sorted.length - 1));
+        return sorted[idx];
+      }
+
+      function runAndDraw() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const N = 200;
+        const startAge = 30, retireAge = 60, endAge = 85;
+        const years = endAge - startAge;
+        const effInf = 0.025 + (state.inf ? 0.04 : 0);
+        const meanRet = 0.082, vol = 0.13;
+
+        const paths = Array.from({ length: N }, () => {
+          const traj = new Float64Array(years + 1);
+          traj[0] = 50000;
+          for (let t = 0; t < years; t++) {
+            const age = startAge + t;
+            const r = meanRet + vol * randn();
+            if (age < retireAge) {
+              const contrib = (state.car && age >= 40 && age <= 41) ? 0 : 15000;
+              traj[t + 1] = Math.max(0, traj[t] * (1 + r) + contrib);
+            } else {
+              const spend = 30000 * Math.pow(1 + effInf, t);
+              traj[t + 1] = Math.max(0, traj[t] * (1 + r) - spend);
+            }
+            if (state.med && age === 48) {
+              traj[t + 1] = Math.max(0, traj[t + 1] - 45000);
+            }
+          }
+          return traj;
+        });
+
+        const p10 = [], p50 = [], p90 = [];
+        for (let t = 0; t <= years; t++) {
+          const slice = paths.map(p => p[t]);
+          p10.push(percentile(slice, 10));
+          p50.push(percentile(slice, 50));
+          p90.push(percentile(slice, 90));
+        }
+
+        const survivors = paths.filter(p => p[years] > 0).length;
+        const survPct = (survivors / N) * 100;
+        const retIdx = retireAge - startAge;
+        const target = 30000 * Math.pow(1 + effInf, retIdx) * 25;
+        const medAtRetire = p50[retIdx];
+
+        const survEl = document.getElementById("mc-surv-val");
+        survEl.textContent = `${survPct.toFixed(1)}%`;
+        survEl.style.color = survPct >= 80 ? "var(--emerald)" : survPct >= 60 ? "var(--amber)" : "var(--rose)";
+        document.getElementById("mc-p50-val").textContent = `$${(medAtRetire / 1e6).toFixed(2)}M`;
+        const stEl = document.getElementById("mc-status-val");
+        const surplus = medAtRetire >= target;
+        stEl.textContent = surplus ? "Surplus ✓" : "Shortfall !";
+        stEl.style.color = surplus ? "var(--emerald)" : "var(--rose)";
+
+        // Draw smooth fan chart
+        const W = rect.width, H = rect.height, pad = 10;
+        const maxVal = Math.max(...p90, 500000) * 1.05;
+        const gx = i => pad + (i / years) * (W - pad * 2);
+        const gy = v => H - pad - (Math.min(v, maxVal) / maxVal) * (H - pad * 2);
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Subtle horizontal grid
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.06)";
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(f => {
+          const y = pad + f * (H - pad * 2);
+          ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+        });
+
+        // Retire age vertical marker
+        const rx = gx(retIdx);
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.2)";
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(rx, pad); ctx.lineTo(rx, H - pad); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Shaded P10–P90 envelope
+        ctx.beginPath();
+        p90.forEach((v, i) => i === 0 ? ctx.moveTo(gx(i), gy(v)) : ctx.lineTo(gx(i), gy(v)));
+        for (let i = years; i >= 0; i--) ctx.lineTo(gx(i), gy(p10[i]));
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(37, 99, 235, 0.22)");
+        grad.addColorStop(1, "rgba(37, 99, 235, 0.03)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        const drawLine = (arr, color, width, dash = []) => {
+          ctx.beginPath();
+          ctx.setLineDash(dash);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          arr.forEach((v, i) => i === 0 ? ctx.moveTo(gx(i), gy(v)) : ctx.lineTo(gx(i), gy(v)));
+          ctx.stroke();
+          ctx.setLineDash([]);
+        };
+
+        drawLine(p90, "#059669", 1.7, [4, 3]);
+        drawLine(p50, "#2563eb", 2.5);
+        drawLine(p10, "#e11d48", 1.8);
+      }
+
+      [["shk-inf", "inf"], ["shk-med", "med"], ["shk-car", "car"]].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.addEventListener("click", () => {
+          state[key] = !state[key];
+          el.classList.toggle("on", state[key]);
+          playTone(state[key] ? 440 : 620, 0.05, "sine", 0.04);
+          runAndDraw();
+        });
+      });
+
+      document.getElementById("mc-rerun-btn").addEventListener("click", () => {
+        playTone(760, 0.05, "triangle", 0.05);
+        runAndDraw();
+      });
+
+      window.addEventListener("resize", runAndDraw);
+      setTimeout(runAndDraw, 120);
+    })();
+
+    /* 8. LAB-03: ProCMS Live Editable Block Canvas + REAL Client-Side PDF 1.4 Binary Compiler */
+    (function initProCmsPdfEngine() {
+      const titleEl = document.getElementById("procms-title");
+      const bodyEl = document.getElementById("procms-body");
+      const statsEl = document.getElementById("procms-stats");
+      const byteEl = document.getElementById("pdf-byte-info");
+
+      function cleanPdfText(str) {
+        return str.replace(/[^\x20-\x7E]/g, " ").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+      }
+
+      function wrapLines(text, maxChars = 72) {
+        const words = text.trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        for (const w of words) {
+          if ((line + " " + w).trim().length > maxChars) {
+            if (line) lines.push(line);
+            line = w;
+          } else {
+            line = (line + " " + w).trim();
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : ["(Empty document)"];
+      }
+
+      function buildRealPdfBinary(title, body) {
+        const safeTitle = cleanPdfText(title || "ProCMS Document").slice(0, 70);
+        const wrapped = wrapLines(cleanPdfText(body || ""), 74).slice(0, 28);
+
+        let streamOps = `BT\n/F1 18 Tf\n50 755 Td\n(${safeTitle}) Tj\n`;
+        streamOps += `/F1 10 Tf\n0 -20 Td\n(Compiled client-side in-browser by Bajrangi Bhatt's ProCMS Demo · bajrangi.me) Tj\n`;
+        streamOps += `/F1 11 Tf\n0 -28 Td\n`;
+        wrapped.forEach((ln, idx) => {
+          streamOps += `${idx > 0 ? "0 -16 Td\n" : ""}(${ln}) Tj\n`;
+        });
+        streamOps += "ET\n";
+
+        const enc = new TextEncoder();
+        const streamLen = enc.encode(streamOps).length;
+
+        const objects = [
+          "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+          "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+          "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+          "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+          `5 0 obj\n<< /Length ${streamLen} >>\nstream\n${streamOps}endstream\nendobj\n`
+        ];
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (const obj of objects) {
+          offsets.push(enc.encode(pdf).length);
+          pdf += obj;
+        }
+        const xrefStart = enc.encode(pdf).length;
+        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+        return pdf;
+      }
+
+      function updateWordCount() {
+        const text = `${titleEl.innerText} ${bodyEl.innerText}`.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        statsEl.textContent = `${words} words · 100% offline`;
+      }
+
+      titleEl.addEventListener("input", updateWordCount);
+      bodyEl.addEventListener("input", updateWordCount);
+      updateWordCount();
+
+      document.getElementById("download-pdf-btn").addEventListener("click", () => {
+        const t0 = performance.now();
+        const pdfStr = buildRealPdfBinary(titleEl.innerText, bodyEl.innerText);
+        const blob = new Blob([pdfStr], { type: "application/pdf" });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ProCMS_Live_Export_Bajrangi.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        byteEl.textContent = `COMPILED ${blob.size}B IN ${ms}ms ✓`;
+        playTone(840, 0.08, "sine", 0.06);
+        showToast(`Compiled & downloaded real PDF (${blob.size} bytes in ${ms}ms)`);
+      });
+    })();
+
+    /* 9. LAB-04: DrainSafe Animated Pipe Cross-Section & ESP32 Telemetry */
+    (function initDrainSafeLab() {
       let clogged = false;
       const btn = document.getElementById("ds-clog-btn");
       const status = document.getElementById("ds-status-label");
-      const logic = document.getElementById("ds-logic-msg");
+      const water = document.getElementById("pipe-water");
+      const debris = document.getElementById("pipe-debris");
+      const particlesG = document.getElementById("pipe-particles");
+
       const gasVal = document.getElementById("ds-gas-val");
       const flowVal = document.getElementById("ds-flow-val");
       const lvlVal = document.getElementById("ds-lvl-val");
@@ -2633,10 +2879,31 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
       const flowBar = document.getElementById("ds-flow-bar");
       const lvlBar = document.getElementById("ds-lvl-bar");
 
-      function tick() {
-        const gas = clogged ? 640 + Math.floor(Math.random() * 75) : 132 + Math.floor(Math.random() * 24);
-        const flow = clogged ? (0.4 + Math.random() * 0.7).toFixed(1) : (13.2 + Math.random() * 2.2).toFixed(1);
-        const lvl = clogged ? 86 + Math.floor(Math.random() * 10) : 25 + Math.floor(Math.random() * 8);
+      const drops = Array.from({ length: 12 }, (_, i) => ({
+        x: 20 + i * 32,
+        y: 66 + (i % 3) * 4,
+        r: 2 + (i % 2)
+      }));
+
+      function animateDrops() {
+        const speed = clogged ? 0.25 : 2.6;
+        const maxX = clogged ? 248 : 404;
+        let html = "";
+        for (const d of drops) {
+          d.x += speed;
+          if (d.x > maxX) d.x = 14;
+          const yPos = clogged ? 44 + (d.x % 32) : 67 + (d.x % 10);
+          html += `<circle cx="${d.x.toFixed(1)}" cy="${yPos.toFixed(1)}" r="${d.r}"/>`;
+        }
+        particlesG.innerHTML = html;
+        requestAnimationFrame(animateDrops);
+      }
+      animateDrops();
+
+      function tickSensors() {
+        const gas = clogged ? 655 + Math.floor(Math.random() * 65) : 130 + Math.floor(Math.random() * 24);
+        const flow = clogged ? (0.4 + Math.random() * 0.6).toFixed(1) : (13.4 + Math.random() * 2.1).toFixed(1);
+        const lvl = clogged ? 87 + Math.floor(Math.random() * 8) : 24 + Math.floor(Math.random() * 7);
 
         gasVal.textContent = `${gas} ppm`;
         flowVal.textContent = `${flow} L/m`;
@@ -2647,27 +2914,31 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
         lvlBar.style.width = `${lvl}%`;
 
         [gasVal, flowVal, lvlVal, gasBar, flowBar, lvlBar].forEach(el => el.classList.toggle("warn", clogged));
-        status.textContent = clogged ? "▲ ALERT: BLOCKAGE & TOXIC GAS SPIKE" : "● NODE HEALTHY · NORMAL FLOW";
+        water.setAttribute("y", clogged ? "28" : "62");
+        water.setAttribute("height", clogged ? "54" : "20");
+        water.setAttribute("fill", clogged ? "url(#warnGrad)" : "url(#waterGrad)");
+        debris.setAttribute("opacity", clogged ? "1" : "0");
+
+        status.textContent = clogged ? "▲ CRITICAL: BLOCKAGE & TOXIC GAS ALERT" : "● NODE ONLINE · FLOW NOMINAL";
         status.style.color = clogged ? "var(--rose)" : "var(--emerald)";
-        logic.textContent = clogged
-          ? "Trigger: Flow < 2 L/m + Level > 80% → FLOOD ALERT"
-          : "Rule: Flow > 5 L/m & Level < 75% → CLEAR";
       }
 
       btn.addEventListener("click", () => {
         clogged = !clogged;
         btn.classList.toggle("on", clogged);
-        btn.textContent = clogged ? "Clear Blockage" : "Simulate Clog";
-        tick();
+        btn.textContent = clogged ? "Clear Blockage" : "Drop Debris Clog";
+        playTone(clogged ? 320 : 720, 0.08, "sawtooth", 0.04);
+        tickSensors();
       });
-      tick();
-      setInterval(tick, 1800);
+
+      tickSensors();
+      setInterval(tickSensors, 1800);
     })();
 
-    /* 10. Dual-Row Infinite Tech Marquee */
+    /* 10. Dual-Row Kinetic Marquee */
     (function initMarquee() {
       const row1 = [
-        ["Java / Spring Boot 3", "#2563eb"], ["React 18", "#0284c7"], ["Three.js 3D", "#4f46e5"],
+        ["Java / Spring Boot 3", "#2563eb"], ["React 18", "#0284c7"], ["Three.js WebGL", "#4f46e5"],
         ["Next.js", "#0f172a"], ["TypeScript", "#2563eb"], ["Python / FastAPI", "#059669"],
         ["NumPy", "#4f46e5"], ["C / C++", "#d97706"], ["Verilog HDL", "#e11d48"]
       ];
@@ -2683,40 +2954,55 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
       document.getElementById("marquee-row-2").innerHTML = render(row2);
     })();
 
-    /* 11. Spotlight Tracking + Subtle 3D Tilt */
-    const canHover = window.matchMedia("(hover: hover)").matches;
-    document.querySelectorAll(".bento-card").forEach(card => {
-      card.addEventListener("mousemove", e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-        if (canHover && card.classList.contains("tilt-card")) {
-          const rx = ((y / rect.height) - 0.5) * -3;
-          const ry = ((x / rect.width) - 0.5) * 3;
-          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-        }
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
+    /* 11. Interactive Quick CLI */
+    const cliOut = document.getElementById("cli-out");
+    const cliInput = document.getElementById("cli-input");
+    function printCli(html) {
+      const d = document.createElement("div");
+      d.className = "cli-line";
+      d.innerHTML = html;
+      cliOut.appendChild(d);
+      cliOut.scrollTop = cliOut.scrollHeight;
+    }
 
-    /* 12. Scroll Reveal Observer */
+    function runCli(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      playTone(620, 0.04, "sine", 0.04);
+      printCli(`<span style="color:var(--emerald);font-weight:700;">❯</span> <strong style="color:var(--ink);">${raw}</strong>`);
+      if (cmd === "clear") { cliOut.innerHTML = ""; return; }
+      if (cmd === "blueprint") { toggleBlueprintMode(); printCli("Toggled Architectural Blueprint CAD Mode."); return; }
+      if (cmd === "burst") { window.__HERO_3D__?.triggerBurst(); window.scrollTo({ top: 0, behavior: "smooth" }); printCli("Dispatched 3D traffic burst across all 4 layers."); return; }
+      if (cmd === "contact") { copyEmailAddress(); printCli(`<strong style="color:var(--blue);">email:</strong> bajrangibhatt572@gmail.com (copied) · <strong style="color:var(--blue);">github:</strong> @takkutiwari32`); return; }
+      if (PROJECTS[cmd]) { openXRay(cmd); printCli(`Opening Architecture X-Ray for ${PROJECTS[cmd].title}...`); return; }
+      if (cmd === "whoami") {
+        printCli(`<strong style="color:var(--blue);">Bajrangi Bhatt</strong> — B.E. CSE @ DSATM Bengaluru (2025–2029) · Building ParkPulse, AskBuild & DrainSafe (1st Prize).`);
+        return;
+      }
+      if (cmd === "help") {
+        printCli(`Commands: <code>whoami</code> · <code>parkpulse</code> · <code>retireright</code> · <code>procms</code> · <code>drainsafe</code> · <code>blueprint</code> · <code>burst</code> · <code>contact</code> · <code>clear</code>`);
+        return;
+      }
+      printCli(`<span style="color:var(--rose);">Unknown command:</span> ${cmd}. Type <code>help</code>.`);
+    }
+
+    printCli(`<span style="color:var(--muted);"># bajrangi.me interactive shell — type 'help' or click a command chip</span>`);
+    document.getElementById("cli-form").addEventListener("submit", e => {
+      e.preventDefault(); runCli(cliInput.value); cliInput.value = "";
+    });
+    document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => runCli(b.dataset.cmd)));
+
+    /* 12. Scroll Reveal & Category Filter */
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add("in-view"); io.unobserve(entry.target); }
       });
     }, { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-    /* 13. Category Filter */
     document.querySelectorAll(".filter-tab").forEach(tab => {
       tab.addEventListener("click", () => {
+        playTone(600, 0.035, "sine", 0.04);
         document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
         const f = tab.dataset.filter;
@@ -2726,30 +3012,28 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
       });
     });
 
-    /* 14. Slide-Over Architecture X-Ray Drawer */
+    /* 13. Slide-Over Architecture X-Ray Drawer */
     const drawer = document.getElementById("xray-drawer");
-    let activeProjectKey = null;
-    let activeTab = "arch";
+    let activeProjectKey = null, activeTab = "arch";
 
     function renderDrawerTab() {
       const p = PROJECTS[activeProjectKey];
       if (!p) return;
       const body = document.getElementById("drawer-content");
       document.querySelectorAll(".drawer-tab").forEach(t => t.classList.toggle("active", t.dataset.dtab === activeTab));
-
       if (activeTab === "arch") {
         body.innerHTML = `
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--blue);margin-bottom:0.6rem;">DATA FLOW & TOPOLOGY</div>
+          <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--blue);margin-bottom:0.6rem;">DATA FLOW & TOPOLOGY</div>
           <div class="arch-box">${p.arch}</div>
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--muted);margin-top:1.25rem;margin-bottom:0.55rem;">HIGHLIGHTED DECISION</div>
+          <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--muted);margin-top:1.25rem;margin-bottom:0.55rem;">PRIMARY ENGINEERING PROOF</div>
           <ul class="spec-list"><li>${p.bullets[0]}</li></ul>`;
       } else if (activeTab === "specs") {
         body.innerHTML = `<ul class="spec-list">${p.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
       } else {
         body.innerHTML = `
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--blue);margin-bottom:0.7rem;">TECHNOLOGY STACK</div>
-          <div class="tags" style="margin-bottom:1.5rem;">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--blue);margin-bottom:0.7rem;">ACCESS & SOURCE</div>
+          <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--blue);margin-bottom:0.7rem;">TECHNOLOGY STACK</div>
+          <div class="tags" style="margin-bottom:1.4rem;">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="mono" style="font-size:0.73rem;font-weight:700;color:var(--blue);margin-bottom:0.7rem;">LINKS</div>
           <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
             ${p.links.length ? p.links.map(l => `<a class="btn ${l.primary ? "btn-primary" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("") : `<span class="badge b-muted">Hardware Prototype / Private Assets</span>`}
           </div>`;
@@ -2768,6 +3052,7 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
       renderDrawerTab();
       drawer.classList.add("open");
       document.body.style.overflow = "hidden";
+      playTone(720, 0.05, "sine", 0.05);
     }
 
     function closeXRay() {
@@ -2775,72 +3060,53 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
       document.body.style.overflow = "";
     }
 
-    document.querySelectorAll(".project-card").forEach(card => {
-      card.addEventListener("click", () => openXRay(card.dataset.project));
-    });
-    document.querySelectorAll(".drawer-tab").forEach(tab => {
-      tab.addEventListener("click", () => { activeTab = tab.dataset.dtab; renderDrawerTab(); });
-    });
+    document.querySelectorAll(".project-card").forEach(c => c.addEventListener("click", () => openXRay(c.dataset.project)));
+    document.querySelectorAll(".drawer-tab").forEach(t => t.addEventListener("click", () => { activeTab = t.dataset.dtab; renderDrawerTab(); }));
     drawer.addEventListener("click", closeXRay);
     document.getElementById("drawer-close-btn").addEventListener("click", closeXRay);
 
-    /* 15. Command Palette (Ctrl+K / Cmd+K) */
+    /* 14. Command Palette */
     const cmdBackdrop = document.getElementById("cmd-palette");
     const cmdInput = document.getElementById("cmd-input");
     const cmdResults = document.getElementById("cmd-results");
     let cmdIdx = 0;
 
     const COMMANDS = [
-      { label: "Inspect ParkPulse Architecture X-Ray", tag: "PROJECT", action: () => openXRay("parkpulse") },
-      { label: "Inspect RetireRight Monte Carlo Specs", tag: "PROJECT", action: () => openXRay("retireright") },
-      { label: "Inspect ProCMS PDF Engine", tag: "PROJECT", action: () => openXRay("procms") },
-      { label: "Inspect DrainSafe (1st Prize Hardware)", tag: "PROJECT", action: () => openXRay("drainsafe") },
+      { label: "Toggle Blueprint CAD Mode", tag: "VISUAL", action: () => toggleBlueprintMode() },
+      { label: "Fire 3D Stack Traffic Burst", tag: "3D LAB", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__HERO_3D__?.triggerBurst(); } },
+      { label: "Run ParkPulse 10-Thread Lock Race", tag: "LIVE LAB", action: () => { document.getElementById("projects").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.getElementById("run-race-btn").click(), 450); } },
+      { label: "Inspect ParkPulse Architecture X-Ray", tag: "X-RAY", action: () => openXRay("parkpulse") },
+      { label: "Inspect RetireRight Monte Carlo Specs", tag: "X-RAY", action: () => openXRay("retireright") },
+      { label: "Inspect ProCMS PDF Engine", tag: "X-RAY", action: () => openXRay("procms") },
+      { label: "Inspect DrainSafe (1st Prize Hardware)", tag: "X-RAY", action: () => openXRay("drainsafe") },
       { label: "Open ParkPulse Live (parkpulse.software)", tag: "EXTERNAL", action: () => window.open("https://parkpulse.software", "_blank") },
       { label: "Open RetireRight Live Demo", tag: "EXTERNAL", action: () => window.open("https://retireright-qw1q.onrender.com/", "_blank") },
-      { label: "Open GitHub Profile (@takkutiwari32)", tag: "EXTERNAL", action: () => window.open("https://github.com/takkutiwari32", "_blank") },
-      { label: "Open LinkedIn Profile", tag: "EXTERNAL", action: () => window.open("https://www.linkedin.com/in/bajrangi-bhatt-ab103a434", "_blank") },
-      { label: "Copy Email (bajrangibhatt572@gmail.com)", tag: "ACTION", action: () => copyEmailAddress() },
-      { label: "Jump to Currently Building (AskBuild)", tag: "SECTION", action: () => document.getElementById("now").scrollIntoView({ behavior: "smooth" }) },
-      { label: "Jump to Engineering Stack", tag: "SECTION", action: () => document.getElementById("stack").scrollIntoView({ behavior: "smooth" }) },
-      { label: "Jump to Achievements & Education", tag: "SECTION", action: () => document.getElementById("milestones").scrollIntoView({ behavior: "smooth" }) }
+      { label: "Open GitHub (@takkutiwari32)", tag: "EXTERNAL", action: () => window.open("https://github.com/takkutiwari32", "_blank") },
+      { label: "Open LinkedIn", tag: "EXTERNAL", action: () => window.open("https://www.linkedin.com/in/bajrangi-bhatt-ab103a434", "_blank") },
+      { label: "Copy Email (bajrangibhatt572@gmail.com)", tag: "ACTION", action: () => copyEmailAddress() }
     ];
 
-    function getFilteredCommands() {
+    function getFiltered() {
       const q = cmdInput.value.trim().toLowerCase();
       return q ? COMMANDS.filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q)) : COMMANDS;
     }
 
     function renderCommands() {
-      const list = getFilteredCommands();
+      const list = getFiltered();
       cmdIdx = Math.min(cmdIdx, Math.max(0, list.length - 1));
       cmdResults.innerHTML = list.length
         ? list.map((c, i) => `
             <button type="button" class="cmd-item ${i === cmdIdx ? "selected" : ""}" data-ci="${i}">
-              <span>${c.label}</span>
-              <span class="cmd-item-tag">${c.tag}</span>
+              <span>${c.label}</span><span class="cmd-item-tag">${c.tag}</span>
             </button>`).join("")
         : `<div class="mono" style="padding:1rem;text-align:center;font-size:0.78rem;color:var(--muted);">No matching commands</div>`;
-
-      cmdResults.querySelectorAll(".cmd-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const item = list[Number(btn.dataset.ci)];
-          closeCmd();
-          item?.action();
-        });
-      });
+      cmdResults.querySelectorAll(".cmd-item").forEach(b => b.addEventListener("click", () => {
+        const item = list[Number(b.dataset.ci)]; closeCmd(); item?.action();
+      }));
     }
 
-    function openCmd() {
-      cmdInput.value = "";
-      cmdIdx = 0;
-      cmdBackdrop.classList.add("open");
-      renderCommands();
-      setTimeout(() => cmdInput.focus(), 20);
-    }
-
-    function closeCmd() {
-      cmdBackdrop.classList.remove("open");
-    }
+    function openCmd() { cmdInput.value = ""; cmdIdx = 0; cmdBackdrop.classList.add("open"); renderCommands(); setTimeout(() => cmdInput.focus(), 20); }
+    function closeCmd() { cmdBackdrop.classList.remove("open"); }
 
     document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
     cmdBackdrop.addEventListener("click", closeCmd);
@@ -2858,31 +3124,294 @@ Stack: Next.js · TypeScript · Tailwind · Supabase · Vercel`,
         return;
       }
       if (cmdBackdrop.classList.contains("open")) {
-        const list = getFilteredCommands();
+        const list = getFiltered();
         if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, list.length); renderCommands(); }
         if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + list.length) % Math.max(1, list.length); renderCommands(); }
         if (e.key === "Enter" && list[cmdIdx]) { e.preventDefault(); const fn = list[cmdIdx].action; closeCmd(); fn(); }
       }
     });
 
-    /* 16. Toast & Clipboard */
+    /* 15. Toast & Clipboard */
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function copyEmailAddress() {
+      playTone(820, 0.06, "sine", 0.05);
       navigator.clipboard?.writeText(SITE_CONFIG.email).then(
         () => showToast(`Copied ${SITE_CONFIG.email}`),
         () => showToast(SITE_CONFIG.email)
       );
     }
-
     document.getElementById("copy-email-btn").addEventListener("click", copyEmailAddress);
+  </script>
+
+  <!-- REAL-TIME 3D WEBGL ARCHITECTURAL STUDIO ENGINE (THREE.JS MODULE) -->
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+    const canvas = document.getElementById("hero-3d-canvas");
+    const telemetryEl = document.getElementById("stage-telemetry");
+    const explodeBtn = document.getElementById("btn-3d-explode");
+    const burstBtn = document.getElementById("btn-3d-burst");
+    const wireBtn = document.getElementById("btn-3d-wire");
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(5.4, 4.35, 6.2);
+    camera.lookAt(0, 0.15, 0);
+
+    // Bright Daylight Architectural Studio Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(6, 11, 7);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.75);
+    rimLight.position.set(-7, 4, -5);
+    scene.add(rimLight);
+
+    // Subtle Architectural Studio Grid Floor
+    const grid = new THREE.GridHelper(11, 22, 0x93c5fd, 0xdbeafe);
+    grid.position.y = -2.05;
+    scene.add(grid);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    const materials = [];
+    let isExploded = false;
+    let isWireframe = false;
+
+    const layersMeta = [
+      { y: -1.15, expY: -1.85, color: 0xf59e0b, slab: 0xfffbeb, accent: 0xd97706, kind: "infra" },
+      { y: -0.35, expY: -0.62, color: 0x10b981, slab: 0xecfdf5, accent: 0x059669, kind: "db" },
+      { y:  0.45, expY:  0.62, color: 0x6366f1, slab: 0xeef2ff, accent: 0x4f46e5, kind: "api" },
+      { y:  1.25, expY:  1.85, color: 0x2563eb, slab: 0xeff6ff, accent: 0x2563eb, kind: "client" }
+    ];
+
+    const layerGroups = [];
+    const animatedNodes = [];
+
+    layersMeta.forEach((cfg, idx) => {
+      const grp = new THREE.Group();
+      grp.position.y = cfg.y;
+
+      // Frosted Ceramic Architectural Slab
+      const slabMat = new THREE.MeshPhysicalMaterial({
+        color: cfg.slab,
+        roughness: 0.22,
+        metalness: 0.05,
+        transmission: 0.18,
+        transparent: true,
+        opacity: 0.92
+      });
+      materials.push(slabMat);
+
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.14, 2.75), slabMat);
+      grp.add(slab);
+
+      // Crisp Accent Edge Wireframe
+      const edgeMat = new THREE.LineBasicMaterial({ color: cfg.accent, transparent: true, opacity: 0.55 });
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), edgeMat);
+      grp.add(edges);
+
+      // Layer-Specific Miniature 3D Systems Components
+      const nodeMat = new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.25, metalness: 0.18 });
+      const softWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.1 });
+      materials.push(nodeMat, softWhiteMat);
+
+      if (cfg.kind === "infra") {
+        // Docker containers + ESP32 sensor board pins
+        for (let x = -0.8; x <= 0.8; x += 0.8) {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.5), x === 0 ? nodeMat : softWhiteMat);
+          box.position.set(x, 0.21, -0.55);
+          grp.add(box);
+        }
+        for (let i = 0; i < 4; i++) {
+          const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.26, 12), nodeMat);
+          pin.position.set(-0.75 + i * 0.5, 0.2, 0.65);
+          grp.add(pin);
+        }
+      } else if (cfg.kind === "db") {
+        // 3 ACID Database Shards (MySQL / TiDB)
+        [-0.75, 0, 0.75].forEach((x, i) => {
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.34, 20), i === 1 ? nodeMat : softWhiteMat);
+          cyl.position.set(x, 0.24, 0);
+          grp.add(cyl);
+          animatedNodes.push({ mesh: cyl, baseY: 0.24, phase: i * 1.4 });
+        });
+      } else if (cfg.kind === "api") {
+        // Central Spring Boot / STOMP Core + 4 Satellite Service Nodes
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), nodeMat);
+        core.position.set(0, 0.32, 0);
+        grp.add(core);
+        animatedNodes.push({ mesh: core, baseY: 0.32, phase: 0.6, spin: true });
+        [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]].forEach(([x, z]) => {
+          const n = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 0.26), softWhiteMat);
+          n.position.set(x, 0.16, z);
+          grp.add(n);
+        });
+      } else {
+        // Top 3D Digital Twin Parking Deck Micro-Model
+        for (let col = -1; col <= 1; col++) {
+          for (let row = -1; row <= 1; row++) {
+            const isHeroCar = (col === 0 && row === 0) || (col === 1 && row === -1);
+            const bay = new THREE.Mesh(
+              new THREE.BoxGeometry(0.55, isHeroCar ? 0.22 : 0.05, 0.36),
+              isHeroCar ? nodeMat : softWhiteMat
+            );
+            bay.position.set(col * 0.76, isHeroCar ? 0.18 : 0.1, row * 0.68);
+            grp.add(bay);
+            if (isHeroCar) animatedNodes.push({ mesh: bay, baseY: 0.18, phase: col + row });
+          }
+        }
+      }
+
+      root.add(grp);
+      layerGroups.push({ group: grp, cfg });
+    });
+
+    // 4 Vertical Inter-Layer Data Conduits
+    const conduitCoords = [[-1.08, -1.08], [1.08, -1.08], [-1.08, 1.08], [1.08, 1.08]];
+    const conduitMat = new THREE.LineDashedMaterial({ color: 0x3b82f6, dashSize: 0.16, gapSize: 0.12, transparent: true, opacity: 0.42 });
+    conduitCoords.forEach(([x, z]) => {
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(x, -1.9, z),
+        new THREE.Vector3(x, 1.9, z)
+      ]);
+      const line = new THREE.Line(geo, conduitMat);
+      line.computeLineDistances();
+      root.add(line);
+    });
+
+    // Live Data Packets Traveling Between Layers
+    const packets = [];
+    const packetGeo = new THREE.SphereGeometry(0.075, 12, 12);
+    const packetColors = [0x2563eb, 0x4f46e5, 0x10b981, 0xf59e0b];
+
+    function spawnPacket(speedMult = 1) {
+      const [cx, cz] = conduitCoords[Math.floor(Math.random() * conduitCoords.length)];
+      const up = Math.random() > 0.45;
+      const mat = new THREE.MeshBasicMaterial({ color: packetColors[Math.floor(Math.random() * packetColors.length)] });
+      const mesh = new THREE.Mesh(packetGeo, mat);
+      mesh.position.set(cx, up ? -1.4 : 1.4, cz);
+      root.add(mesh);
+      packets.push({ mesh, dir: up ? 1 : -1, speed: (1.5 + Math.random() * 1.4) * speedMult });
+    }
+
+    function triggerBurst() {
+      for (let i = 0; i < 16; i++) setTimeout(() => spawnPacket(1.9), i * 35);
+      telemetryEl.textContent = "BURST: 16 PACKETS/S";
+      telemetryEl.style.color = "#2563eb";
+      setTimeout(() => {
+        telemetryEl.textContent = "PACKETS: STREAMING";
+        telemetryEl.style.color = "";
+      }, 1600);
+    }
+
+    setInterval(() => { if (packets.length < 10) spawnPacket(1); }, 550);
+
+    // Smooth Drag-to-Orbit + Pointer Parallax (never hijacks vertical page scroll)
+    let isDragging = false, prevX = 0, prevY = 0;
+    let targetRotY = -0.55, targetRotX = 0.08;
+    let currentRotY = targetRotY, currentRotX = targetRotX;
+
+    canvas.addEventListener("pointerdown", e => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      targetRotY += (e.clientX - prevX) * 0.009;
+      targetRotX = Math.max(-0.42, Math.min(0.45, targetRotX + (e.clientY - prevY) * 0.006));
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", () => { isDragging = false; });
+
+    function resize3D() {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(1, h);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener("resize", resize3D);
+    resize3D();
+
+    function setWireframe(flag) {
+      isWireframe = flag;
+      materials.forEach(m => { m.wireframe = flag; });
+    }
+
+    explodeBtn.addEventListener("click", () => {
+      isExploded = !isExploded;
+      explodeBtn.classList.toggle("active", isExploded);
+      explodeBtn.textContent = isExploded ? "Collapse Stack" : "Explode Layers";
+    });
+
+    burstBtn.addEventListener("click", triggerBurst);
+
+    wireBtn.addEventListener("click", () => {
+      setWireframe(!isWireframe);
+      wireBtn.classList.toggle("active", isWireframe);
+    });
+
+    window.__HERO_3D__ = { triggerBurst, setWireframe };
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (!isDragging) targetRotY += dt * 0.22;
+      currentRotY += (targetRotY - currentRotY) * 0.08;
+      currentRotX += (targetRotX - currentRotX) * 0.08;
+      root.rotation.y = currentRotY;
+      root.rotation.x = currentRotX;
+
+      // Smoothly interpolate layer explosion + subtle floating levitation
+      layerGroups.forEach(({ group, cfg }, idx) => {
+        const destY = (isExploded ? cfg.expY : cfg.y) + Math.sin(t * 1.4 + idx * 0.9) * 0.04;
+        group.position.y += (destY - group.position.y) * 0.09;
+      });
+
+      animatedNodes.forEach(n => {
+        if (n.spin) n.mesh.rotation.y += dt * 1.1;
+        n.mesh.position.y = n.baseY + Math.sin(t * 2.2 + n.phase) * 0.03;
+      });
+
+      const limit = isExploded ? 2.05 : 1.45;
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.mesh.position.y += p.dir * p.speed * dt;
+        if (Math.abs(p.mesh.position.y) > limit) {
+          root.remove(p.mesh);
+          p.mesh.material.dispose();
+          packets.splice(i, 1);
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>
