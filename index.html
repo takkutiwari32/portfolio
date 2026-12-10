@@ -6,16 +6,16 @@
   <title>Bajrangi Bhatt — Full-Stack, Cloud & Systems Engineer</title>
   <meta
     name="description"
-    content="Interactive engineering portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building concurrent backends, 3D real-time cloud platforms, and embedded systems."
+    content="Interactive CAD & systems portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building concurrent backends, 3D real-time cloud platforms, and embedded hardware."
   />
   <meta property="og:title" content="Bajrangi Bhatt — Full-Stack & Systems Engineer" />
   <meta
     property="og:description"
-    content="Live 3D architecture twin, 10-thread ACID lock simulator, Monte Carlo engine, client-side PDF compiler, and DrainSafe (1st Prize) telemetry."
+    content="Interactive 3D architecture twin, 10-thread ACID lock simulator, Monte Carlo engine, client-side PDF compiler, and DrainSafe (1st Prize) telemetry."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bajrangi.me" />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#eef5ff" />
 
   <link
     rel="icon"
@@ -39,9 +39,7 @@
 
     :root {
       --bg: #f8fafd;
-      --bg-alt: #f1f5fb;
       --surface: rgba(255, 255, 255, 0.9);
-      --surface-solid: #ffffff;
       --border: rgba(15, 23, 42, 0.085);
       --border-hi: rgba(37, 99, 235, 0.38);
       --ink: #0a101f;
@@ -85,33 +83,32 @@
       background-image:
         radial-gradient(at 14% 4%, rgba(56, 189, 248, 0.16) 0px, transparent 42%),
         radial-gradient(at 88% 8%, rgba(129, 140, 248, 0.15) 0px, transparent 44%),
-        radial-gradient(at 52% 96%, rgba(52, 211, 153, 0.12) 0px, transparent 45%),
         radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-size: 100% 100%, 100% 100%, 26px 26px;
       color: var(--ink);
       line-height: 1.62;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease;
+      transition: background-color 0.3s ease;
     }
 
-    /* GLOBAL ARCHITECTURAL BLUEPRINT CAD MODE */
+    /* GLOBAL ARCHITECTURAL BLUEPRINT CAD MODE (DEFAULT ON) */
     body.blueprint-mode {
       background-color: #eef5ff;
       background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
-        linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+        linear-gradient(to right, rgba(37, 99, 235, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.038) 1px, transparent 1px);
       background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
     }
 
     body.blueprint-mode .bento-card,
     body.blueprint-mode .studio-stage,
     body.blueprint-mode .now-inner {
-      background: rgba(255, 255, 255, 0.72) !important;
-      border: 1.5px dashed rgba(37, 99, 235, 0.45) !important;
-      box-shadow: none !important;
+      background: rgba(255, 255, 255, 0.78) !important;
+      border: 1.5px dashed rgba(37, 99, 235, 0.42) !important;
+      box-shadow: 0 10px 30px -18px rgba(37, 99, 235, 0.18) !important;
     }
 
     body.blueprint-mode .cad-tag {
@@ -121,10 +118,10 @@
 
     .cad-tag {
       position: absolute;
-      top: 0.55rem;
-      right: 0.75rem;
+      top: 0.6rem;
+      right: 0.85rem;
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       font-weight: 700;
       color: var(--blue);
       letter-spacing: 0.06em;
@@ -135,26 +132,57 @@
       z-index: 6;
     }
 
-    /* Live Blueprint Telemetry HUD (only visible in CAD Mode) */
+    /* Subtle CAD Crosshair Hairlines (Desktop Pointer Only) */
+    .cad-crosshair-x, .cad-crosshair-y {
+      position: fixed;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cad-crosshair-x {
+      left: 0;
+      right: 0;
+      height: 1px;
+      border-top: 1px dashed rgba(37, 99, 235, 0.14);
+    }
+
+    .cad-crosshair-y {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(37, 99, 235, 0.14);
+    }
+
+    @media (hover: hover) {
+      body.blueprint-mode.pointer-active .cad-crosshair-x,
+      body.blueprint-mode.pointer-active .cad-crosshair-y {
+        opacity: 1;
+      }
+    }
+
+    /* Non-Overlapping Compact Bottom-Right CAD Telemetry Pill */
     #cad-hud {
       position: fixed;
-      bottom: 1.15rem;
-      left: 1.15rem;
-      z-index: 70;
-      display: flex;
+      bottom: 0.9rem;
+      right: 0.9rem;
+      z-index: 65;
+      display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.5rem 0.85rem;
-      border-radius: 10px;
+      gap: 0.65rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
-      border: 1.5px dashed rgba(37, 99, 235, 0.5);
+      border: 1.5px dashed rgba(37, 99, 235, 0.45);
+      backdrop-filter: blur(12px);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--blue);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-sm);
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
       pointer-events: none;
       transition: all 0.25s var(--ease);
     }
@@ -162,7 +190,6 @@
     body.blueprint-mode #cad-hud {
       opacity: 1;
       transform: translateY(0);
-      pointer-events: auto;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -185,7 +212,7 @@
     /* Floating Studio Dock Navbar */
     .nav-shell {
       position: fixed;
-      top: 0.95rem;
+      top: 0.9rem;
       left: 0;
       right: 0;
       z-index: 50;
@@ -199,10 +226,10 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 0.28rem;
-      padding: 0.4rem 0.52rem 0.4rem 0.88rem;
+      gap: 0.26rem;
+      padding: 0.38rem 0.5rem 0.38rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(15, 23, 42, 0.09);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -212,12 +239,12 @@
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       font-family: var(--font-mono);
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
-      margin-right: 0.45rem;
+      margin-right: 0.4rem;
     }
 
     .brand-dot {
@@ -230,16 +257,16 @@
 
     .nav-divider {
       width: 1px;
-      height: 16px;
+      height: 15px;
       background: rgba(15, 23, 42, 0.1);
-      margin: 0 0.22rem;
+      margin: 0 0.2rem;
     }
 
     .nav-link {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 0.36rem 0.7rem;
+      padding: 0.35rem 0.68rem;
       border-radius: 999px;
       transition: all 0.18s var(--ease);
     }
@@ -252,14 +279,14 @@
     .pill-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.34rem;
-      padding: 0.35rem 0.68rem;
+      gap: 0.32rem;
+      padding: 0.34rem 0.66rem;
       border-radius: 999px;
       border: 1px solid rgba(15, 23, 42, 0.1);
       background: #f8fafc;
       color: var(--ink-2);
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       transition: all 0.18s var(--ease);
     }
@@ -279,13 +306,13 @@
     .cmd-trigger {
       display: inline-flex;
       align-items: center;
-      padding: 0.35rem 0.68rem;
+      padding: 0.34rem 0.66rem;
       border-radius: 999px;
       border: 1px solid rgba(37, 99, 235, 0.24);
       background: var(--blue-soft);
       color: var(--blue);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       transition: all 0.18s var(--ease);
     }
@@ -299,18 +326,18 @@
     .container {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 6.4rem 1.4rem 5rem;
+      padding: 6.1rem 1.4rem 5.5rem;
     }
 
     section {
-      margin-bottom: 5.5rem;
+      margin-bottom: 5.25rem;
     }
 
     /* Reveal Choreography */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
-      transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
     .reveal.in-view {
@@ -364,11 +391,11 @@
     .bento-card:hover::before, .bento-card:hover::after { opacity: 1; }
     .bento-card > * { position: relative; z-index: 2; }
 
-    /* HERO: Editorial Split + Live 3D Architectural WebGL Twin */
+    /* HERO */
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.04fr 1.06fr;
-      gap: 2.25rem;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: 2.2rem;
       align-items: center;
       margin-bottom: 4.5rem;
     }
@@ -377,21 +404,21 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.25rem;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.48rem;
-      padding: 0.36rem 0.85rem;
+      padding: 0.35rem 0.82rem;
       border-radius: 999px;
       border: 1px solid rgba(5, 150, 105, 0.24);
       background: var(--emerald-soft);
       color: var(--emerald);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       box-shadow: var(--shadow-xs);
     }
@@ -421,19 +448,19 @@
 
     .meta-pill {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 0.34rem 0.72rem;
+      padding: 0.34rem 0.7rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       box-shadow: var(--shadow-xs);
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 5.4vw, 4.35rem);
+      font-size: clamp(2.75rem, 5.2vw, 4.3rem);
       font-weight: 800;
       line-height: 1.03;
       letter-spacing: -0.042em;
@@ -448,9 +475,9 @@
     }
 
     .hero-role {
-      margin-top: 0.85rem;
+      margin-top: 0.8rem;
       font-family: var(--font-mono);
-      font-size: clamp(0.92rem, 1.5vw, 1.06rem);
+      font-size: clamp(0.92rem, 1.45vw, 1.05rem);
       font-weight: 600;
       color: var(--blue);
       min-height: 1.65rem;
@@ -470,11 +497,11 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .hero-bio {
-      margin-top: 1.05rem;
+      margin-top: 1rem;
       color: var(--ink-2);
-      font-size: 1rem;
+      font-size: 0.99rem;
       max-width: 530px;
-      line-height: 1.72;
+      line-height: 1.7;
     }
 
     .hero-bio strong { color: var(--ink); font-weight: 600; }
@@ -482,17 +509,17 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.65rem;
+      gap: 0.6rem;
+      margin-top: 1.55rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.48rem;
-      padding: 0.68rem 1.15rem;
+      gap: 0.45rem;
+      padding: 0.65rem 1.08rem;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       border: 1px solid rgba(15, 23, 42, 0.11);
       background: #ffffff;
@@ -524,28 +551,28 @@
     .hero-proof-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-top: 1.7rem;
+      gap: 0.58rem;
+      margin-top: 1.6rem;
       max-width: 520px;
     }
 
     .proof-box {
-      padding: 0.7rem 0.82rem;
+      padding: 0.68rem 0.8rem;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-xs);
     }
 
     .proof-val {
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .proof-lbl {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--muted);
       margin-top: 0.1rem;
     }
@@ -558,7 +585,7 @@
       border: 1px solid rgba(15, 23, 42, 0.09);
       box-shadow: 0 28px 65px -24px rgba(37, 99, 235, 0.2), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
       overflow: hidden;
-      height: 445px;
+      height: 465px;
       display: flex;
       flex-direction: column;
     }
@@ -566,8 +593,8 @@
     .stage-topbar {
       position: absolute;
       top: 0.85rem;
-      left: 0.95rem;
-      right: 0.95rem;
+      left: 0.9rem;
+      right: 0.9rem;
       z-index: 5;
       display: flex;
       align-items: center;
@@ -580,14 +607,14 @@
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      padding: 0.3rem 0.68rem;
+      gap: 0.4rem;
+      padding: 0.3rem 0.66rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(15, 23, 42, 0.09);
       backdrop-filter: blur(10px);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--ink-2);
       box-shadow: var(--shadow-xs);
@@ -603,65 +630,105 @@
 
     #hero-3d-canvas:active { cursor: grabbing; }
 
-    /* Floating Layer Legend inside 3D Stage */
+    /* Interactive Clickable Layer Legend inside 3D Stage */
     .stage-legend {
       position: absolute;
-      left: 0.95rem;
-      bottom: 3.65rem;
+      left: 0.9rem;
+      bottom: 3.55rem;
       z-index: 5;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      pointer-events: none;
+      gap: 0.28rem;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.2rem 0.52rem;
+      padding: 0.24rem 0.56rem;
       border-radius: 7px;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       backdrop-filter: blur(8px);
       font-family: var(--font-mono);
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--ink-2);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .legend-item:hover, .legend-item.selected {
+      border-color: var(--blue);
+      background: #ffffff;
+      color: var(--blue);
+      transform: translateX(3px);
+      box-shadow: var(--shadow-xs);
     }
 
     .legend-swatch {
       width: 7px;
       height: 7px;
       border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Live Layer Inspector Callout Card (Right Bottom inside 3D Stage) */
+    .layer-callout {
+      position: absolute;
+      right: 0.9rem;
+      bottom: 3.55rem;
+      z-index: 5;
+      width: 215px;
+      padding: 0.62rem 0.75rem;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+    }
+
+    .layer-callout-title {
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 0.2rem;
+    }
+
+    .layer-callout-desc {
+      color: var(--ink-2);
+      line-height: 1.45;
+      font-family: var(--font-sans);
+      font-size: 0.71rem;
     }
 
     .stage-controls {
       position: absolute;
-      bottom: 0.85rem;
-      left: 0.95rem;
-      right: 0.95rem;
+      bottom: 0.82rem;
+      left: 0.9rem;
+      right: 0.9rem;
       z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .stage-btn-group {
       display: flex;
-      gap: 0.38rem;
+      gap: 0.34rem;
       flex-wrap: wrap;
     }
 
     .stage-btn {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.67rem;
       font-weight: 700;
-      padding: 0.38rem 0.72rem;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.92);
+      padding: 0.35rem 0.64rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(15, 23, 42, 0.11);
       color: var(--ink);
       backdrop-filter: blur(10px);
@@ -693,12 +760,12 @@
 
     .section-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
       color: var(--blue);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.28rem;
     }
 
     .section-heading {
@@ -730,6 +797,7 @@
     @keyframes rotateBeam { to { --angle: 360deg; } }
 
     .now-inner {
+      position: relative;
       border-radius: 21px;
       background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
       padding: 1.85rem 2rem;
@@ -841,7 +909,7 @@
 
     .project-split {
       display: grid;
-      grid-template-columns: 0.98fr 1.02fr;
+      grid-template-columns: 0.96fr 1.04fr;
       gap: 1.75rem;
       align-items: stretch;
     }
@@ -993,7 +1061,7 @@
 
     .lab-btn {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 0.3rem 0.68rem;
       border-radius: 8px;
@@ -1009,9 +1077,9 @@
 
     .lab-btn-outline {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
-      padding: 0.28rem 0.62rem;
+      padding: 0.28rem 0.6rem;
       border-radius: 7px;
       background: #ffffff;
       color: var(--ink-2);
@@ -1020,9 +1088,10 @@
     }
 
     .lab-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .lab-btn-outline.active-tab { background: var(--ink); border-color: var(--ink); color: #ffffff; }
     .lab-btn-outline.on { background: var(--rose-soft); border-color: #fb7185; color: var(--rose); }
 
-    /* 1. ParkPulse 10-Thread Concurrency Race Matrix */
+    /* 1. ParkPulse 10-Thread Concurrency Race Matrix + Request Pipeline Tracer */
     .thread-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1072,6 +1141,33 @@
     .thread-row.conflict .thread-bar { background: #e11d48; }
     .thread-row.conflict .thread-code { color: #e11d48; }
 
+    .pipe-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+    }
+
+    .pipe-node {
+      padding: 0.5rem 0.35rem;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      transition: all 0.2s ease;
+    }
+
+    .pipe-node strong { display: block; color: var(--ink); font-size: 0.66rem; }
+    .pipe-node span { display: block; color: var(--muted); font-size: 0.58rem; margin-top: 0.15rem; }
+    .pipe-node.lit {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.45);
+    }
+    .pipe-node.lit strong { color: var(--blue); }
+
     .sql-trace {
       padding: 0.55rem 0.72rem;
       border-radius: 9px;
@@ -1081,7 +1177,7 @@
       font-size: 0.66rem;
       color: var(--ink-2);
       line-height: 1.5;
-      min-height: 44px;
+      min-height: 46px;
     }
 
     /* 2. RetireRight Real Box-Muller Monte Carlo Chart */
@@ -1259,10 +1355,8 @@
       margin-bottom: 0.85rem;
     }
 
-    /* Interactive Terminal Section (Compact Studio CLI) */
-    .cli-card {
-      padding: 0;
-    }
+    /* Interactive Terminal Section */
+    .cli-card { padding: 0; }
 
     .cli-head {
       display: flex;
@@ -1581,22 +1675,22 @@
       color: var(--ink-2);
     }
 
-    /* Toast */
+    /* Toast (Drops down cleanly below top navbar — never collides with bottom HUD) */
     .toast {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
+      top: 4.5rem;
+      right: 1.25rem;
       z-index: 95;
-      padding: 0.75rem 1.1rem;
+      padding: 0.72rem 1.05rem;
       border-radius: 12px;
       background: var(--ink);
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.4);
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(-10px);
       pointer-events: none;
       transition: all 0.22s var(--ease);
     }
@@ -1608,26 +1702,30 @@
       .span-6 { grid-column: span 12; }
       .stack-pillars { grid-template-columns: repeat(2, 1fr); }
       .milestones-grid { grid-template-columns: 1fr; }
-      .studio-stage { height: 390px; }
+      .studio-stage { height: 420px; }
     }
 
     @media (max-width: 640px) {
       .nav-link.hide-sm, .hide-sm { display: none; }
       .stack-pillars, .cert-grid, .mini-stats, .sensor-grid, .thread-list, .hero-proof-strip { grid-template-columns: 1fr; }
+      .pipe-nodes { grid-template-columns: repeat(2, 1fr); }
       .now-inner { padding: 1.35rem; }
-      .container { padding-top: 5.6rem; }
-      .stage-legend { display: none; }
+      .container { padding-top: 5.5rem; }
+      .stage-legend, .layer-callout { display: none; }
+      #cad-hud { font-size: 0.6rem; gap: 0.45rem; padding: 0.3rem 0.6rem; }
     }
   </style>
 </head>
-<body>
+<body class="blueprint-mode">
   <div id="scroll-progress"></div>
+  <div class="cad-crosshair-x" id="cad-ch-x" aria-hidden="true"></div>
+  <div class="cad-crosshair-y" id="cad-ch-y" aria-hidden="true"></div>
 
-  <!-- Live CAD Telemetry HUD (visible in Blueprint Mode) -->
+  <!-- Non-Overlapping Bottom-Right CAD Telemetry Pill (Always ON by Default) -->
   <div id="cad-hud" aria-live="polite">
-    <span>CAD BLUEPRINT</span>
+    <span>CAD</span>
     <span id="cad-fps">60 FPS</span>
-    <span id="cad-vp">1440×900</span>
+    <span id="cad-vp">1536×782</span>
     <span id="cad-xy">X:0 Y:0</span>
   </div>
 
@@ -1645,11 +1743,11 @@
       <a href="#milestones" class="nav-link hide-sm">Milestones</a>
       <span id="nav-resume-slot"></span>
       <span class="nav-divider"></span>
-      <button type="button" class="pill-toggle" id="cad-toggle-btn" title="Toggle Architectural CAD Blueprint Mode">
+      <button type="button" class="pill-toggle active" id="cad-toggle-btn" title="Toggle Architectural CAD Blueprint Mode">
         <span>CAD</span>
       </button>
-      <button type="button" class="pill-toggle hide-sm" id="sfx-toggle-btn" title="Toggle Subtle Tactile Audio">
-        <span>SFX: OFF</span>
+      <button type="button" class="pill-toggle active" id="sfx-toggle-btn" title="Toggle Tactile Web Audio">
+        <span>SFX: ON</span>
       </button>
       <button type="button" class="cmd-trigger" id="open-cmd-btn" title="Command Palette (Ctrl+K)">
         <span>⌘K</span>
@@ -1658,7 +1756,7 @@
   </nav>
 
   <main class="container">
-    <!-- HERO: Studio Typography + Real Interactive 3D WebGL Architecture Stack -->
+    <!-- HERO: Studio Typography + Interactive Raycasted 3D WebGL Architecture Stack -->
     <header class="hero-grid">
       <div class="reveal in-view">
         <div class="status-row">
@@ -1703,6 +1801,11 @@
             <span>Copy Email</span>
           </button>
 
+          <button type="button" class="btn magnetic" id="copy-brief-btn" title="Copy a concise recruiter & hackathon pitch brief">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Copy Pitch Brief</span>
+          </button>
+
           <span id="hero-resume-slot"></span>
         </div>
 
@@ -1724,30 +1827,37 @@
 
       <!-- Real-Time Interactive 3D WebGL Systems Stack -->
       <div class="studio-stage reveal in-view" style="transition-delay: 90ms;">
-        <span class="cad-tag">WEBGL // THREE.JS 4-TIER TWIN</span>
         <div class="stage-topbar">
           <span class="stage-chip">
             <span class="radar-dot" style="width:6px;height:6px;"></span>
-            <span>LIVE 3D STACK · DRAG TO ORBIT</span>
+            <span>3D STACK · CLICK ANY TIER</span>
           </span>
-          <span class="stage-chip" id="stage-telemetry">PACKETS: IDLE</span>
+          <span class="stage-chip" id="stage-telemetry">PACKETS: STREAMING</span>
         </div>
 
         <canvas id="hero-3d-canvas" aria-label="Interactive 3D Multi-Layer Software & Hardware Architecture"></canvas>
 
-        <div class="stage-legend">
-          <div class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>L4 · React / Three.js 3D</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>L3 · Spring Boot / STOMP WS</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>L2 · MySQL / TiDB ACID Locks</div>
-          <div class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span>L1 · Docker / Azure / ESP32</div>
+        <div class="stage-legend" id="stage-legend">
+          <button type="button" class="legend-item" data-layer="3"><span class="legend-swatch" style="background:#2563eb;"></span>L4 · React / Three.js 3D</button>
+          <button type="button" class="legend-item" data-layer="2"><span class="legend-swatch" style="background:#4f46e5;"></span>L3 · Spring Boot / WS</button>
+          <button type="button" class="legend-item" data-layer="1"><span class="legend-swatch" style="background:#059669;"></span>L2 · MySQL / TiDB ACID</button>
+          <button type="button" class="legend-item" data-layer="0"><span class="legend-swatch" style="background:#d97706;"></span>L1 · Docker / Azure / IoT</button>
+        </div>
+
+        <div class="layer-callout" id="layer-callout">
+          <div class="layer-callout-title" id="lc-title">4-TIER ARCHITECTURE</div>
+          <div class="layer-callout-desc" id="lc-desc">Drag to orbit or click any 3D layer to inspect its live systems stack.</div>
         </div>
 
         <div class="stage-controls">
           <div class="stage-btn-group">
-            <button type="button" class="stage-btn" id="btn-3d-explode">Explode Layers</button>
-            <button type="button" class="stage-btn" id="btn-3d-burst">⚡ Fire Traffic Burst</button>
+            <button type="button" class="stage-btn" id="btn-3d-explode">Explode</button>
+            <button type="button" class="stage-btn" id="btn-3d-burst">⚡ Burst</button>
+            <button type="button" class="stage-btn active" data-cam="iso">ISO</button>
+            <button type="button" class="stage-btn" data-cam="top">TOP</button>
+            <button type="button" class="stage-btn" data-cam="side">SIDE</button>
           </div>
-          <button type="button" class="stage-btn" id="btn-3d-wire">Wireframe</button>
+          <button type="button" class="stage-btn active" id="btn-3d-wire">Wireframe</button>
         </div>
       </div>
     </header>
@@ -1806,7 +1916,7 @@
       </div>
     </section>
 
-    <!-- 02 / INTERACTIVE ENGINEERING LABS (REAL EXECUTABLE DEMOS) -->
+    <!-- 02 / INTERACTIVE ENGINEERING LABS -->
     <section id="projects" class="reveal">
       <div class="section-header">
         <div>
@@ -1823,7 +1933,7 @@
       </div>
 
       <div class="bento-grid">
-        <!-- 1. PARKPULSE: Live 10-Thread Concurrency Stress Simulator -->
+        <!-- 1. PARKPULSE: 10-Thread Race Simulator + Request Lifecycle Tracer -->
         <article class="bento-card project-card span-12" data-category="cloud" data-project="parkpulse">
           <span class="cad-tag">LAB-01 // ACID CONCURRENCY</span>
           <div class="project-split">
@@ -1872,23 +1982,38 @@
               </div>
             </div>
 
-            <!-- Interactive 10-Thread PESSIMISTIC_WRITE Race Test -->
+            <!-- Interactive Dual-Mode Concurrency & Pipeline Lab -->
             <div class="lab-panel" onclick="event.stopPropagation()">
               <div class="lab-head">
-                <span style="color: var(--ink);">RACE SIMULATOR · TARGET BAY <code style="color:var(--blue);">EV-01</code></span>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                  <button type="button" class="lab-btn-outline active-tab" id="pp-mode-race">10-Thread Lock Race</button>
+                  <button type="button" class="lab-btn-outline" id="pp-mode-pipe">Request Pipeline</button>
+                </div>
                 <button type="button" class="lab-btn" id="run-race-btn">▶ Fire 10 Threads</button>
               </div>
 
-              <div class="thread-list" id="thread-list"></div>
+              <div id="pp-view-race">
+                <div class="thread-list" id="thread-list"></div>
+              </div>
+
+              <div id="pp-view-pipe" hidden>
+                <div class="pipe-nodes" id="pipe-nodes">
+                  <div class="pipe-node" data-step="0"><strong>Bucket4j</strong><span>0.2ms</span></div>
+                  <div class="pipe-node" data-step="1"><strong>JWT Guard</strong><span>0.4ms</span></div>
+                  <div class="pipe-node" data-step="2"><strong>FOR UPDATE</strong><span>1.8ms</span></div>
+                  <div class="pipe-node" data-step="3"><strong>HMAC QR</strong><span>0.3ms</span></div>
+                  <div class="pipe-node" data-step="4"><strong>STOMP /ws</strong><span>0.6ms</span></div>
+                </div>
+              </div>
 
               <div class="sql-trace" id="sql-trace">
-                <span style="color: var(--blue); font-weight: 700;">READY:</span> Click <strong>Fire 10 Threads</strong> to replicate <code>ParkPulseIntegrationTest</code> (JPA <code>PESSIMISTIC_WRITE</code> lock → exactly 1 winner, 9 HTTP 409 conflicts).
+                <span style="color: var(--blue); font-weight: 700;">READY:</span> Click <strong>Fire 10 Threads</strong> to replicate <code>ParkPulseIntegrationTest</code> (JPA <code>PESSIMISTIC_WRITE</code> lock → 1 winner HTTP 201, 9 HTTP 409 conflicts).
               </div>
             </div>
           </div>
         </article>
 
-        <!-- 2. RETIRERIGHT: Real Box-Muller NumPy-Equivalent Monte Carlo Simulator -->
+        <!-- 2. RETIRERIGHT: Real Box-Muller Monte Carlo Engine -->
         <article class="bento-card project-card span-6" data-category="systems" data-project="retireright">
           <span class="cad-tag">LAB-02 // MONTE CARLO N=200</span>
           <div>
@@ -2029,7 +2154,6 @@
               </div>
             </div>
 
-            <!-- Live Animated Pipe Cross-Section + Multi-Sensor Array -->
             <div class="lab-panel" onclick="event.stopPropagation()">
               <div class="lab-head">
                 <span id="ds-status-label" style="color: var(--emerald);">● NODE ONLINE · FLOW NOMINAL</span>
@@ -2048,20 +2172,15 @@
                       <stop offset="100%" stop-color="#e11d48" stop-opacity="0.9"/>
                     </linearGradient>
                   </defs>
-                  <!-- Storm Pipe Walls -->
                   <rect x="6" y="18" width="408" height="66" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
-                  <!-- Dynamic Water Level Fill -->
                   <rect id="pipe-water" x="8" y="62" width="404" height="20" rx="6" fill="url(#waterGrad)" style="transition: all 0.6s cubic-bezier(0.16,1,0.3,1);"/>
-                  <!-- Sensor Probes on Pipe Ceiling -->
                   <rect x="74" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
                   <text x="88" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">MQ135</text>
                   <rect x="196" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
                   <text x="210" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">FLOW</text>
                   <rect x="318" y="8" width="28" height="14" rx="3" fill="#0f172a"/>
                   <text x="332" y="17" text-anchor="middle" fill="#fff" font-size="6.5" font-family="monospace" font-weight="700">LEVEL</text>
-                  <!-- Animated Flow Particles -->
                   <g id="pipe-particles" fill="#ffffff" opacity="0.9"></g>
-                  <!-- Debris Clog Block (Hidden until simulated) -->
                   <g id="pipe-debris" opacity="0" style="transition: opacity 0.35s ease;">
                     <rect x="255" y="42" width="26" height="40" rx="5" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
                     <circle cx="264" cy="54" r="5" fill="#78350f"/>
@@ -2185,7 +2304,6 @@
         </div>
       </div>
 
-      <!-- Compact Interactive CLI for Power Users & Recruiters -->
       <div class="bento-card cli-card">
         <div class="cli-head">
           <div style="display:flex;align-items:center;gap:0.65rem;">
@@ -2391,28 +2509,50 @@
       }
     };
 
-    /* 0. Optional Web Audio Tactile Sound Engine (Off by Default) */
-    let sfxEnabled = false;
+    /* 0. Web Audio Tactile Foley Engine (ALWAYS ON BY DEFAULT) */
+    let sfxEnabled = true;
     let audioCtx = null;
+
+    function ensureAudioContext() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function unlockAudioOnGesture() {
+      if (sfxEnabled) ensureAudioContext();
+      window.removeEventListener("pointerdown", unlockAudioOnGesture);
+      window.removeEventListener("keydown", unlockAudioOnGesture);
+    }
+    window.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("keydown", unlockAudioOnGesture, { passive: true });
 
     function playTone(freq = 640, dur = 0.045, type = "sine", vol = 0.05) {
       if (!sfxEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
       } catch {}
+    }
+
+    function playChord(freqs = [523.25, 659.25, 783.99], dur = 0.14) {
+      freqs.forEach((f, idx) => setTimeout(() => playTone(f, dur, "sine", 0.035), idx * 28));
     }
 
     const sfxBtn = document.getElementById("sfx-toggle-btn");
@@ -2420,7 +2560,7 @@
       sfxEnabled = !sfxEnabled;
       sfxBtn.classList.toggle("active", sfxEnabled);
       sfxBtn.innerHTML = `<span>SFX: ${sfxEnabled ? "ON" : "OFF"}</span>`;
-      if (sfxEnabled) playTone(880, 0.08, "triangle", 0.06);
+      if (sfxEnabled) playChord([660, 880], 0.09);
     });
 
     /* 1. Hydrate Hidden-Until-Populated Config */
@@ -2461,7 +2601,7 @@
       })
       .catch(() => {});
 
-    /* 3. Live Bengaluru Clock, Scroll Progress & CAD HUD Telemetry */
+    /* 3. Live Bengaluru Clock, Scroll Progress & CAD Crosshair/HUD Telemetry */
     function updateClock() {
       try {
         const t = new Intl.DateTimeFormat("en-IN", {
@@ -2485,9 +2625,15 @@
     }
     updateViewportHud();
     window.addEventListener("resize", updateViewportHud);
+
+    const chX = document.getElementById("cad-ch-x");
+    const chY = document.getElementById("cad-ch-y");
     window.addEventListener("mousemove", e => {
       if (document.body.classList.contains("blueprint-mode")) {
+        document.body.classList.add("pointer-active");
         document.getElementById("cad-xy").textContent = `X:${e.clientX} Y:${e.clientY}`;
+        chX.style.top = `${e.clientY}px`;
+        chY.style.left = `${e.clientX}px`;
       }
     }, { passive: true });
 
@@ -2503,7 +2649,7 @@
       requestAnimationFrame(measureFps);
     })(performance.now());
 
-    /* Global Blueprint CAD Toggle */
+    /* Global Blueprint CAD Toggle (Always ON by Default) */
     const cadBtn = document.getElementById("cad-toggle-btn");
     function toggleBlueprintMode(force) {
       const next = typeof force === "boolean" ? force : !document.body.classList.contains("blueprint-mode");
@@ -2511,8 +2657,8 @@
       cadBtn.classList.toggle("active", next);
       window.__HERO_3D__?.setWireframe(next);
       document.getElementById("btn-3d-wire")?.classList.toggle("active", next);
-      playTone(next ? 740 : 520, 0.06, "sine", 0.05);
-      showToast(next ? "Blueprint CAD Mode Active" : "Studio Daylight Mode Active");
+      playTone(next ? 780 : 520, 0.06, "sine", 0.05);
+      showToast(next ? "CAD Blueprint Mode Active" : "Studio Daylight Mode Active");
     }
     cadBtn.addEventListener("click", () => toggleBlueprintMode());
 
@@ -2562,14 +2708,29 @@
       });
     });
 
-    /* 6. LAB-01: ParkPulse Real 10-Thread PESSIMISTIC_WRITE Race Simulator */
-    (function initRaceSimulator() {
+    /* 6. LAB-01: ParkPulse Dual-Mode Concurrency Race + Request Pipeline Tracer */
+    (function initParkPulseLab() {
       const list = document.getElementById("thread-list");
       const trace = document.getElementById("sql-trace");
       const runBtn = document.getElementById("run-race-btn");
+      const modeRaceBtn = document.getElementById("pp-mode-race");
+      const modePipeBtn = document.getElementById("pp-mode-pipe");
+      const viewRace = document.getElementById("pp-view-race");
+      const viewPipe = document.getElementById("pp-view-pipe");
+      const pipeNodes = document.querySelectorAll("#pipe-nodes .pipe-node");
+
+      let mode = "race";
       let running = false;
 
-      function renderIdle() {
+      const pipeDetails = [
+        "Bucket4j Token Bucket checked client IP burst quota (10 req/s) in 0.2ms.",
+        "JwtAuthFilter + TenantAccessGuard verified HS256 claims & tenant isolation in 0.4ms.",
+        "JPA PESSIMISTIC_WRITE acquired exclusive MySQL row lock on bay EV-01 in 1.8ms.",
+        "QrTokenSigner generated tamper-proof HMAC-SHA256 gate token in 0.3ms.",
+        "StompLiveLotBroadcaster pushed delta frame to /topic/facility/LOC-01 in 0.6ms."
+      ];
+
+      function renderIdleThreads() {
         list.innerHTML = Array.from({ length: 10 }, (_, i) => `
           <div class="thread-row" id="th-${i}">
             <span style="font-weight:700;color:var(--ink);">T-${String(i + 1).padStart(2, "0")}</span>
@@ -2577,16 +2738,66 @@
             <span class="thread-code" id="thc-${i}">IDLE</span>
           </div>`).join("");
       }
-      renderIdle();
+      renderIdleThreads();
+
+      modeRaceBtn.addEventListener("click", () => {
+        mode = "race";
+        modeRaceBtn.classList.add("active-tab");
+        modePipeBtn.classList.remove("active-tab");
+        viewRace.hidden = false;
+        viewPipe.hidden = true;
+        runBtn.textContent = "▶ Fire 10 Threads";
+        playTone(620, 0.04, "sine", 0.04);
+      });
+
+      modePipeBtn.addEventListener("click", () => {
+        mode = "pipe";
+        modePipeBtn.classList.add("active-tab");
+        modeRaceBtn.classList.remove("active-tab");
+        viewRace.hidden = true;
+        viewPipe.hidden = false;
+        runBtn.textContent = "▶ Trace POST /bookings";
+        playTone(720, 0.04, "sine", 0.04);
+      });
+
+      pipeNodes.forEach(node => {
+        node.addEventListener("click", () => {
+          const idx = Number(node.dataset.step);
+          pipeNodes.forEach(n => n.classList.remove("lit"));
+          node.classList.add("lit");
+          trace.innerHTML = `<span style="color:var(--blue);font-weight:700;">STAGE ${idx + 1}:</span> ${pipeDetails[idx]}`;
+          playTone(540 + idx * 90, 0.045, "sine", 0.04);
+        });
+      });
 
       runBtn.addEventListener("click", () => {
         if (running) return;
         running = true;
         runBtn.disabled = true;
-        renderIdle();
-        playTone(680, 0.05, "triangle", 0.05);
         window.__HERO_3D__?.triggerBurst();
 
+        if (mode === "pipe") {
+          pipeNodes.forEach(n => n.classList.remove("lit"));
+          pipeNodes.forEach((node, idx) => {
+            setTimeout(() => {
+              pipeNodes.forEach(n => n.classList.remove("lit"));
+              node.classList.add("lit");
+              trace.innerHTML = `<span style="color:var(--blue);font-weight:700;">STAGE ${idx + 1}/5:</span> ${pipeDetails[idx]}`;
+              playTone(520 + idx * 95, 0.05, "triangle", 0.045);
+              if (idx === pipeNodes.length - 1) {
+                setTimeout(() => {
+                  trace.innerHTML = `<span style="color:var(--emerald);font-weight:700;">201 CREATED:</span> End-to-end transaction committed in <strong>3.3ms</strong> total server time.`;
+                  running = false;
+                  runBtn.disabled = false;
+                }, 420);
+              }
+            }, idx * 340);
+          });
+          return;
+        }
+
+        renderIdleThreads();
+        playTone(680, 0.05, "triangle", 0.05);
         const winner = Math.floor(Math.random() * 10);
         trace.innerHTML = `<span style="color:var(--blue);font-weight:700;">SQL:</span> <code>SELECT * FROM physical_bays WHERE bay_code='EV-01' FOR UPDATE;</code> — 10 threads queued on row lock...`;
 
@@ -2607,7 +2818,7 @@
             if (i === winner) {
               row.classList.add("win");
               code.textContent = "201 WIN";
-              playTone(920, 0.09, "sine", 0.06);
+              playChord([659.25, 880], 0.09);
             } else {
               row.classList.add("conflict");
               code.textContent = "409 ERR";
@@ -2616,7 +2827,7 @@
         }
 
         setTimeout(() => {
-          trace.innerHTML = `<span style="color:var(--emerald);font-weight:700;">COMMITTED:</span> Thread <strong>T-${String(winner + 1).padStart(2, "0")}</strong> acquired exclusive row lock (HTTP 201). <strong>9</strong> competing requests cleanly rejected with <code>HTTP 409 Conflict</code> · Zero double-bookings.`;
+          trace.innerHTML = `<span style="color:var(--emerald);font-weight:700;">COMMITTED:</span> Thread <strong>T-${String(winner + 1).padStart(2, "0")}</strong> acquired exclusive row lock (HTTP 201). <strong>9</strong> competing requests rejected with <code>HTTP 409 Conflict</code> · Zero double-bookings.`;
           running = false;
           runBtn.disabled = false;
         }, 760);
@@ -2699,7 +2910,6 @@
         stEl.textContent = surplus ? "Surplus ✓" : "Shortfall !";
         stEl.style.color = surplus ? "var(--emerald)" : "var(--rose)";
 
-        // Draw smooth fan chart
         const W = rect.width, H = rect.height, pad = 10;
         const maxVal = Math.max(...p90, 500000) * 1.05;
         const gx = i => pad + (i / years) * (W - pad * 2);
@@ -2707,7 +2917,6 @@
 
         ctx.clearRect(0, 0, W, H);
 
-        // Subtle horizontal grid
         ctx.strokeStyle = "rgba(15, 23, 42, 0.06)";
         ctx.lineWidth = 1;
         [0.25, 0.5, 0.75].forEach(f => {
@@ -2715,14 +2924,12 @@
           ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
         });
 
-        // Retire age vertical marker
         const rx = gx(retIdx);
         ctx.strokeStyle = "rgba(37, 99, 235, 0.2)";
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(rx, pad); ctx.lineTo(rx, H - pad); ctx.stroke();
         ctx.setLineDash([]);
 
-        // Shaded P10–P90 envelope
         ctx.beginPath();
         p90.forEach((v, i) => i === 0 ? ctx.moveTo(gx(i), gy(v)) : ctx.lineTo(gx(i), gy(v)));
         for (let i = years; i >= 0; i--) ctx.lineTo(gx(i), gy(p10[i]));
@@ -2858,7 +3065,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
         byteEl.textContent = `COMPILED ${blob.size}B IN ${ms}ms ✓`;
-        playTone(840, 0.08, "sine", 0.06);
+        playChord([587.33, 739.99, 880], 0.12);
         showToast(`Compiled & downloaded real PDF (${blob.size} bytes in ${ms}ms)`);
       });
     })();
@@ -2927,7 +3134,7 @@
         clogged = !clogged;
         btn.classList.toggle("on", clogged);
         btn.textContent = clogged ? "Clear Blockage" : "Drop Debris Clog";
-        playTone(clogged ? 320 : 720, 0.08, "sawtooth", 0.04);
+        playTone(clogged ? 300 : 740, 0.09, "sawtooth", 0.04);
         tickSensors();
       });
 
@@ -3052,7 +3259,7 @@
       renderDrawerTab();
       drawer.classList.add("open");
       document.body.style.overflow = "hidden";
-      playTone(720, 0.05, "sine", 0.05);
+      playChord([587.33, 880], 0.08);
     }
 
     function closeXRay() {
@@ -3061,7 +3268,7 @@
     }
 
     document.querySelectorAll(".project-card").forEach(c => c.addEventListener("click", () => openXRay(c.dataset.project)));
-    document.querySelectorAll(".drawer-tab").forEach(t => t.addEventListener("click", () => { activeTab = t.dataset.dtab; renderDrawerTab(); }));
+    document.querySelectorAll(".drawer-tab").forEach(t => t.addEventListener("click", () => { activeTab = t.dataset.dtab; renderDrawerTab(); playTone(640, 0.035, "sine", 0.04); }));
     drawer.addEventListener("click", closeXRay);
     document.getElementById("drawer-close-btn").addEventListener("click", closeXRay);
 
@@ -3079,6 +3286,7 @@
       { label: "Inspect RetireRight Monte Carlo Specs", tag: "X-RAY", action: () => openXRay("retireright") },
       { label: "Inspect ProCMS PDF Engine", tag: "X-RAY", action: () => openXRay("procms") },
       { label: "Inspect DrainSafe (1st Prize Hardware)", tag: "X-RAY", action: () => openXRay("drainsafe") },
+      { label: "Copy Recruiter / Teammate Pitch Brief", tag: "ACTION", action: () => copyPitchBrief() },
       { label: "Open ParkPulse Live (parkpulse.software)", tag: "EXTERNAL", action: () => window.open("https://parkpulse.software", "_blank") },
       { label: "Open RetireRight Live Demo", tag: "EXTERNAL", action: () => window.open("https://retireright-qw1q.onrender.com/", "_blank") },
       { label: "Open GitHub (@takkutiwari32)", tag: "EXTERNAL", action: () => window.open("https://github.com/takkutiwari32", "_blank") },
@@ -3105,7 +3313,14 @@
       }));
     }
 
-    function openCmd() { cmdInput.value = ""; cmdIdx = 0; cmdBackdrop.classList.add("open"); renderCommands(); setTimeout(() => cmdInput.focus(), 20); }
+    function openCmd() {
+      cmdInput.value = "";
+      cmdIdx = 0;
+      cmdBackdrop.classList.add("open");
+      renderCommands();
+      playTone(680, 0.04, "sine", 0.04);
+      setTimeout(() => cmdInput.focus(), 20);
+    }
     function closeCmd() { cmdBackdrop.classList.remove("open"); }
 
     document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
@@ -3131,7 +3346,7 @@
       }
     });
 
-    /* 15. Toast & Clipboard */
+    /* 15. Toast, Clipboard & 1-Click Pitch Brief */
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -3142,16 +3357,34 @@
     }
 
     function copyEmailAddress() {
-      playTone(820, 0.06, "sine", 0.05);
+      playChord([659.25, 880], 0.08);
       navigator.clipboard?.writeText(SITE_CONFIG.email).then(
         () => showToast(`Copied ${SITE_CONFIG.email}`),
         () => showToast(SITE_CONFIG.email)
       );
     }
+
+    function copyPitchBrief() {
+      const brief = [
+        "Bajrangi Bhatt — B.E. CSE Undergrad @ DSATM Bengaluru (2025–2029)",
+        "• ParkPulse (parkpulse.software): Multi-tenant smart parking & 3D gate OS (Spring Boot 3, React/Three.js, MySQL/TiDB, STOMP WS, Docker/Caddy CI/CD on Azure).",
+        "• RetireRight (ANVATION 2026): Vectorized NumPy + FastAPI Monte Carlo corpus simulator.",
+        "• DrainSafe (1st Prize Winner): ESP32 + MQ-135 gas, water flow & level flood-prevention telemetry.",
+        "• Currently Building: AskBuild (Next.js, TypeScript, Supabase).",
+        "Links: https://bajrangi.me | https://github.com/takkutiwari32 | bajrangibhatt572@gmail.com"
+      ].join("\n");
+      playChord([523.25, 659.25, 783.99], 0.1);
+      navigator.clipboard?.writeText(brief).then(
+        () => showToast("Copied SWE & Hackathon Pitch Brief to clipboard"),
+        () => showToast("Pitch brief ready")
+      );
+    }
+
     document.getElementById("copy-email-btn").addEventListener("click", copyEmailAddress);
+    document.getElementById("copy-brief-btn").addEventListener("click", copyPitchBrief);
   </script>
 
-  <!-- REAL-TIME 3D WEBGL ARCHITECTURAL STUDIO ENGINE (THREE.JS MODULE) -->
+  <!-- REAL-TIME RAYCASTED 3D WEBGL ARCHITECTURAL STUDIO ENGINE (THREE.JS MODULE) -->
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
@@ -3160,28 +3393,28 @@
     const explodeBtn = document.getElementById("btn-3d-explode");
     const burstBtn = document.getElementById("btn-3d-burst");
     const wireBtn = document.getElementById("btn-3d-wire");
+    const lcTitle = document.getElementById("lc-title");
+    const lcDesc = document.getElementById("lc-desc");
+    const legendBtns = document.querySelectorAll("#stage-legend .legend-item");
+    const camBtns = document.querySelectorAll("[data-cam]");
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-    camera.position.set(5.4, 4.35, 6.2);
+    const camGoal = new THREE.Vector3(5.4, 4.35, 6.2);
+    camera.position.copy(camGoal);
     camera.lookAt(0, 0.15, 0);
 
-    // Bright Daylight Architectural Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.45);
-    scene.add(hemiLight);
-
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.45));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(6, 11, 7);
     scene.add(keyLight);
-
     const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.75);
     rimLight.position.set(-7, 4, -5);
     scene.add(rimLight);
 
-    // Subtle Architectural Studio Grid Floor
     const grid = new THREE.GridHelper(11, 22, 0x93c5fd, 0xdbeafe);
     grid.position.y = -2.05;
     scene.add(grid);
@@ -3190,49 +3423,67 @@
     scene.add(root);
 
     const materials = [];
+    const pickTargets = [];
     let isExploded = false;
-    let isWireframe = false;
+    let isWireframe = true;
+    let selectedLayer = null;
+    let hoveredLayer = null;
 
     const layersMeta = [
-      { y: -1.15, expY: -1.85, color: 0xf59e0b, slab: 0xfffbeb, accent: 0xd97706, kind: "infra" },
-      { y: -0.35, expY: -0.62, color: 0x10b981, slab: 0xecfdf5, accent: 0x059669, kind: "db" },
-      { y:  0.45, expY:  0.62, color: 0x6366f1, slab: 0xeef2ff, accent: 0x4f46e5, kind: "api" },
-      { y:  1.25, expY:  1.85, color: 0x2563eb, slab: 0xeff6ff, accent: 0x2563eb, kind: "client" }
+      {
+        idx: 0, y: -1.15, expY: -1.85, color: 0xf59e0b, slab: 0xfffbeb, accent: 0xd97706, kind: "infra",
+        title: "L1 · CLOUD & IOT EDGE",
+        desc: "Docker Compose + Caddy TLS on Azure VM, GitHub Actions runner & ESP32 sensor telemetry."
+      },
+      {
+        idx: 1, y: -0.35, expY: -0.62, color: 0x10b981, slab: 0xecfdf5, accent: 0x059669, kind: "db",
+        title: "L2 · ACID DATA & LOCKS",
+        desc: "MySQL 8 / TiDB Cloud with 34 Flyway migrations, JPA PESSIMISTIC_WRITE locks & AES-256 vault."
+      },
+      {
+        idx: 2, y:  0.45, expY:  0.62, color: 0x6366f1, slab: 0xeef2ff, accent: 0x4f46e5, kind: "api",
+        title: "L3 · CONCURRENT API & WS",
+        desc: "Spring Boot 3 + FastAPI engines, Bucket4j rate limiting, HMAC QR signer & STOMP WebSockets."
+      },
+      {
+        idx: 3, y:  1.25, expY:  1.85, color: 0x2563eb, slab: 0xeff6ff, accent: 0x2563eb, kind: "client",
+        title: "L4 · 3D & CLIENT INTERFACES",
+        desc: "React 18 + Three.js 3D digital twin, Next.js apps & offline Android/Electron PDF workspaces."
+      }
     ];
 
     const layerGroups = [];
     const animatedNodes = [];
 
-    layersMeta.forEach((cfg, idx) => {
+    layersMeta.forEach((cfg) => {
       const grp = new THREE.Group();
       grp.position.y = cfg.y;
 
-      // Frosted Ceramic Architectural Slab
       const slabMat = new THREE.MeshPhysicalMaterial({
         color: cfg.slab,
         roughness: 0.22,
         metalness: 0.05,
         transmission: 0.18,
         transparent: true,
-        opacity: 0.92
+        opacity: 0.92,
+        wireframe: isWireframe
       });
       materials.push(slabMat);
 
       const slab = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.14, 2.75), slabMat);
+      slab.userData = { layerIdx: cfg.idx };
+      pickTargets.push(slab);
       grp.add(slab);
 
-      // Crisp Accent Edge Wireframe
-      const edgeMat = new THREE.LineBasicMaterial({ color: cfg.accent, transparent: true, opacity: 0.55 });
+      const edgeMat = new THREE.LineBasicMaterial({ color: cfg.accent, transparent: true, opacity: 0.62 });
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), edgeMat);
       grp.add(edges);
 
-      // Layer-Specific Miniature 3D Systems Components
-      const nodeMat = new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.25, metalness: 0.18 });
-      const softWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.1 });
+      const nodeMat = new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.25, metalness: 0.18, wireframe: isWireframe });
+      const softWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.1, wireframe: isWireframe });
       materials.push(nodeMat, softWhiteMat);
 
       if (cfg.kind === "infra") {
-        // Docker containers + ESP32 sensor board pins
         for (let x = -0.8; x <= 0.8; x += 0.8) {
           const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.5), x === 0 ? nodeMat : softWhiteMat);
           box.position.set(x, 0.21, -0.55);
@@ -3244,7 +3495,6 @@
           grp.add(pin);
         }
       } else if (cfg.kind === "db") {
-        // 3 ACID Database Shards (MySQL / TiDB)
         [-0.75, 0, 0.75].forEach((x, i) => {
           const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.34, 20), i === 1 ? nodeMat : softWhiteMat);
           cyl.position.set(x, 0.24, 0);
@@ -3252,7 +3502,6 @@
           animatedNodes.push({ mesh: cyl, baseY: 0.24, phase: i * 1.4 });
         });
       } else if (cfg.kind === "api") {
-        // Central Spring Boot / STOMP Core + 4 Satellite Service Nodes
         const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), nodeMat);
         core.position.set(0, 0.32, 0);
         grp.add(core);
@@ -3263,7 +3512,6 @@
           grp.add(n);
         });
       } else {
-        // Top 3D Digital Twin Parking Deck Micro-Model
         for (let col = -1; col <= 1; col++) {
           for (let row = -1; row <= 1; row++) {
             const isHeroCar = (col === 0 && row === 0) || (col === 1 && row === -1);
@@ -3279,7 +3527,40 @@
       }
 
       root.add(grp);
-      layerGroups.push({ group: grp, cfg });
+      layerGroups.push({ group: grp, cfg, edgeMat });
+    });
+
+    function selectLayer(idx) {
+      selectedLayer = idx;
+      const cfg = layersMeta[idx];
+      if (!cfg) return;
+      lcTitle.textContent = cfg.title;
+      lcDesc.textContent = cfg.desc;
+      legendBtns.forEach(b => b.classList.toggle("selected", Number(b.dataset.layer) === idx));
+      // Pulse ring around selected tier
+      const ringGeo = new THREE.RingGeometry(1.5, 1.62, 32);
+      ringGeo.rotateX(-Math.PI / 2);
+      const ringMat = new THREE.MeshBasicMaterial({ color: cfg.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.y = layerGroups[idx].group.position.y + 0.05;
+      root.add(ring);
+      let s = 1;
+      const expand = () => {
+        s += 0.045;
+        ring.scale.set(s, 1, s);
+        ringMat.opacity -= 0.04;
+        if (ringMat.opacity > 0) requestAnimationFrame(expand);
+        else { root.remove(ring); ringGeo.dispose(); ringMat.dispose(); }
+      };
+      requestAnimationFrame(expand);
+    }
+
+    legendBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.layer);
+        selectLayer(idx);
+        triggerBurst();
+      });
     });
 
     // 4 Vertical Inter-Layer Data Conduits
@@ -3295,7 +3576,6 @@
       root.add(line);
     });
 
-    // Live Data Packets Traveling Between Layers
     const packets = [];
     const packetGeo = new THREE.SphereGeometry(0.075, 12, 12);
     const packetColors = [0x2563eb, 0x4f46e5, 0x10b981, 0xf59e0b];
@@ -3322,26 +3602,61 @@
 
     setInterval(() => { if (packets.length < 10) spawnPacket(1); }, 550);
 
-    // Smooth Drag-to-Orbit + Pointer Parallax (never hijacks vertical page scroll)
-    let isDragging = false, prevX = 0, prevY = 0;
+    // Raycaster for Interactive Hover & Click on 3D Layers
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    let isDragging = false, dragMoved = false, prevX = 0, prevY = 0;
     let targetRotY = -0.55, targetRotX = 0.08;
     let currentRotY = targetRotY, currentRotX = targetRotX;
 
+    function updatePointerNDC(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
     canvas.addEventListener("pointerdown", e => {
       isDragging = true;
+      dragMoved = false;
       prevX = e.clientX;
       prevY = e.clientY;
     });
 
-    window.addEventListener("pointermove", e => {
-      if (!isDragging) return;
-      targetRotY += (e.clientX - prevX) * 0.009;
-      targetRotX = Math.max(-0.42, Math.min(0.45, targetRotX + (e.clientY - prevY) * 0.006));
-      prevX = e.clientX;
-      prevY = e.clientY;
+    canvas.addEventListener("pointermove", e => {
+      updatePointerNDC(e);
+      if (isDragging) {
+        if (Math.hypot(e.clientX - prevX, e.clientY - prevY) > 3) dragMoved = true;
+        targetRotY += (e.clientX - prevX) * 0.009;
+        targetRotX = Math.max(-0.42, Math.min(0.45, targetRotX + (e.clientY - prevY) * 0.006));
+        prevX = e.clientX;
+        prevY = e.clientY;
+        return;
+      }
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(pickTargets, false);
+      hoveredLayer = hits.length ? hits[0].object.userData.layerIdx : null;
+      canvas.style.cursor = hoveredLayer !== null ? "pointer" : "grab";
     });
 
-    window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointerup", () => {
+      if (isDragging && !dragMoved && hoveredLayer !== null) {
+        selectLayer(hoveredLayer);
+        triggerBurst();
+      }
+      isDragging = false;
+    });
+
+    // Camera Presets (ISO / TOP / SIDE)
+    camBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        camBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.cam;
+        if (mode === "iso") { camGoal.set(5.4, 4.35, 6.2); targetRotX = 0.08; }
+        else if (mode === "top") { camGoal.set(0.01, 8.6, 0.6); targetRotX = 0; }
+        else if (mode === "side") { camGoal.set(0.0, 0.4, 8.4); targetRotX = 0; }
+      });
+    });
 
     function resize3D() {
       const parent = canvas.parentElement;
@@ -3363,7 +3678,7 @@
     explodeBtn.addEventListener("click", () => {
       isExploded = !isExploded;
       explodeBtn.classList.toggle("active", isExploded);
-      explodeBtn.textContent = isExploded ? "Collapse Stack" : "Explode Layers";
+      explodeBtn.textContent = isExploded ? "Collapse" : "Explode";
     });
 
     burstBtn.addEventListener("click", triggerBurst);
@@ -3381,16 +3696,24 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
-      if (!isDragging) targetRotY += dt * 0.22;
+      camera.position.lerp(camGoal, 0.08);
+      camera.lookAt(0, 0.15, 0);
+
+      if (!isDragging && hoveredLayer === null) targetRotY += dt * 0.2;
       currentRotY += (targetRotY - currentRotY) * 0.08;
       currentRotX += (targetRotX - currentRotX) * 0.08;
       root.rotation.y = currentRotY;
       root.rotation.x = currentRotX;
 
-      // Smoothly interpolate layer explosion + subtle floating levitation
-      layerGroups.forEach(({ group, cfg }, idx) => {
-        const destY = (isExploded ? cfg.expY : cfg.y) + Math.sin(t * 1.4 + idx * 0.9) * 0.04;
-        group.position.y += (destY - group.position.y) * 0.09;
+      layerGroups.forEach(({ group, cfg, edgeMat }, idx) => {
+        const isActive = idx === hoveredLayer || idx === selectedLayer;
+        const lift = isActive ? 0.12 : 0;
+        const destY = (isExploded ? cfg.expY : cfg.y) + lift + Math.sin(t * 1.4 + idx * 0.9) * 0.035;
+        group.position.y += (destY - group.position.y) * 0.1;
+        const targetScale = isActive ? 1.045 : 1.0;
+        group.scale.x += (targetScale - group.scale.x) * 0.12;
+        group.scale.z += (targetScale - group.scale.z) * 0.12;
+        edgeMat.opacity = isActive ? 1.0 : 0.62;
       });
 
       animatedNodes.forEach(n => {
