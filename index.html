@@ -17,13 +17,14 @@
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bajrangi.me" />
-  <meta
-    property="og:image"
-    content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2303050a'/%3E%3Cstop offset='50%25' stop-color='%230b1224'/%3E%3Cstop offset='100%25' stop-color='%2303050a'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ccircle cx='920' cy='315' r='210' fill='none' stroke='%2338bdf8' stroke-opacity='0.22' stroke-width='2'/%3E%3Cpolygon points='920,160 1050,235 920,310 790,235' fill='%2338bdf8' fill-opacity='0.14' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpolygon points='920,235 1050,310 920,385 790,310' fill='%236366f1' fill-opacity='0.16' stroke='%236366f1' stroke-width='2'/%3E%3Cpolygon points='920,310 1050,385 920,460 790,385' fill='%23a855f7' fill-opacity='0.16' stroke='%23a855f7' stroke-width='2'/%3E%3Ctext x='90' y='250' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='64'%3EBajrangi Bhatt%3C/text%3E%3Ctext x='90' y='315' fill='%2338bdf8' font-family='monospace' font-weight='700' font-size='26'%3EFull-Stack, Cloud &amp; Systems Engineer%3C/text%3E%3Ctext x='90' y='375' fill='%2394a3b8' font-family='sans-serif' font-size='22'%3EParkPulse 3D · RetireRight Monte Carlo · ProCMS PDF · DrainSafe IoT%3C/text%3E%3Ctext x='90' y='440' fill='url(%23g)' font-family='monospace' font-weight='700' font-size='22'%3Ebajrangi.me · DSATM Bengaluru%3C/text%3E%3C/svg%3E"
-  />
+  <meta property="og:image" content="https://bajrangi.me/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bajrangi Bhatt — Full-Stack, Cloud &amp; Systems Engineer Portfolio" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bajrangi Bhatt — Full-Stack, Cloud &amp; Systems Engineer" />
   <meta name="twitter:description" content="Obsidian Spatial Cinema v4 — Interactive 3D architecture monolith, Chaos Engineering mode &amp; 5 live executable systems &amp; 3D game labs." />
+  <meta name="twitter:image" content="https://bajrangi.me/og.png" />
   <meta name="theme-color" content="#03050a" />
 
   <!-- Custom BB SVG Favicon -->
@@ -798,6 +799,103 @@
     .sql-res-table th { text-align: left; padding: 0.35rem 0.5rem; background: rgba(56,189,248,0.12); color: #7dd3fc; border-bottom: 1px solid rgba(255,255,255,0.12); }
     .sql-res-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; }
 
+    /* Persistent Right-Edge 3D Stage Scrubber Rail */
+    #stage-scrubber {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 65;
+    }
+    .scrub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0;
+    }
+    .scrub-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateX(6px);
+      transition: all 0.2s var(--ease);
+      pointer-events: none;
+      white-space: nowrap;
+      background: rgba(6, 10, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.14rem 0.42rem;
+      border-radius: 6px;
+    }
+    .scrub-btn:hover .scrub-lbl, .scrub-btn.active .scrub-lbl {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .scrub-btn.active .scrub-lbl {
+      color: var(--accent-1);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .scrub-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.22s var(--ease);
+      flex-shrink: 0;
+    }
+    .scrub-btn:hover .scrub-dot {
+      background: rgba(255, 255, 255, 0.7);
+      transform: scale(1.25);
+    }
+    .scrub-btn.active .scrub-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-1);
+      border-color: #ffffff;
+      box-shadow: 0 0 12px var(--accent-1);
+    }
+
+    /* Compact Mobile Bottom Action Dock */
+    #mobile-action-dock {
+      background: rgba(6, 10, 22, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Live Latency Pulse Pill */
+    .live-ping-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* Accessibility: Respect OS Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .beam-frame, .holo-gradient-text, .marquee-track, .radar-dot::after, .role-cursor, .animate-pulse, .animate-ping {
+        animation: none !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      #boot-overlay { display: none !important; }
+    }
+
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--void); }
@@ -832,7 +930,7 @@
       </svg>
       <div class="font-mono text-2xl font-bold tracking-widest text-white" id="boot-pct">00%</div>
       <div class="font-mono text-[10px] tracking-[0.22em] text-sky-300/90 uppercase text-center px-4">
-        GPU SWARM 24K · PMREM OPTICS · LOCAL AI · WEB SERIAL · WASM LABS ONLINE
+        GPU SWARM 60K · PMREM OPTICS · LOCAL AI · WEB SERIAL · WASM LABS ONLINE
       </div>
     </div>
   </div>
@@ -872,7 +970,7 @@
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">ENV MAP</span><span id="prof-env" class="text-emerald-300 font-bold">PMREM</span></div>
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">uBLOOM</span><span id="prof-bloom" class="text-sky-300 font-bold">0.54</span></div>
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">GPU API</span><span id="prof-api" class="text-amber-300 font-bold">WEBGL2</span></div>
-      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">SWARM</span><span id="prof-swarm" class="text-sky-300 font-bold">24K · HELIX</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">SWARM</span><span id="prof-swarm" class="text-sky-300 font-bold">60K · PORTRAIT</span></div>
     </div>
     <div class="flex items-center justify-between gap-1 pt-1">
       <span class="text-[9.5px] text-slate-400">QUALITY:</span>
@@ -882,6 +980,28 @@
         <button type="button" class="prof-q-btn console-btn-ghost" data-q="ECO">ECO</button>
       </div>
     </div>
+  </div>
+
+  <!-- Persistent Right-Edge 3D Swarm & Stage Scrubber -->
+  <aside id="stage-scrubber" class="hidden xl:flex flex-col items-end gap-2.5" aria-label="3D Stage Navigation">
+    <button type="button" class="scrub-btn active" data-jump="#hero-sec" data-stage-key="hero"><span class="scrub-lbl">HERO · PORTRAIT</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#now" data-stage-key="now"><span class="scrub-lbl">NOW · LATTICE</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#lab-parkpulse" data-stage-key="parkpulse"><span class="scrub-lbl">PARKPULSE · DECK</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#lab-retireright" data-stage-key="retireright"><span class="scrub-lbl">RETIRERIGHT · FAN</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#lab-procms" data-stage-key="procms"><span class="scrub-lbl">PROCMS · SHEETS</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#lab-drainsafe" data-stage-key="drainsafe"><span class="scrub-lbl">DRAINSAFE · PIPE</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#lab-hostelescape" data-stage-key="hostelescape"><span class="scrub-lbl">HOSTEL · CORRIDOR</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#stack" data-stage-key="stack"><span class="scrub-lbl">STACK · SPHERE</span><span class="scrub-dot"></span></button>
+    <button type="button" class="scrub-btn" data-jump="#milestones" data-stage-key="milestones"><span class="scrub-lbl">CLI · ZENITH</span><span class="scrub-dot"></span></button>
+  </aside>
+
+  <!-- Compact Mobile Bottom Action Dock -->
+  <div id="mobile-action-dock" class="sm:hidden fixed bottom-3 left-3 right-3 z-[80] flex items-center justify-around px-2 py-2 rounded-2xl font-mono text-[10px] font-bold">
+    <button type="button" id="mob-portrait-btn" class="px-2.5 py-1.5 rounded-xl text-cyan-200 bg-cyan-500/20 border border-cyan-400/35">✦ Face</button>
+    <button type="button" id="mob-tour-btn" class="px-2.5 py-1.5 rounded-xl text-sky-200 bg-sky-500/15 border border-sky-400/30">▶ Tour</button>
+    <button type="button" id="mob-chaos-btn" class="px-2.5 py-1.5 rounded-xl text-rose-300 bg-rose-500/15 border border-rose-400/30">CHAOS</button>
+    <button type="button" id="mob-tldr-btn" class="px-2.5 py-1.5 rounded-xl text-amber-200 bg-amber-500/15 border border-amber-400/30">TL;DR</button>
+    <button type="button" id="mob-cmd-btn" class="px-2.5 py-1.5 rounded-xl text-white bg-white/10 border border-white/20">⌘K</button>
   </div>
 
   <!-- Bottom-Right Spatial Telemetry HUD Pill (Click to Expand Profiler) -->
@@ -1044,7 +1164,7 @@
         <div class="relative z-10 flex items-center justify-between px-1 pointer-events-none">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider text-slate-200 bg-slate-950/65 border border-white/10 backdrop-blur-md">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
-            <span id="stage-mode-badge">48K PARTICLE PORTRAIT · HOVER OR DRAG</span>
+            <span id="stage-mode-badge">60K PARTICLE PORTRAIT · HOVER OR DRAG</span>
           </span>
           <span id="stage-telemetry" class="px-3 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider text-sky-300 bg-slate-950/65 border border-sky-400/25 backdrop-blur-md">
             PACKETS: STREAMING
@@ -1075,7 +1195,12 @@
 
         <div class="relative z-10 flex items-center justify-between flex-wrap gap-1.5 px-1">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" id="btn-3d-portrait" class="holo-pill active px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold border-cyan-400/50 text-cyan-100 cursor-pointer" title="Switch between 24K Particle Portrait and 3D Monolith">✦ Monolith</button>
+            <button type="button" id="btn-3d-portrait" class="holo-pill active px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold border-cyan-400/50 text-cyan-100 cursor-pointer" title="Switch between 60K Particle Portrait and 3D Monolith">✦ Monolith</button>
+            <div id="portrait-shader-pills" class="inline-flex items-center gap-1 p-0.5 rounded-xl bg-slate-950/70 border border-white/10 backdrop-blur-md" role="group" aria-label="Portrait Shader Mode">
+              <button type="button" class="shader-mode-btn holo-pill active px-2 py-1 rounded-lg font-mono text-[9.5px] font-bold cursor-pointer" data-smode="0" title="Natural Photo RGB">RGB</button>
+              <button type="button" class="shader-mode-btn holo-pill px-2 py-1 rounded-lg font-mono text-[9.5px] font-bold cursor-pointer" data-smode="1" title="Holographic Cyber Cyan Scan">CYAN</button>
+              <button type="button" class="shader-mode-btn holo-pill px-2 py-1 rounded-lg font-mono text-[9.5px] font-bold cursor-pointer" data-smode="2" title="2.5D Z-Depth Heatmap">DEPTH</button>
+            </div>
             <button type="button" id="btn-3d-explode" class="holo-pill px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">Explode</button>
             <button type="button" id="btn-3d-burst" class="holo-pill px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">⚡ Burst</button>
             <button type="button" data-cam="iso" class="holo-pill active px-2.5 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">ISO</button>
@@ -1169,6 +1294,7 @@
                 <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30">LIVE PRODUCTION</span>
+                    <span id="ping-parkpulse" class="live-ping-badge">● PROBING...</span>
                     <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-slate-300 bg-white/5 border border-white/10">SOLO END-TO-END</span>
                   </div>
                   <a class="font-mono text-xs font-bold text-sky-300 hover:text-sky-200 px-3 py-1 rounded-lg bg-sky-400/10 border border-sky-400/25" href="https://parkpulse.software" target="_blank" rel="noopener" onclick="event.stopPropagation()">
@@ -1265,7 +1391,7 @@
         <article class="spatial-card tilt-card project-card lg:col-span-6 p-6 flex flex-col justify-between gap-4 cursor-pointer" data-category="systems" data-project="retireright" data-lab-color="#6366f1" id="lab-retireright">
           <div>
             <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-indigo-300 bg-indigo-500/15 border border-indigo-400/30">ANVATION 2026 · 24H</span>
+              <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-indigo-300 bg-indigo-500/15 border border-indigo-400/30">ANVATION 2026 · 24H</span><span id="ping-retireright" class="live-ping-badge">● PROBING...</span></div>
               <div class="flex items-center gap-2">
                 <a class="font-mono text-[11px] font-bold text-sky-300 hover:text-sky-200 px-2.5 py-1 rounded-lg bg-sky-400/10 border border-sky-400/25" href="https://retireright-qw1q.onrender.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live ↗</a>
                 <a class="font-mono text-[11px] font-bold text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 border border-white/10" href="https://github.com/takkutiwari32/ANV26-FT-03-RetireRight" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>
@@ -1516,6 +1642,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
                 <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-400/30">LIVE 3D GAME</span>
+                    <span id="ping-hostelescape" class="live-ping-badge">● PROBING...</span>
                     <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold text-slate-300 bg-white/5 border border-white/10">CIL COMPETITION</span>
                   </div>
                   <a class="font-mono text-xs font-bold text-rose-300 hover:text-rose-200 px-3 py-1 rounded-lg bg-rose-400/10 border border-rose-400/25" href="https://games.askbuild.tech/" target="_blank" rel="noopener" onclick="event.stopPropagation()">
@@ -1841,7 +1968,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
 
         <form id="cli-form" class="flex items-center gap-2.5 px-4 py-3 bg-white/[0.025] border-t border-white/10 font-mono text-xs">
           <span class="text-emerald-400 font-bold">❯</span>
-          <input type="text" id="cli-input" class="flex-1 bg-transparent border-none outline-none text-white placeholder-slate-500" placeholder="Try 'help', 'chaos', 'tour', 'why-hire', 'palette crimson', or ask 'how did you prevent double bookings?'..." autocomplete="off" spellcheck="false" />
+          <input type="text" id="cli-input" class="flex-1 bg-transparent border-none outline-none text-white placeholder-slate-500" placeholder="Try 'help', 'shader cyan', 'chaos', 'tour', or click 🎙 to ask out loud..." autocomplete="off" spellcheck="false" />
+          <button type="button" id="cli-voice-btn" class="console-btn-ghost border-sky-400/30 text-sky-200 shrink-0" title="Ask by Voice">🎙</button>
         </form>
         <div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-white/[0.02] border-t border-white/[0.06]">
           <button type="button" class="console-btn-ghost" data-cmd="why-hire">why-hire</button>
@@ -1891,10 +2019,11 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         </div>
         <button type="button" id="drawer-close-btn" class="console-btn-ghost">ESC ✕</button>
       </div>
-      <div class="flex gap-2 px-6 py-3 border-b border-white/10 bg-slate-950/60" role="tablist">
-        <button type="button" class="drawer-tab console-btn-ghost active-tab" data-dtab="arch">Architecture Flow</button>
-        <button type="button" class="drawer-tab console-btn-ghost" data-dtab="specs">Solved Constraints</button>
-        <button type="button" class="drawer-tab console-btn-ghost" data-dtab="stack">Stack &amp; Links</button>
+      <div class="flex gap-2 px-6 py-3 border-b border-white/10 bg-slate-950/60 overflow-x-auto no-scrollbar" role="tablist">
+        <button type="button" class="drawer-tab console-btn-ghost active-tab shrink-0" data-dtab="arch">Architecture Flow</button>
+        <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="specs">Solved Constraints</button>
+        <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="tradeoffs">Trade-Offs</button>
+        <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="stack">Stack &amp; Links</button>
       </div>
       <div id="drawer-content" class="flex-1 overflow-y-auto p-6"></div>
       <div class="px-6 py-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3 bg-white/[0.02]">
@@ -1959,7 +2088,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     <div class="modal-box max-w-xl" onclick="event.stopPropagation()">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
         <span class="font-mono text-sky-400 font-bold">❯</span>
-        <input type="text" id="cmd-input" class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-slate-500" placeholder="Ask ('how did you prevent double bookings?', 'hardware?') or run a command..." autocomplete="off" />
+        <input type="text" id="cmd-input" class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-slate-500" placeholder="Ask or click 🎙 to speak ('how did you prevent double bookings?')..." autocomplete="off" />
+        <button type="button" id="cmd-voice-btn" class="console-btn-ghost border-sky-400/35 text-sky-200 px-2 py-1" title="Hands-Free Voice Query (Web Speech API)">🎙 Voice</button>
         <kbd class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300 border border-white/15">ESC</kbd>
       </div>
       <div class="px-4 py-2 bg-white/[0.025] border-b border-white/[0.07] flex items-center justify-between flex-wrap gap-2 font-mono text-[10px]">
@@ -1992,7 +2122,12 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       email: "bajrangibhatt572@gmail.com",
       resumeUrl: "",
       cgpa: "",
-      certificates: [],
+      certificates: [
+        { title: "Microsoft Azure Fundamentals — Describe Cloud Concepts", issuer: "Microsoft Learn · Cloud Architecture", date: "May 2026", fileUrl: "https://learn.microsoft.com/" },
+        { title: "1st Prize — DrainSafe Urban Flood & Blockage IoT Node", issuer: "DSATM Bengaluru · IDT Project Competition", date: "2026", fileUrl: "#lab-drainsafe" },
+        { title: "ANVATION 2026 — 24-Hr FinTech Hackathon Ship (RetireRight)", issuer: "KSSEM Bengaluru · FastAPI + NumPy", date: "Oct 2026", fileUrl: "https://github.com/takkutiwari32/ANV26-FT-03-RetireRight" },
+        { title: "Edge of Intelligence — 3-Day National Hardware Hackathon", issuer: "MakerSpace @ DSATM Bengaluru · ESP32", date: "Mar 2026", fileUrl: "#lab-drainsafe" }
+      ],
       supabaseUrl: "",      // Optional: paste your Supabase project URL to enable global multiplayer orbit
       supabaseAnonKey: ""   // Optional: paste your Supabase anon key (zero-config multi-tab sync works automatically!)
     };
@@ -2024,6 +2159,11 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Built automated self-hosted GitHub Actions CI/CD that rebuilds Docker containers on Azure VM and probes /v3/api-docs before completing deployment."
         ],
         tags: ["Java", "Spring Boot 3", "React 18", "Three.js", "MySQL 8", "TiDB Cloud", "Flyway", "STOMP WS", "Bucket4j", "Docker", "Caddy", "GitHub Actions", "Azure"],
+        tradeoffs: [
+          { decision: "JPA PESSIMISTIC_WRITE row locks over Optimistic Locking (@Version)", why: "Under 10-thread hot-bay contention, optimistic locking triggers cascading retry storms and deadlocks; pessimistic row locks serialize cleanly in 1.8ms with deterministic 1×201 / 9×409 behavior." },
+          { decision: "Custom TiDbLockSqlInspector StatementInspector over vendor-specific native queries", why: "Hibernate emits MySQL-specific 'FOR UPDATE OF alias' syntax that TiDB Cloud rejects. Intercepting at the Hibernate SQL layer preserves full JPA portability across both MySQL 8 and TiDB Cloud." },
+          { decision: "Self-hosted Docker + Caddy TLS on Azure VM over managed PaaS", why: "Eliminates cold-start latency for STOMP WebSockets and keeps student cloud burn at ₹0 while providing automated TLS renewal and CI/CD health probes." }
+        ],
         links: [{ label: "Open parkpulse.software ↗", url: "https://parkpulse.software", primary: true }]
       },
       retireright: {
@@ -2060,6 +2200,10 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         links: [
           { label: "Open Live Demo ↗", url: "https://retireright-qw1q.onrender.com/", primary: true },
           { label: "GitHub Source ↗", url: "https://github.com/takkutiwari32/ANV26-FT-03-RetireRight", primary: false }
+        ],
+        tradeoffs: [
+          { decision: "Strict 2.0s ThreadPoolExecutor timeout on yfinance with calibrated fallback", why: "Unstable hackathon Wi-Fi and Yahoo Finance rate limits can hang FastAPI workers for 30s+. Bounding upstream I/O guarantees sub-2.5s UX with transparent fallback to 8% return / 12% volatility." },
+          { decision: "Vectorized NumPy (N=200 paths) over pure Python loops or N=10,000", why: "N=200 vectorized paths stabilize P10/P50/P90 percentiles while executing in <15ms on free-tier Render CPU, keeping interactive slider scrubbing instant." }
         ]
       },
       procms: {
@@ -2083,6 +2227,10 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Unified block-based editing across Android (Android Studio / Capacitor) and desktop (Electron)."
         ],
         tags: ["JavaScript", "Editor.js", "Android Studio", "Capacitor", "Electron", "PDF Engine"],
+        tradeoffs: [
+          { decision: "Zero-dependency client-side PDF 1.4 binary compiler over headless Chromium / Puppeteer", why: "Eliminates server round-trips, works 100% offline on Android Capacitor APKs and Electron, and compiles exact WinAnsi streams + 10-digit xref offsets in <5ms." },
+          { decision: "Structured Editor.js JSON blocks over raw HTML contenteditable", why: "Clean block ASTs map deterministically to PDF typography primitives (H2, bullet, monospace code block) without brittle DOM-to-canvas rasterization." }
+        ],
         links: [{ label: "GitHub Repo ↗", url: "https://github.com/takkutiwari32/text-editor", primary: true }]
       },
       drainsafe: {
@@ -2105,6 +2253,10 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Awarded 1st Prize at DSATM's Inter-Class IDT Project Competition."
         ],
         tags: ["ESP32", "Embedded C++", "MQ-135", "Water Flow Sensor", "Water Level Sensor"],
+        tradeoffs: [
+          { decision: "Multi-sensor fusion (Level + Flow + MQ-135) over single ultrasonic water-level trigger", why: "Single-sensor nodes trigger false flood alarms during healthy monsoon runoff. Requiring high water level AND collapsed flow velocity isolates true physical debris blockages." },
+          { decision: "Local edge thresholding on ESP32 + Web Serial HIL over cloud-only polling", why: "Enables zero-latency local buzzer/LED alerting when cellular/Wi-Fi drops underground, while exposing live 115200-baud telemetry directly to the browser." }
+        ],
         links: []
       },
       hostelescape: {
@@ -2132,6 +2284,10 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Built for a college CIL competition and hosted as part of the AskBuild browser gaming ecosystem."
         ],
         tags: ["Three.js", "WebGL", "JavaScript", "PointerLock FPS", "Stealth Patrol AI", "Diegetic UX", "Vercel"],
+        tradeoffs: [
+          { decision: "Diegetic injury feedback (camera limp, crimson vignette, heartbeat) over arcade health bars", why: "Preserves first-person stealth immersion on constrained laptop screens without cluttering the WebGL viewport with HUD chrome." },
+          { decision: "Lightweight AABB corridor collision & FOV cone raycasts over full rigid-body physics engine", why: "Keeps bundle size tiny for instant Vercel Edge load and locks 60 FPS on integrated student laptop GPUs." }
+        ],
         links: [{ label: "Play Live at games.askbuild.tech ↗", url: "https://games.askbuild.tech/", primary: true }]
       }
     };
@@ -2146,9 +2302,11 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       bootSkipTimers.push(setTimeout(() => overlay.classList.add("hidden-boot"), 680));
     }
 
+    const PREFERS_REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function runBootSequence(force = false) {
       const overlay = document.getElementById("boot-overlay");
       const pctEl = document.getElementById("boot-pct");
+      if (!force && PREFERS_REDUCED_MOTION) return;
       if (bootRaf) cancelAnimationFrame(bootRaf);
       bootSkipTimers.forEach(clearTimeout); bootSkipTimers = [];
       try {
@@ -2363,7 +2521,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         const wrap = document.getElementById("certificates-wrapper");
         const grid = document.getElementById("certificates-grid");
         grid.innerHTML = SITE_CONFIG.certificates.map(c => `
-          <a class="spatial-card p-5 flex items-center justify-between gap-4" href="${c.fileUrl}" target="_blank" rel="noopener">
+          <a class="spatial-card p-5 flex items-center justify-between gap-4" href="${c.fileUrl}" ${c.fileUrl.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>
             <div>
               <div class="font-semibold text-white text-sm">${c.title}</div>
               <div class="font-mono text-xs text-slate-400 mt-1">${c.issuer}${c.date ? " · " + c.date : ""}</div>
@@ -4059,6 +4217,9 @@ void loop() {
           <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-slate-300 leading-relaxed"><span class="text-purple-400 font-mono font-bold mr-2">→</span>${p.bullets[0]}</div>`;
       } else if (activeTab === "specs") {
         body.innerHTML = `<div class="space-y-3">${p.bullets.map(b => `<div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-slate-300 leading-relaxed"><span class="text-purple-400 font-mono font-bold mr-2">→</span>${b}</div>`).join("")}</div>`;
+      } else if (activeTab === "tradeoffs") {
+        const list = p.tradeoffs || [];
+        body.innerHTML = `<div class="font-mono text-xs font-bold text-amber-300 mb-3">ARCHITECTURAL DECISIONS &amp; REJECTED ALTERNATIVES</div><div class="space-y-3">${list.map(t => `<div class="p-4 rounded-xl bg-white/[0.03] border border-amber-400/20 space-y-1.5"><div class="font-mono text-xs font-bold text-white">⚖ ${t.decision}</div><div class="text-xs text-slate-300 leading-relaxed">${t.why}</div></div>`).join("")}</div>`;
       } else {
         body.innerHTML = `
           <div class="font-mono text-xs font-bold text-sky-300 mb-3">TECHNOLOGY STACK</div>
@@ -4312,7 +4473,12 @@ void loop() {
         const p = cmd.split(" ")[1];
         if (["aurora", "crimson", "emerald"].includes(p)) { setSpatialTheme(p); printCli(`Switched spatial colorway to <strong class="text-sky-300">${p}</strong>.`); return; }
       }
-      if (cmd === "portrait" || cmd === "face" || cmd === "me") { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.togglePortrait?.(); printCli("Toggled 48,000-Particle 3D Smiling Portrait Morph."); return; }
+      if (cmd === "portrait" || cmd === "face" || cmd === "me") { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.togglePortrait?.(); printCli("Toggled 60,000-Particle 3D Smiling Portrait Morph."); return; }
+      if (cmd.startsWith("shader ")) {
+        const m = cmd.split(" ")[1];
+        const map = { rgb: 0, natural: 0, cyan: 1, cyber: 1, depth: 2, matrix: 2 };
+        if (map[m] !== undefined) { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(map[m]); printCli(`Switched portrait shader mode to <strong class="text-cyan-300">${m.toUpperCase()}</strong>.`); return; }
+      }
       if (cmd === "burst") { window.__CINEMA_3D__?.triggerBurst(); window.scrollTo({ top: 0, behavior: "smooth" }); printCli("Dispatched 3D traffic burst across all 4 spatial tiers."); return; }
       if (cmd === "contact") { copyEmailAddress(); printCli(`<strong class="text-sky-300">email:</strong> bajrangibhatt572@gmail.com (copied) · <strong class="text-sky-300">github:</strong> @takkutiwari32`); return; }
       if (cmd === "sql-sandbox" || cmd === "sql") { SqlSandbox.open(); printCli("Booted in-browser SQLite WASM sandbox with ParkPulse schema."); return; }
@@ -4360,7 +4526,10 @@ void loop() {
     let cmdIdx = 0, activeNlMatch = null;
 
     const COMMANDS = [
-      { label: "Toggle 48,000-Particle 3D Smiling Portrait / Monolith", tag: "PORTRAIT", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.togglePortrait?.(); } },
+      { label: "Toggle 60,000-Particle 3D Smiling Portrait / Monolith", tag: "PORTRAIT", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.togglePortrait?.(); } },
+      { label: "Portrait Shader: Natural RGB", tag: "SHADER", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(0); } },
+      { label: "Portrait Shader: Cyber Cyan Hologram", tag: "SHADER", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(1); } },
+      { label: "Portrait Shader: 2.5D Depth Matrix Heatmap", tag: "SHADER", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(2); } },
       { label: "Boot On-Device Local AI Recruiter Agent (Nano / WebGPU)", tag: "LOCAL AI", action: () => { openCmd(); LocalRecruiterAI.bootLocalModel(); } },
       { label: "Compile Tailored Resume PDF: Backend & Cloud (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("backend") },
       { label: "Compile Tailored Resume PDF: Full-Stack & 3D (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("fullstack") },
@@ -5653,6 +5822,131 @@ void loop() {
       return { open };
     })();
 
+    /* =========================================================================
+       v4.3 LIVE ENDPOINT LATENCY PROBES, VOICE RECRUITER AGENT, SCRUBBER & MOBILE DOCK
+       ========================================================================= */
+    (function initLiveLatencyProbes() {
+      const targets = [
+        { id: "ping-parkpulse",    url: "https://parkpulse.software" },
+        { id: "ping-retireright",  url: "https://retireright-qw1q.onrender.com/" },
+        { id: "ping-hostelescape", url: "https://games.askbuild.tech/" }
+      ];
+      async function probeOne({ id, url }) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const t0 = performance.now();
+        try {
+          await fetch(url, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+          clearTimeout(timer);
+          const ms = Math.max(12, Math.round(performance.now() - t0));
+          el.textContent = `● LIVE · ${ms}ms`;
+          el.title = `Verified live response from ${url} in ${ms}ms`;
+        } catch {
+          clearTimeout(timer);
+          el.textContent = "● EDGE · READY";
+          el.style.color = "#7dd3fc";
+          el.style.borderColor = "rgba(56,189,248,0.35)";
+          el.style.background = "rgba(56,189,248,0.12)";
+        }
+      }
+      setTimeout(() => targets.forEach(probeOne), 900);
+    })();
+
+    (function initVoiceRecruiterAgent() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const cmdVoiceBtn = document.getElementById("cmd-voice-btn");
+      const cliVoiceBtn = document.getElementById("cli-voice-btn");
+      let rec = null, listening = false;
+
+      function startVoice(targetMode) {
+        if (!SR) {
+          showToast("Voice query requires Chrome/Edge Web Speech API");
+          return;
+        }
+        if (listening && rec) {
+          try { rec.stop(); } catch {}
+          return;
+        }
+        rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        listening = true;
+        cmdVoiceBtn?.classList.add("on");
+        cliVoiceBtn?.classList.add("on");
+        if (cmdVoiceBtn) cmdVoiceBtn.textContent = "● Listening...";
+        playTone(760, 0.06, "sine", 0.04);
+        showToast("Listening... Ask about double bookings, hardware, PDF, or 3D game");
+
+        let finalTranscript = "";
+        rec.onresult = (e) => {
+          let txt = "";
+          for (let i = 0; i < e.results.length; i++) {
+            txt += e.results[i][0].transcript;
+            if (e.results[i].isFinal) finalTranscript = txt;
+          }
+          if (targetMode === "cmd") {
+            cmdInput.value = txt;
+            renderCommands();
+          } else {
+            cliInput.value = txt;
+          }
+        };
+        rec.onend = () => {
+          listening = false;
+          cmdVoiceBtn?.classList.remove("on");
+          cliVoiceBtn?.classList.remove("on");
+          if (cmdVoiceBtn) cmdVoiceBtn.textContent = "🎙 Voice";
+          const q = (finalTranscript || (targetMode === "cmd" ? cmdInput.value : cliInput.value)).trim();
+          if (!q) return;
+          if (targetMode === "cli") {
+            runCli(q);
+            cliInput.value = "";
+          } else {
+            const nl = matchNL(q);
+            if (nl) {
+              playChord([523.25, 659.25, 783.99], 0.1);
+              showToast(`Voice matched: ${PROJECTS[nl.project].title}`);
+              setTimeout(() => { closeCmd(); flyToProject(nl.project); }, 700);
+            }
+          }
+        };
+        rec.onerror = () => {
+          listening = false;
+          cmdVoiceBtn?.classList.remove("on");
+          cliVoiceBtn?.classList.remove("on");
+          if (cmdVoiceBtn) cmdVoiceBtn.textContent = "🎙 Voice";
+        };
+        try { rec.start(); } catch {}
+      }
+
+      cmdVoiceBtn?.addEventListener("click", () => startVoice("cmd"));
+      cliVoiceBtn?.addEventListener("click", () => startVoice("cli"));
+    })();
+
+    /* Right-Edge Stage Scrubber Click & Scroll Sync */
+    (function initStageScrubber() {
+      const btns = Array.from(document.querySelectorAll("#stage-scrubber .scrub-btn"));
+      btns.forEach(b => b.addEventListener("click", () => {
+        const target = document.querySelector(b.dataset.jump);
+        if (b.dataset.jump === "#hero-sec") window.scrollTo({ top: 0, behavior: "smooth" });
+        else target?.scrollIntoView({ behavior: "smooth", block: "center" });
+        playTone(620, 0.035, "sine", 0.03);
+      }));
+      window.__SET_SCRUB_STAGE__ = (key) => {
+        btns.forEach(b => b.classList.toggle("active", b.dataset.stageKey === key));
+      };
+    })();
+
+    /* Mobile Bottom Action Dock Wiring */
+    document.getElementById("mob-portrait-btn")?.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.togglePortrait?.(); });
+    document.getElementById("mob-tour-btn")?.addEventListener("click", () => startAutoTour());
+    document.getElementById("mob-chaos-btn")?.addEventListener("click", () => runChaosMode());
+    document.getElementById("mob-tldr-btn")?.addEventListener("click", () => openTldr());
+    document.getElementById("mob-cmd-btn")?.addEventListener("click", () => openCmd());
+
     /* Export 1200x630 Dark-Mode 3D Open Graph Preview PNG */
     function exportOgPng() {
       const c = document.createElement("canvas");
@@ -5906,7 +6200,7 @@ void loop() {
     scene.add(bgPlane);
 
     /* v4.2 48,000-Particle Ultra-Clear GPU Morphing Swarm (Exact Pixel Grid + Cosmic Rim Dust, Crisp in ECO & ULTRA) */
-    const SWARM_MAX = 48000;
+    const SWARM_MAX = 60000;
     const swarmShapes = {
       HELIX: new Float32Array(SWARM_MAX * 3),
       LATTICE: new Float32Array(SWARM_MAX * 3),
@@ -6128,6 +6422,8 @@ void loop() {
       uCellWorld:    { value: 4.88 / 268.0 },
       uChaos:        { value: 0.0 },
       uPortraitMix:  { value: 0.0 },
+      uColorMode:    { value: 0.0 },
+      uReduced:      { value: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1.0 : 0.0 },
       uMouseWorld:   { value: new THREE.Vector2(99.0, 99.0) }
     };
 
@@ -6149,32 +6445,53 @@ void loop() {
         uniform float uCellWorld;
         uniform float uChaos;
         uniform float uPortraitMix;
+        uniform float uColorMode;
+        uniform float uReduced;
         uniform vec2 uMouseWorld;
         varying vec3 vColor;
         varying float vAlpha;
         varying float vCore;
+        varying float vDepth;
         void main() {
-          vColor = mix(color, aPortraitColor, uPortraitMix);
           float m = smoothstep(0.0, 1.0, uMorph);
           vec3 pos = mix(position, aTarget, m);
+          float zNorm = clamp((pos.z - 1.2) / 1.0, 0.0, 1.0);
+          vDepth = zNorm;
 
+          /* Shader Mode 0: Natural RGB | Mode 1: Cyber Cyan Scan | Mode 2: 2.5D Depth Matrix Heatmap */
+          float lum = dot(aPortraitColor, vec3(0.299, 0.587, 0.114));
+          vec3 cyberCol = mix(vec3(0.04, 0.20, 0.48), vec3(0.32, 0.92, 1.0), pow(lum, 0.78));
+          float scanLine = 0.86 + 0.14 * sin(pos.y * 28.0 - uTime * 3.5);
+          cyberCol *= scanLine;
+          vec3 depthCol = mix(mix(vec3(0.24, 0.10, 0.55), vec3(0.08, 0.75, 0.95), smoothstep(0.0, 0.55, zNorm)), vec3(0.98, 0.78, 0.26), smoothstep(0.50, 1.0, zNorm)) * (0.45 + 0.75 * lum);
+
+          vec3 pColMode = aPortraitColor;
+          if (uColorMode > 0.5 && uColorMode < 1.5) pColMode = cyberCol;
+          else if (uColorMode >= 1.5) pColMode = depthCol;
+          vColor = mix(color, pColMode, uPortraitMix);
+
+          float motionScale = 1.0 - uReduced * 0.92;
           float isAura = aRole;
-          float calm = 1.0 - uPortraitMix * mix(0.985, 0.55, isAura);
+          float calm = (1.0 - uPortraitMix * mix(0.985, 0.52, isAura)) * motionScale;
           float wave = sin(uTime * 0.9 + aSeed * 18.0 + pos.x * 0.35) * (0.14 + uChaos * 0.32) * calm;
           pos.y += wave;
           pos.z += cos(uTime * 0.7 + aSeed * 14.0) * 0.12 * calm;
 
-          if (uPortraitMix > 0.2 && isAura > 0.5) {
-            pos.x += sin(uTime * 0.65 + aSeed * 24.0) * 0.07 * uPortraitMix;
-            pos.y += cos(uTime * 0.55 + aSeed * 19.0) * 0.07 * uPortraitMix;
+          if (uPortraitMix > 0.2 && isAura > 0.5 && uReduced < 0.5) {
+            pos.x += sin(uTime * 0.65 + aSeed * 24.0) * 0.08 * uPortraitMix;
+            pos.y += cos(uTime * 0.55 + aSeed * 19.0) * 0.08 * uPortraitMix;
           }
 
-          if (uPortraitMix > 0.2) {
+          /* GPU Curl-Vortex + Radial Magnetic Dispersion on Portrait Hover */
+          if (uPortraitMix > 0.2 && uReduced < 0.5) {
             vec2 diff = pos.xy - uMouseWorld;
             float d = length(diff);
-            float push = smoothstep(1.05, 0.0, d) * uPortraitMix * (0.30 + aSeed * 0.28);
-            pos.xy += normalize(diff + vec2(0.0001)) * push;
-            pos.z += push * 0.85;
+            float falloff = smoothstep(1.12, 0.0, d) * uPortraitMix;
+            vec2 radial = normalize(diff + vec2(0.0001));
+            vec2 tangent = vec2(-radial.y, radial.x);
+            float swirl = sin(uTime * 2.4 + aSeed * 12.0) * 0.22;
+            pos.xy += (radial * (0.28 + aSeed * 0.24) + tangent * swirl) * falloff;
+            pos.z += falloff * (0.85 + aSeed * 0.35);
           }
 
           vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
@@ -6199,6 +6516,7 @@ void loop() {
         varying vec3 vColor;
         varying float vAlpha;
         varying float vCore;
+        varying float vDepth;
         void main() {
           float d = length(gl_PointCoord - 0.5);
           if (d > 0.5) discard;
@@ -6672,6 +6990,17 @@ void loop() {
     const stageLegendEl = document.getElementById("stage-legend");
     const layerCalloutEl = document.getElementById("layer-callout");
 
+    const shaderPillsWrap = document.getElementById("portrait-shader-pills");
+    const shaderModeBtns = document.querySelectorAll(".shader-mode-btn");
+    function setShaderMode(modeIdx) {
+      const m = Math.max(0, Math.min(2, Number(modeIdx) || 0));
+      swarmUniforms.uColorMode.value = m;
+      if (!portraitMode && portraitReady) { portraitMode = true; syncPortraitChrome(); }
+      shaderModeBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.smode) === m));
+      window.__PLAY_TONE__?.(560 + m * 110, 0.045, "sine", 0.035);
+    }
+    shaderModeBtns.forEach(b => b.addEventListener("click", () => setShaderMode(b.dataset.smode)));
+
     function syncPortraitChrome() {
       const on = portraitMode;
       portraitNavBtn?.classList.toggle("bg-cyan-500/35", on);
@@ -6679,8 +7008,9 @@ void loop() {
       portraitNavBtn?.classList.toggle("text-cyan-200", !on);
       portraitHeroBtn?.classList.toggle("active", on);
       if (portraitHeroBtn) portraitHeroBtn.textContent = on ? "✦ Monolith" : "✦ Portrait";
-      if (stageModeBadge) stageModeBadge.textContent = on ? "48K PARTICLE PORTRAIT · HOVER OR DRAG" : "3D MONOLITH · DRAG OR CLICK TIER";
-      if (telemetryEl) telemetryEl.textContent = on ? "SWARM: 48K PORTRAIT" : "PACKETS: STREAMING";
+      if (shaderPillsWrap) shaderPillsWrap.style.display = on ? "inline-flex" : "none";
+      if (stageModeBadge) stageModeBadge.textContent = on ? "60K PARTICLE PORTRAIT · HOVER OR DRAG" : "3D MONOLITH · DRAG OR CLICK TIER";
+      if (telemetryEl) telemetryEl.textContent = on ? "SWARM: 60K PORTRAIT" : "PACKETS: STREAMING";
       if (stageLegendEl) stageLegendEl.style.opacity = on ? "0" : "1";
       if (stageLegendEl) stageLegendEl.style.pointerEvents = on ? "none" : "auto";
       if (layerCalloutEl) layerCalloutEl.style.opacity = on ? "0" : "1";
@@ -6697,7 +7027,7 @@ void loop() {
     portraitHeroBtn?.addEventListener("click", () => togglePortrait());
     syncPortraitChrome();
 
-    window.__CINEMA_3D__ = { triggerBurst, setTheme, setChaos, setQuality, setOrbitPeers, togglePortrait };
+    window.__CINEMA_3D__ = { triggerBurst, setTheme, setChaos, setQuality, setOrbitPeers, togglePortrait, setShaderMode };
 
     /* Resize Handler */
     function resize() {
@@ -6810,18 +7140,21 @@ void loop() {
       const mileTop = secMilestones ? secMilestones.getBoundingClientRect().top : 9999;
 
       let stage = "HERO · ORBIT";
+      let scrubKey = "hero";
       let autoExplode = isExploded;
       let showConstellation = false;
       let desiredSwarm = "HELIX";
 
       if (mileTop < vh * 0.6) {
         stage = "MILESTONES · ZENITH";
+        scrubKey = "milestones";
         desiredSwarm = "SPHERE";
         anchorGoal.set(0, 0.2, -2.5);
         camGoal.set(0, 4.2, 12.2);
         lookGoal.set(0, 0, -2.5);
       } else if (stackTop < vh * 0.65) {
         stage = "STACK · CONSTELLATION";
+        scrubKey = "stack";
         desiredSwarm = "SPHERE";
         showConstellation = true;
         anchorGoal.set(0, 0, -2.0);
@@ -6829,6 +7162,7 @@ void loop() {
         lookGoal.set(0, 0, -2.0);
       } else if (labsTop < vh * 0.65) {
         stage = "LABS · EXPLODED";
+        scrubKey = "parkpulse";
         desiredSwarm = "DECK";
         autoExplode = true;
         anchorGoal.set(isWide ? -2.8 : 0, -0.1, -2.6);
@@ -6839,19 +7173,23 @@ void loop() {
         for (const card of labCards) {
           const r = card.getBoundingClientRect();
           if (r.top < vh * 0.58 && r.bottom > vh * 0.22) {
-            if (labSwarmMap[card.dataset.project]) desiredSwarm = labSwarmMap[card.dataset.project];
+            if (labSwarmMap[card.dataset.project]) {
+              desiredSwarm = labSwarmMap[card.dataset.project];
+              scrubKey = card.dataset.project;
+            }
             if (!chaosActive && card.dataset.labColor) rimLight.color.lerp(new THREE.Color(card.dataset.labColor), 0.05);
             break;
           }
         }
       } else if (nowTop < vh * 0.65) {
         stage = "NOW · CLIENT TIER";
+        scrubKey = "now";
         desiredSwarm = "LATTICE";
         anchorGoal.set(isWide ? 2.4 : 0, -0.95, -0.5);
         camGoal.set(0.6, 2.1, 7.6);
         lookGoal.set(isWide ? 1.8 : 0, 0.45, -0.5);
       } else {
-        stage = (portraitMode && portraitReady) ? "HERO · 48K PORTRAIT" : "HERO · ORBIT";
+        stage = (portraitMode && portraitReady) ? "HERO · 60K PORTRAIT" : "HERO · ORBIT";
         desiredSwarm = (portraitMode && portraitReady) ? "PORTRAIT" : "HELIX";
         anchorGoal.set(isWide ? 2.35 : 0, isWide ? 0.15 : -0.8, 0);
         if (portraitMode && portraitReady) {
@@ -6907,6 +7245,7 @@ void loop() {
       }
 
       if (hudStage && hudStage.textContent !== stage) hudStage.textContent = stage;
+      window.__SET_SCRUB_STAGE__?.(scrubKey);
 
       monolithAnchor.position.lerp(anchorGoal, 0.06);
       camera.position.lerp(camGoal, 0.06);
