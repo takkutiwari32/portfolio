@@ -6,7 +6,7 @@
   <title>Bajrangi Bhatt — Full-Stack, Cloud &amp; Systems Engineer</title>
   <meta
     name="description"
-    content="Obsidian Spatial Cinema v3 portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building ACID-safe backends, 3D real-time cloud twins, and embedded hardware."
+    content="Obsidian Spatial Cinema v4 portfolio of Bajrangi Bhatt — B.E. CSE at DSATM Bengaluru building ACID-safe backends, 3D real-time cloud twins, and embedded hardware."
   />
 
   <!-- Open Graph & Twitter Card with Custom Dark-Mode 3D SVG Preview -->
@@ -23,7 +23,7 @@
   />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Bajrangi Bhatt — Full-Stack, Cloud &amp; Systems Engineer" />
-  <meta name="twitter:description" content="Obsidian Spatial Cinema v3 — Interactive 3D architecture monolith, Chaos Engineering mode &amp; 5 live executable systems &amp; 3D game labs." />
+  <meta name="twitter:description" content="Obsidian Spatial Cinema v4 — Interactive 3D architecture monolith, Chaos Engineering mode &amp; 5 live executable systems &amp; 3D game labs." />
   <meta name="theme-color" content="#03050a" />
 
   <!-- Custom BB SVG Favicon -->
@@ -757,6 +757,47 @@
 
     #telemetry-hud:hover { border-color: var(--accent-1); transform: translateY(-1px); }
 
+    
+    /* v4 Chess Board & SQLite WASM Sandbox Styles */
+    .chess-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 288px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85);
+    }
+    .chess-sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: background 0.14s ease;
+    }
+    .chess-sq.light { background: rgba(148, 163, 184, 0.22); }
+    .chess-sq.dark  { background: rgba(15, 23, 42, 0.85); }
+    .chess-sq.sel   { background: rgba(56, 189, 248, 0.42) !important; }
+    .chess-sq.last  { box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.65); }
+    .chess-sq.hint::after {
+      content: "";
+      width: 28%;
+      height: 28%;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.72);
+      position: absolute;
+    }
+    .chess-sq.hint-cap { box-shadow: inset 0 0 0 2.5px rgba(244, 63, 94, 0.85); }
+    .sql-res-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .sql-res-table th { text-align: left; padding: 0.35rem 0.5rem; background: rgba(56,189,248,0.12); color: #7dd3fc; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .sql-res-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; }
+
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--void); }
@@ -791,7 +832,7 @@
       </svg>
       <div class="font-mono text-2xl font-bold tracking-widest text-white" id="boot-pct">00%</div>
       <div class="font-mono text-[10px] tracking-[0.22em] text-sky-300/90 uppercase text-center px-4">
-        WEBGL2 · PMREM OPTICS · UNREAL BLOOM · CHROMA SHADER · LABS ONLINE
+        GPU SWARM 24K · PMREM OPTICS · LOCAL AI · WEB SERIAL · WASM LABS ONLINE
       </div>
     </div>
   </div>
@@ -830,6 +871,8 @@
     <div class="grid grid-cols-2 gap-1.5 text-[9.5px]">
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">ENV MAP</span><span id="prof-env" class="text-emerald-300 font-bold">PMREM</span></div>
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">uBLOOM</span><span id="prof-bloom" class="text-sky-300 font-bold">0.54</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">GPU API</span><span id="prof-api" class="text-amber-300 font-bold">WEBGL2</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">SWARM</span><span id="prof-swarm" class="text-sky-300 font-bold">24K · HELIX</span></div>
     </div>
     <div class="flex items-center justify-between gap-1 pt-1">
       <span class="text-[9.5px] text-slate-400">QUALITY:</span>
@@ -849,6 +892,8 @@
     <span id="hud-gpu" class="text-emerald-400">ULTRA</span>
     <span class="text-white/20">|</span>
     <span id="hud-stage" class="text-sky-300">HERO · ORBIT</span>
+    <span class="text-white/20">|</span>
+    <span id="hud-orbit" class="text-purple-300" title="Live Engineers in Orbit (Multi-Tab / Supabase Realtime)">👥 1 IN ORBIT</span>
     <span class="text-white/20">|</span>
     <span id="hud-xy" class="text-slate-400">X:0 Y:0</span>
   </button>
@@ -1378,9 +1423,16 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <span id="ds-status-label" class="font-mono text-[10.5px] font-bold text-emerald-400">● NODE ONLINE · FLOW NOMINAL</span>
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" id="ds-storm-btn" class="console-btn-ghost">🌧 Heavy Rain (Storm)</button>
-                  <button type="button" id="ds-clog-btn" class="console-btn-ghost">🧱 Drop Debris Clog</button>
+                  <button type="button" id="ds-storm-btn" class="console-btn-ghost">🌧 Heavy Rain</button>
+                  <button type="button" id="ds-clog-btn" class="console-btn-ghost">🧱 Debris Clog</button>
+                  <button type="button" id="ds-serial-btn" class="console-btn-ghost border-emerald-400/40 text-emerald-300" title="Stream real live voltages from a USB-connected ESP32 via Web Serial API">🔌 Plug In ESP32 (USB)</button>
+                  <button type="button" id="ds-sketch-btn" class="console-btn-ghost" title="Copy compatible ESP32 Arduino telemetry sketch">Sketch</button>
                 </div>
+              </div>
+
+              <div id="ds-serial-bar" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/35 font-mono text-[10px] text-emerald-200 flex items-center justify-between gap-2">
+                <span id="ds-serial-rx" class="truncate">USB SERIAL 115200 BAUD · AWAITING TELEMETRY PACKET...</span>
+                <span class="text-[9px] text-emerald-400 font-bold shrink-0">HIL LIVE</span>
               </div>
 
               <!-- Animated Pipe Cross-Section + Live ESP32 Oscilloscope -->
@@ -1714,6 +1766,62 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           <span class="font-mono text-[10px] font-bold text-sky-300 px-2.5 py-0.5 rounded-full bg-sky-400/10 border border-sky-400/25">HOLOGRAPHIC SHELL + NL QUERY</span>
         </div>
         <div id="cli-out" class="p-4 font-mono text-xs leading-relaxed max-h-56 overflow-y-auto text-slate-300 space-y-1.5 bg-slate-950/65"></div>
+
+        <!-- On-Demand SQLite WASM ParkPulse Schema Sandbox -->
+        <div id="cli-sql-lab" class="hidden border-t border-sky-400/30 bg-slate-950/90 p-4 space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              <span class="font-bold text-sky-300">SQLITE WASM SANDBOX · PARKPULSE SCHEMA</span>
+              <span id="sql-engine-badge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[9.5px] text-slate-400">IDLE</span>
+            </div>
+            <button type="button" id="sql-close-btn" class="console-btn-ghost">✕ Close SQL Lab</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sql-preset console-btn-ghost" data-sql="SELECT bay_code, floor, bay_type, status, hourly_rate FROM physical_bays ORDER BY floor, bay_code;">All Bays</button>
+            <button type="button" class="sql-preset console-btn-ghost" data-sql="SELECT f.name AS facility, COUNT(b.id) AS bookings, SUM(b.amount_inr) AS revenue_inr FROM facilities f JOIN bookings b ON f.id = b.facility_id GROUP BY f.id ORDER BY revenue_inr DESC;">Revenue by Facility</button>
+            <button type="button" class="sql-preset console-btn-ghost" data-sql="EXPLAIN QUERY PLAN SELECT * FROM physical_bays WHERE bay_code = 'EV-01' AND status = 'OPEN';">EXPLAIN Index Plan</button>
+            <button type="button" class="sql-preset console-btn-ghost" data-sql="SELECT b.tx_ref, p.bay_code, b.thread_id, b.http_status, b.lock_ms FROM bookings b JOIN physical_bays p ON b.bay_id = p.id ORDER BY b.id DESC;">Lock Audit Log</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="sql-query-input" class="flex-1 px-3 py-2 rounded-xl bg-black/70 border border-white/12 text-sky-200 outline-none focus:border-sky-400" value="SELECT bay_code, floor, bay_type, status, hourly_rate FROM physical_bays ORDER BY floor, bay_code;" spellcheck="false" />
+            <button type="button" id="sql-run-btn" class="console-btn shrink-0">▶ Execute SQL</button>
+          </div>
+          <div id="sql-result-box" class="max-h-52 overflow-auto rounded-xl bg-black/60 border border-white/10 p-2 text-slate-300"></div>
+        </div>
+
+        <!-- On-Demand Tactical Chess Web Worker Lab -->
+        <div id="cli-chess-lab" class="hidden border-t border-purple-400/30 bg-slate-950/90 p-4 space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+              <span class="font-bold text-purple-300">WEB WORKER CHESS ENGINE · ALPHA-BETA PRUNING</span>
+              <span id="chess-engine-meta" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[9.5px] text-emerald-300">READY · WHITE TO MOVE</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="chess-puzzle-btn" class="console-btn-ghost">Mate-in-2 Puzzle</button>
+              <button type="button" id="chess-reset-btn" class="console-btn-ghost">Reset</button>
+              <button type="button" id="chess-close-btn" class="console-btn-ghost">✕ Close</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-5 flex justify-center">
+              <div id="chess-board" class="chess-grid" aria-label="Interactive Chess Board"></div>
+            </div>
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">EVAL</div><div id="chess-eval" class="text-white font-bold">0.00</div></div>
+                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">NODES</div><div id="chess-nodes" class="text-sky-300 font-bold">0</div></div>
+                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">WORKER MS</div><div id="chess-ms" class="text-emerald-400 font-bold">0ms</div></div>
+              </div>
+              <div id="chess-status" class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-300 leading-relaxed">
+                Click any White piece to highlight legal moves. Black replies asynchronously via a dedicated background Web Worker thread (zero UI frame drops).
+              </div>
+              <div id="chess-moves" class="p-2.5 rounded-xl bg-black/55 border border-white/10 max-h-28 overflow-y-auto text-[11px] text-slate-400">Moves: —</div>
+            </div>
+          </div>
+        </div>
+
         <form id="cli-form" class="flex items-center gap-2.5 px-4 py-3 bg-white/[0.025] border-t border-white/10 font-mono text-xs">
           <span class="text-emerald-400 font-bold">❯</span>
           <input type="text" id="cli-input" class="flex-1 bg-transparent border-none outline-none text-white placeholder-slate-500" placeholder="Try 'help', 'chaos', 'tour', 'why-hire', 'palette crimson', or ask 'how did you prevent double bookings?'..." autocomplete="off" spellcheck="false" />
@@ -1725,6 +1833,10 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           <button type="button" class="console-btn-ghost" data-cmd="how did you prevent double bookings?">double bookings?</button>
           <button type="button" class="console-btn-ghost" data-cmd="show me hardware work">hardware work</button>
           <button type="button" class="console-btn-ghost" data-cmd="hostelescape">3d game</button>
+          <button type="button" class="console-btn-ghost border-sky-400/35 text-sky-200" data-cmd="sql-sandbox">sql-sandbox</button>
+          <button type="button" class="console-btn-ghost border-purple-400/35 text-purple-200" data-cmd="play-chess">play-chess</button>
+          <button type="button" class="console-btn-ghost" data-cmd="resume backend">compile resume</button>
+          <button type="button" class="console-btn-ghost" data-cmd="orbit-demo">orbit pulse</button>
           <button type="button" class="console-btn-ghost" data-cmd="burst">3d burst</button>
           <button type="button" class="console-btn-ghost" data-cmd="boot">replay boot</button>
         </div>
@@ -1740,7 +1852,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     <!-- Footer -->
     <footer class="pt-8 border-t border-white/10 flex items-center justify-between flex-wrap gap-4 text-sm text-slate-400">
       <div>
-        <strong class="text-white font-semibold">Bajrangi Bhatt</strong> · Obsidian Spatial Cinema v3 ·
+        <strong class="text-white font-semibold">Bajrangi Bhatt</strong> · Obsidian Spatial Cinema v4 ·
         <span class="font-mono text-sky-300 font-semibold">bajrangi.me</span>
       </div>
       <div class="flex items-center gap-5 font-mono text-xs">
@@ -1798,6 +1910,23 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10"><strong class="text-white">3D, WebGL Games &amp; Cloud:</strong> React 18, Next.js, TypeScript, Three.js WebGL (ParkPulse 3D twin &amp; <a href="https://games.askbuild.tech/" target="_blank" rel="noopener" class="text-rose-300 hover:underline">Hostel Escape 3D FPS</a>), Docker Compose, Caddy TLS, Azure VM CI/CD, TiDB Cloud, Supabase, Vercel.</div>
           <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10"><strong class="text-white">Embedded &amp; Client Engines:</strong> ESP32 C++ sensor-fusion (MQ-135, flow, water level), custom offline client-side PDF 1.4 binary compiler, Android Studio / Capacitor / Electron.</div>
         </div>
+        <!-- Self-Compiling Role-Tailored Resume Generator (ProCMS PDF 1.4 Engine) -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 border border-sky-400/30 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-mono text-[10.5px] font-bold text-sky-300 tracking-wider">SELF-COMPILING TAILORED RESUME · PROCMS PDF 1.4 ENGINE</span>
+            <span id="tldr-resume-meta" class="font-mono text-[10px] text-emerald-400 font-semibold">100% CLIENT-SIDE · &lt;5ms</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select Resume Role Track">
+            <button type="button" class="resume-track-btn console-btn-ghost active-tab" data-track="backend">Backend &amp; Cloud</button>
+            <button type="button" class="resume-track-btn console-btn-ghost" data-track="fullstack">Full-Stack &amp; 3D</button>
+            <button type="button" class="resume-track-btn console-btn-ghost" data-track="embedded">Embedded &amp; Systems</button>
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="tldr-track-desc" class="text-[11px] text-slate-300">Prioritizes ParkPulse ACID concurrency, TiDB, Docker/Azure CI/CD &amp; FastAPI.</span>
+            <button type="button" id="tldr-compile-resume-btn" class="console-btn shrink-0">⬇ Compile Tailored Resume PDF</button>
+          </div>
+        </div>
+
         <div class="flex flex-wrap gap-2.5 pt-2">
           <button type="button" onclick="copyPitchBrief()" class="btn-spatial btn-spatial-primary cursor-pointer">Copy Pitch Brief</button>
           <button type="button" onclick="copyEmailAddress()" class="btn-spatial cursor-pointer">Copy Email</button>
@@ -1816,11 +1945,22 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         <input type="text" id="cmd-input" class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-slate-500" placeholder="Ask ('how did you prevent double bookings?', 'hardware?') or run a command..." autocomplete="off" />
         <kbd class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300 border border-white/15">ESC</kbd>
       </div>
+      <div class="px-4 py-2 bg-white/[0.025] border-b border-white/[0.07] flex items-center justify-between flex-wrap gap-2 font-mono text-[10px]">
+        <div class="flex items-center gap-2">
+          <span id="cmd-ai-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="cmd-ai-status" class="text-slate-300">AI AGENT: INSTANT CLIENT INDEX (READY)</span>
+        </div>
+        <button type="button" id="cmd-ai-boot-btn" class="console-btn-ghost border-purple-400/40 text-purple-200">⚡ Boot Local LLM</button>
+      </div>
+      <div id="cmd-ai-prog-wrap" class="hidden px-4 py-1.5 bg-purple-950/35 border-b border-purple-400/20 font-mono text-[10px] text-purple-200 space-y-1">
+        <div class="flex justify-between"><span id="cmd-ai-prog-text">Initializing on-device weights...</span><span id="cmd-ai-prog-pct">0%</span></div>
+        <div class="h-1 rounded-full bg-white/10 overflow-hidden"><div id="cmd-ai-prog-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-purple-400 transition-all duration-200"></div></div>
+      </div>
       <div id="cmd-nl-answer" class="hidden mx-3 mt-3 p-3 rounded-xl bg-sky-500/10 border border-sky-400/35 text-xs text-slate-200 space-y-2"></div>
       <div id="cmd-results" class="max-h-72 overflow-y-auto p-2 space-y-0.5"></div>
       <div class="px-4 py-2 border-t border-white/10 flex items-center justify-between font-mono text-[9.5px] text-slate-500">
-        <span>↑↓ Navigate · ↵ Run / Fly to Lab</span>
-        <span>ZERO-LATENCY CLIENT INDEX</span>
+        <span>↑↓ Navigate · ↵ Run / Ask AI · Zero API Keys</span>
+        <span id="cmd-ai-badge">CHROME NANO / WEBGPU READY</span>
       </div>
     </div>
   </div>
@@ -1835,7 +1975,9 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       email: "bajrangibhatt572@gmail.com",
       resumeUrl: "",
       cgpa: "",
-      certificates: []
+      certificates: [],
+      supabaseUrl: "",      // Optional: paste your Supabase project URL to enable global multiplayer orbit
+      supabaseAnonKey: ""   // Optional: paste your Supabase anon key (zero-config multi-tab sync works automatically!)
     };
 
     const PROJECTS = {
@@ -1993,8 +2135,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       if (bootRaf) cancelAnimationFrame(bootRaf);
       bootSkipTimers.forEach(clearTimeout); bootSkipTimers = [];
       try {
-        if (!force && sessionStorage.getItem("bb_boot_v3")) return;
-        sessionStorage.setItem("bb_boot_v3", "1");
+        if (!force && sessionStorage.getItem("bb_boot_v4")) return;
+        sessionStorage.setItem("bb_boot_v4", "1");
       } catch {}
 
       overlay.classList.remove("hidden-boot", "opening");
@@ -3154,6 +3296,131 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         playMicroArp(587.33, [1, 1.25, 1.5, 1.875, 2], 42);
         showToast(`Compiled & downloaded ${totalPages}-page PDF (${blob.size}B in ${ms}ms)`);
       });
+
+      /* v4 Self-Compiling Role-Tailored Resume (Powered by ProCMS PDF 1.4 Engine) */
+      const RESUME_TRACKS = {
+        backend: {
+          label: "Backend & Cloud",
+          file: "Bajrangi_Bhatt_Backend_Cloud_Resume.pdf",
+          desc: "Prioritizes ParkPulse ACID concurrency, TiDB, Docker/Azure CI/CD & FastAPI.",
+          title: "Bajrangi Bhatt — Backend & Cloud Systems Engineer",
+          body: [
+            "Bengaluru, India | bajrangibhatt572@gmail.com | https://bajrangi.me | github.com/takkutiwari32",
+            "B.E. Computer Science & Engineering, DSATM Bengaluru (2025-2029) | Class XII: 90% | Class X: 95%",
+            "",
+            "## Core Backend & Cloud Architecture",
+            "- Languages & Frameworks: Java, Spring Boot 3, Python, FastAPI, C/C++, TypeScript, SQL",
+            "- Data & Concurrency: MySQL 8, TiDB Cloud, Flyway (34 migrations), JPA PESSIMISTIC_WRITE, STOMP WebSockets, Bucket4j, Testcontainers",
+            "- Cloud & Security: Docker Compose, Caddy TLS, Self-Hosted GitHub Actions CI/CD, Azure VM, Supabase, AES-256-GCM, HMAC-SHA256",
+            "",
+            "## Featured Production & Systems Projects",
+            "- ParkPulse (parkpulse.software) — Solo End-to-End Multi-Tenant Smart Parking OS: Eliminated bay double-booking via JPA PESSIMISTIC_WRITE row locks & idempotency keys (10-thread Testcontainers proven: 1 HTTP 201, 9 HTTP 409). Built TiDbLockSqlInspector for TiDB Cloud, STOMP /ws live streams, AES-256-GCM payment vault, HMAC-SHA256 gate QR, and automated Azure Docker/Caddy CI/CD.",
+            "- RetireRight (ANVATION 2026 24-Hr Hackathon) — Built FastAPI + vectorized NumPy 200-path Monte Carlo corpus simulator with strict 2.0s ThreadPoolExecutor yfinance timeout fallback.",
+            "- ProCMS — Cross-platform rich-text workspace with a custom zero-server client-side PDF 1.4 binary compiler (WinAnsi streams & exact 10-digit xref offsets) powering this exact resume.",
+            "- DrainSafe (1st Prize Winner, IDT DSATM) — ESP32 multi-sensor fusion (MQ-135 gas, water flow, water level) distinguishing storm runoff from physical blockages.",
+            "- Hostel Escape (games.askbuild.tech) — Three.js 3D first-person stealth browser game deployed on Vercel.",
+            "",
+            "## Achievements & Certifications",
+            "- 1st Prize Winner — DrainSafe Hardware & Telemetry Competition (IDT, DSATM Bengaluru)",
+            "- Microsoft Azure Fundamentals Online Certification (Cloud Concepts)",
+            "- ANVATION 2026 24-Hour FinTech Hackathon Finalist Ship (KSSEM Bengaluru)"
+          ].join("\n")
+        },
+        fullstack: {
+          label: "Full-Stack & 3D",
+          file: "Bajrangi_Bhatt_FullStack_3D_Resume.pdf",
+          desc: "Highlights React 18, Next.js, Three.js WebGL twins, Hostel Escape 3D FPS & AskBuild.",
+          title: "Bajrangi Bhatt — Full-Stack & 3D WebGL Engineer",
+          body: [
+            "Bengaluru, India | bajrangibhatt572@gmail.com | https://bajrangi.me | github.com/takkutiwari32",
+            "B.E. Computer Science & Engineering, DSATM Bengaluru (2025-2029) | Class XII: 90% | Class X: 95%",
+            "",
+            "## Full-Stack, 3D & Interactive Engineering Stack",
+            "- Frontend & 3D: React 18, Next.js, TypeScript, JavaScript, Three.js, WebGL2/GLSL Shaders, Tailwind CSS, Canvas 2D",
+            "- Backend & Realtime: Spring Boot 3, FastAPI, STOMP WebSockets, Supabase, MySQL 8, TiDB Cloud, Vercel, Render",
+            "- Cross-Platform: Android Studio, Capacitor, Electron, Offline PDF 1.4 Binary Serialization",
+            "",
+            "## Shipped Full-Stack & 3D Projects",
+            "- ParkPulse (parkpulse.software) — Multi-tenant smart parking OS featuring a Three.js 3D multi-floor digital twin synchronized over STOMP WebSockets, backed by Spring Boot 3 ACID locks & Docker/Caddy CI/CD.",
+            "- Hostel Escape (games.askbuild.tech) — First-person 3D stealth-escape browser game in Three.js with PointerLock FPS controls, 4 escalating difficulty tiers, patrol vision AI, and diegetic injury mechanics.",
+            "- AskBuild (Prototyping) — Developer marketplace & workspace built with Next.js, TypeScript, Tailwind CSS, and Supabase.",
+            "- ProCMS — Cross-platform Editor.js workspace (Android APK + Electron) featuring a custom offline client-side PDF 1.4 compiler (the engine compiling this resume right now).",
+            "- RetireRight (ANVATION 2026) — Interactive Monte Carlo retirement simulator with real-time percentile scrubbing and macro shock modeling.",
+            "",
+            "## Highlights",
+            "- 1st Prize Winner — DrainSafe IoT Competition (DSATM Bengaluru)",
+            "- Engineered bajrangi.me Spatial Cinema with PMREM studio optics, 24k GPU morphing swarm, Chaos Mode & WASM CLI labs"
+          ].join("\n")
+        },
+        embedded: {
+          label: "Embedded & Systems",
+          file: "Bajrangi_Bhatt_Embedded_Systems_Resume.pdf",
+          desc: "Leads with DrainSafe 1st Prize ESP32 IoT, C/C++/Verilog, PDF binary engine & concurrency.",
+          title: "Bajrangi Bhatt — Embedded, Hardware & Systems Engineer",
+          body: [
+            "Bengaluru, India | bajrangibhatt572@gmail.com | https://bajrangi.me | github.com/takkutiwari32",
+            "B.E. Computer Science & Engineering, DSATM Bengaluru (2025-2029) | Class XII: 90% | Class X: 95%",
+            "",
+            "## Systems, Hardware & Low-Level Stack",
+            "- Systems & HDL: C, C++, Embedded C++, Java, Python, Verilog HDL, Linux/Ubuntu, WSL, Docker, Bash",
+            "- Hardware & Telemetry: ESP32, Arduino UNO, MQ-135 Gas Sensor, Hall-Effect Water Flow Sensor, Water Level Sensor, Web Serial USB, Bluetooth Serial",
+            "- Engines & Concurrency: Client-Side PDF 1.4 Binary Compiler, JPA Row Locking, SQLite WASM, Web Workers, Three.js WebGL2/GLSL",
+            "",
+            "## Hardware & Systems Engineering Projects",
+            "- DrainSafe (1st Prize Winner, IDT DSATM) — ESP32 urban flood & blockage telemetry node fusing MQ-135 toxic gas, flow velocity, and water level sensors to eliminate false alarms during heavy rain; supports live Web Serial USB streaming.",
+            "- ESP32 Gas & Flame Detection System — Real-time hazardous gas & flame sensor prototype with LED/buzzer alerting.",
+            "- ProCMS Offline PDF 1.4 Compiler — Zero-dependency client-side binary compiler calculating WinAnsi byte streams and 10-digit xref offsets across Android (Capacitor) & desktop (Electron).",
+            "- ParkPulse (parkpulse.software) — ACID concurrency architecture (JPA PESSIMISTIC_WRITE, 10-thread Testcontainers proof, TiDB SQL sanitizer, AES-256-GCM vault, Azure Linux Docker/Caddy CI/CD).",
+            "- Hostel Escape (games.askbuild.tech) — Real-time 3D WebGL FPS engine with AABB corridor collision & stealth raycasting.",
+            "",
+            "## Awards & Hackathons",
+            "- 1st Prize Winner — DrainSafe Project Competition (IDT, DSATM Bengaluru)",
+            "- Edge of Intelligence 3-Day National Hardware Hackathon Participant (MakerSpace, DSATM)"
+          ].join("\n")
+        }
+      };
+
+      let selectedResumeTrack = "backend";
+      const trackBtns = document.querySelectorAll(".resume-track-btn");
+      const trackDescEl = document.getElementById("tldr-track-desc");
+      const resumeMetaEl = document.getElementById("tldr-resume-meta");
+
+      function selectResumeTrack(track) {
+        if (!RESUME_TRACKS[track]) return;
+        selectedResumeTrack = track;
+        trackBtns.forEach(b => b.classList.toggle("active-tab", b.dataset.track === track));
+        if (trackDescEl) trackDescEl.textContent = RESUME_TRACKS[track].desc;
+      }
+      trackBtns.forEach(b => b.addEventListener("click", () => {
+        selectResumeTrack(b.dataset.track);
+        playTone(620, 0.04, "sine", 0.035);
+      }));
+
+      function compileTailoredResume(track = selectedResumeTrack) {
+        const key = RESUME_TRACKS[track] ? track : "backend";
+        selectResumeTrack(key);
+        const spec = RESUME_TRACKS[key];
+        const t0 = performance.now();
+        const { pdf, totalPages } = buildRealPdfBinary(spec.title, spec.body);
+        const bytes = new Uint8Array(pdf.length);
+        for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = spec.file;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        if (resumeMetaEl) resumeMetaEl.textContent = `COMPILED ${blob.size}B (${totalPages}P) IN ${ms}ms ✓`;
+        playMicroArp(523.25, [1, 1.25, 1.5, 1.875, 2], 38);
+        showToast(`Compiled ${spec.label} Resume (${blob.size}B in ${ms}ms · 0 server calls)`);
+        return { size: blob.size, ms, file: spec.file };
+      }
+
+      document.getElementById("tldr-compile-resume-btn")?.addEventListener("click", () => compileTailoredResume(selectedResumeTrack));
+      window.__COMPILE_TAILORED_RESUME__ = compileTailoredResume;
     })();
 
     /* 13. LAB-04: DrainSafe Storm vs. Clog Sensor Fusion + Scrolling ESP32 Oscilloscope */
@@ -3232,10 +3499,131 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       }
       animatePipeAndScope();
 
+      let serialConnected = false, serialPort = null, serialReader = null;
+      let hwTelemetry = { gas: 140, flow: 14.0, lvl: 25, lastRx: 0 };
+      const serialBtn = document.getElementById("ds-serial-btn");
+      const sketchBtn = document.getElementById("ds-sketch-btn");
+      const serialBar = document.getElementById("ds-serial-bar");
+      const serialRxEl = document.getElementById("ds-serial-rx");
+
+      const ESP32_SKETCH = `// DrainSafe Web Serial Sketch (115200 baud) — bajrangi.me HIL Mode
+void setup() { Serial.begin(115200); }
+void loop() {
+  int gas = analogRead(34) / 4;      // MQ-135 ppm estimate
+  float flow = 14.2;                 // Hall-effect flow L/m
+  int level = map(analogRead(35), 0, 4095, 0, 100);
+  Serial.printf("{\"gas\":%d,\"flow\":%.1f,\"level\":%d}\n", gas, flow, level);
+  delay(500);
+}`;
+
+      sketchBtn?.addEventListener("click", () => {
+        safeCopy(ESP32_SKETCH, "Copied ESP32 Web Serial Arduino Sketch (115200 baud)");
+        playTone(700, 0.05, "sine", 0.035);
+      });
+
+      function parseEsp32Line(rawLine) {
+        const line = rawLine.trim();
+        if (!line) return;
+        if (serialRxEl) serialRxEl.textContent = `USB RX: ${line.slice(0, 64)}`;
+        try {
+          if (line.startsWith("{")) {
+            const obj = JSON.parse(line);
+            const g = Number(obj.gas ?? obj.mq135 ?? obj.ppm);
+            const fl = Number(obj.flow ?? obj.lpm);
+            const lv = Number(obj.level ?? obj.lvl ?? obj.water);
+            if (!Number.isNaN(g)) hwTelemetry.gas = Math.max(0, Math.round(g));
+            if (!Number.isNaN(fl)) hwTelemetry.flow = Math.max(0, +fl.toFixed(1));
+            if (!Number.isNaN(lv)) hwTelemetry.lvl = Math.max(0, Math.min(100, Math.round(lv)));
+            hwTelemetry.lastRx = Date.now();
+            tickSensors();
+            return;
+          }
+        } catch {}
+        const gM = line.match(/gas[:=]\s*([\d.]+)/i);
+        const fM = line.match(/flow[:=]\s*([\d.]+)/i);
+        const lM = line.match(/(?:lvl|level)[:=]\s*([\d.]+)/i);
+        if (gM || fM || lM) {
+          if (gM) hwTelemetry.gas = Math.round(Number(gM[1]));
+          if (fM) hwTelemetry.flow = +Number(fM[1]).toFixed(1);
+          if (lM) hwTelemetry.lvl = Math.min(100, Math.round(Number(lM[1])));
+          hwTelemetry.lastRx = Date.now();
+          tickSensors();
+          return;
+        }
+        const csv = line.split(",").map(s => Number(s.trim()));
+        if (csv.length >= 3 && csv.every(n => !Number.isNaN(n))) {
+          hwTelemetry.gas = Math.round(csv[0]);
+          hwTelemetry.flow = +csv[1].toFixed(1);
+          hwTelemetry.lvl = Math.min(100, Math.round(csv[2]));
+          hwTelemetry.lastRx = Date.now();
+          tickSensors();
+        }
+      }
+
+      async function disconnectEsp32() {
+        serialConnected = false;
+        try { if (serialReader) { await serialReader.cancel(); serialReader = null; } } catch {}
+        try { if (serialPort) { await serialPort.close(); serialPort = null; } } catch {}
+        serialBtn?.classList.remove("active-tab");
+        if (serialBtn) serialBtn.textContent = "🔌 Plug In ESP32 (USB)";
+        serialBar?.classList.add("hidden");
+        tickSensors();
+      }
+
+      async function toggleEsp32Serial() {
+        if (serialConnected) {
+          await disconnectEsp32();
+          showToast("Disconnected USB ESP32 · Returned to Simulator");
+          return;
+        }
+        if (!("serial" in navigator)) {
+          showToast("Web Serial requires desktop Chrome/Edge over HTTPS — click Sketch to copy firmware");
+          return;
+        }
+        try {
+          serialPort = await navigator.serial.requestPort();
+          await serialPort.open({ baudRate: 115200 });
+          serialConnected = true;
+          serialBtn?.classList.add("active-tab");
+          if (serialBtn) serialBtn.textContent = "🔌 Disconnect ESP32";
+          serialBar?.classList.remove("hidden");
+          if (serialRxEl) serialRxEl.textContent = "ESP32 USB CONNECTED (115200 BAUD) · LISTENING...";
+          playMicroArp(440, [1, 1.25, 1.5, 2], 40);
+          showToast("Hardware-in-the-Loop Active: Streaming live ESP32 USB Serial!");
+
+          const decoder = new TextDecoderStream();
+          serialPort.readable.pipeTo(decoder.writable).catch(() => {});
+          serialReader = decoder.readable.getReader();
+          let buf = "";
+          (async function readLoop() {
+            try {
+              while (serialConnected && serialReader) {
+                const { value, done } = await serialReader.read();
+                if (done) break;
+                buf += value;
+                const lines = buf.split(/
+?
+/);
+                buf = lines.pop() || "";
+                lines.forEach(parseEsp32Line);
+              }
+            } catch {}
+            if (serialConnected) disconnectEsp32();
+          })();
+        } catch (err) {
+          if (err && err.name !== "NotFoundError") showToast(`USB Serial: ${err.message || "Connection cancelled"}`);
+        }
+      }
+      serialBtn?.addEventListener("click", toggleEsp32Serial);
+      window.__CONNECT_ESP32__ = toggleEsp32Serial;
+
       function tickSensors() {
-        const gas = clogged ? 660 + Math.floor(Math.random() * 65) : 132 + Math.floor(Math.random() * 22);
-        const flow = clogged ? (0.3 + Math.random() * 0.5).toFixed(1) : storm ? (19.2 + Math.random() * 2.4).toFixed(1) : (13.6 + Math.random() * 1.8).toFixed(1);
-        const lvl = clogged ? 89 + Math.floor(Math.random() * 7) : storm ? 66 + Math.floor(Math.random() * 7) : 24 + Math.floor(Math.random() * 6);
+        const useHw = serialConnected && (Date.now() - hwTelemetry.lastRx < 6000);
+        const gas = useHw ? hwTelemetry.gas : (clogged ? 660 + Math.floor(Math.random() * 65) : 132 + Math.floor(Math.random() * 22));
+        const flow = useHw ? hwTelemetry.flow.toFixed(1) : (clogged ? (0.3 + Math.random() * 0.5).toFixed(1) : storm ? (19.2 + Math.random() * 2.4).toFixed(1) : (13.6 + Math.random() * 1.8).toFixed(1));
+        const lvl = useHw ? hwTelemetry.lvl : (clogged ? 89 + Math.floor(Math.random() * 7) : storm ? 66 + Math.floor(Math.random() * 7) : 24 + Math.floor(Math.random() * 6));
+        const isAlert = useHw ? (lvl >= 75 && Number(flow) < 3.0) || gas >= 450 : clogged;
+        const isStormRun = useHw ? (lvl >= 55 && Number(flow) >= 12.0 && gas < 450) : storm;
 
         scopeHist.gas.push(Math.min(1, gas / 800)); scopeHist.gas.shift();
         scopeHist.flow.push(Math.min(1, Number(flow) / 24)); scopeHist.flow.shift();
@@ -3250,25 +3638,26 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         lvlBar.style.width = `${lvl}%`;
 
         [gasVal, flowVal, lvlVal].forEach(el => {
-          el.className = `text-sm font-bold mt-0.5 ${clogged ? "text-rose-400" : storm ? "text-sky-300" : "text-emerald-400"}`;
+          el.className = `text-sm font-bold mt-0.5 ${isAlert ? "text-rose-400" : isStormRun ? "text-sky-300" : "text-emerald-400"}`;
         });
         [gasBar, flowBar, lvlBar].forEach(el => {
-          el.className = `h-full rounded-full transition-all duration-500 ${clogged ? "bg-rose-500" : storm ? "bg-sky-400" : "bg-emerald-400"}`;
+          el.className = `h-full rounded-full transition-all duration-500 ${isAlert ? "bg-rose-500" : isStormRun ? "bg-sky-400" : "bg-emerald-400"}`;
         });
 
-        water.setAttribute("y", clogged ? "26" : storm ? "40" : "62");
-        water.setAttribute("height", clogged ? "56" : storm ? "42" : "20");
-        water.setAttribute("fill", clogged ? "url(#warnGrad)" : "url(#waterGrad)");
-        debris.setAttribute("opacity", clogged ? "1" : "0");
+        water.setAttribute("y", isAlert ? "26" : isStormRun ? "40" : "62");
+        water.setAttribute("height", isAlert ? "56" : isStormRun ? "42" : "20");
+        water.setAttribute("fill", isAlert ? "url(#warnGrad)" : "url(#waterGrad)");
+        debris.setAttribute("opacity", isAlert ? "1" : "0");
 
-        if (clogged) {
-          status.textContent = "▲ CRITICAL: BLOCKAGE & TOXIC GAS ALERT";
+        const prefix = serialConnected ? "USB ESP32 LIVE · " : "";
+        if (isAlert) {
+          status.textContent = `▲ ${prefix}CRITICAL: BLOCKAGE & TOXIC GAS ALERT`;
           status.className = "font-mono text-[10.5px] font-bold text-rose-400";
-        } else if (storm) {
-          status.textContent = "● STORM RUNOFF · FLOW HEALTHY (NO FALSE ALARM)";
+        } else if (isStormRun) {
+          status.textContent = `● ${prefix}STORM RUNOFF · FLOW HEALTHY (NO FALSE ALARM)`;
           status.className = "font-mono text-[10.5px] font-bold text-sky-300";
         } else {
-          status.textContent = "● NODE ONLINE · FLOW NOMINAL";
+          status.textContent = `● ${prefix}NODE ONLINE · FLOW NOMINAL`;
           status.className = "font-mono text-[10.5px] font-bold text-emerald-400";
         }
       }
@@ -3737,7 +4126,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       }
     }
 
-    function runChaosMode() {
+    function runChaosMode(fromRemote = false) {
       if (chaosRunning) {
         clearChaosState(true);
         showToast("Chaos Fault Aborted · Nominal State Restored");
@@ -3758,6 +4147,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       bText.textContent = "STAGE 1/3 · FAULT INJECTED (L2 DB DEGRADED · 429 SPIKE · YFINANCE TIMEOUT)";
 
       window.__CINEMA_3D__?.setChaos(true);
+      if (!fromRemote) window.__ORBIT_SYNC__?.broadcast("chaos");
       window.__PARKPULSE_CHAOS__?.("fault");
       window.__HOSTEL_CHAOS__?.(true);
       playTone(210, 0.28, "sawtooth", 0.045);
@@ -3909,23 +4299,40 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       }
       if (cmd === "burst") { window.__CINEMA_3D__?.triggerBurst(); window.scrollTo({ top: 0, behavior: "smooth" }); printCli("Dispatched 3D traffic burst across all 4 spatial tiers."); return; }
       if (cmd === "contact") { copyEmailAddress(); printCli(`<strong class="text-sky-300">email:</strong> bajrangibhatt572@gmail.com (copied) · <strong class="text-sky-300">github:</strong> @takkutiwari32`); return; }
+      if (cmd === "sql-sandbox" || cmd === "sql") { SqlSandbox.open(); printCli("Booted in-browser SQLite WASM sandbox with ParkPulse schema."); return; }
+      if (cmd === "play-chess" || cmd === "chess") { ChessLab.open(false); printCli("Launched Web Worker Alpha-Beta Chess Engine inside console."); return; }
+      if (cmd === "ai-boot" || cmd === "llm") { openCmd(); setTimeout(() => LocalRecruiterAI.bootLocalModel(), 180); printCli("Booting On-Device Local AI Recruiter Agent..."); return; }
+      if (cmd === "esp32" || cmd === "serial") { document.getElementById("lab-drainsafe").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => window.__CONNECT_ESP32__?.(), 400); printCli("Opening Web Serial USB selector for real ESP32 hardware..."); return; }
+      if (cmd === "orbit-demo" || cmd === "orbit") { OrbitPresence.toggleDemoPeers(); printCli("Toggled Engineers-in-Orbit multiplayer presence trails."); return; }
+      if (cmd.startsWith("resume")) {
+        const track = cmd.split(" ")[1] || "backend";
+        const r = window.__COMPILE_TAILORED_RESUME__?.(track);
+        if (r) printCli(`<strong class="text-emerald-400">PDF 1.4 COMPILED:</strong> ${r.file} (${r.size}B in ${r.ms}ms, 0 server calls).`);
+        return;
+      }
       if (cmd === "game" || cmd === "hostel" || cmd === "hostel-escape") { flyToProject("hostelescape"); printCli(`Flying to <strong class="text-white">Hostel Escape</strong> (games.askbuild.tech) &amp; opening Engine X-Ray...`); return; }
       if (PROJECTS[cmd]) { flyToProject(cmd); printCli(`Flying to <strong class="text-white">${PROJECTS[cmd].title}</strong> &amp; opening Architecture X-Ray...`); return; }
       if (cmd === "whoami") { printCli(`<strong class="text-sky-300">Bajrangi Bhatt</strong> — B.E. CSE @ DSATM Bengaluru (2025–2029) · Full-Stack, Cloud &amp; Systems Engineer.`); return; }
       if (cmd === "help") {
-        printCli(`Commands: <code class="text-sky-300">whoami</code> · <code class="text-sky-300">why-hire</code> · <code class="text-sky-300">recruiter</code> · <code class="text-sky-300">chaos</code> · <code class="text-sky-300">tour</code> · <code class="text-sky-300">ambient</code> · <code class="text-sky-300">profiler</code> · <code class="text-sky-300">architecture</code> · <code class="text-sky-300">achievements</code> · <code class="text-sky-300">parkpulse</code> · <code class="text-sky-300">retireright</code> · <code class="text-sky-300">procms</code> · <code class="text-sky-300">drainsafe</code> · <code class="text-sky-300">hostelescape</code> · <code class="text-sky-300">palette aurora|crimson|emerald</code> · <code class="text-sky-300">bloom</code> · <code class="text-sky-300">burst</code> · <code class="text-sky-300">boot</code> · <code class="text-sky-300">contact</code> · <code class="text-sky-300">clear</code> — or ask any plain-English question.`);
+        printCli(`Commands: <code class="text-sky-300">sql-sandbox</code> · <code class="text-purple-300">play-chess</code> · <code class="text-emerald-300">resume backend|fullstack|embedded</code> · <code class="text-sky-300">ai-boot</code> · <code class="text-sky-300">esp32</code> · <code class="text-sky-300">orbit-demo</code> · <code class="text-sky-300">chaos</code> · <code class="text-sky-300">tour</code> · <code class="text-sky-300">why-hire</code> · <code class="text-sky-300">parkpulse</code> · <code class="text-sky-300">retireright</code> · <code class="text-sky-300">procms</code> · <code class="text-sky-300">drainsafe</code> · <code class="text-sky-300">hostelescape</code> · <code class="text-sky-300">palette aurora|crimson|emerald</code> · <code class="text-sky-300">burst</code> · <code class="text-sky-300">clear</code> — or ask any plain-English question.`);
         return;
       }
       const nl = matchNL(cmd);
-      if (nl) {
-        printCli(`<strong class="text-sky-300">ANSWER:</strong> ${nl.answer} <button type="button" onclick="flyToProject('${nl.project}')" class="ml-1 underline text-emerald-300 hover:text-white cursor-pointer">[Fly to ${PROJECTS[nl.project].title} &amp; Open X-Ray ↗]</button>`);
-        flyToProject(nl.project);
+      if (nl || LocalRecruiterAI.getMode() !== "index" || cmd.includes("?") || cmd.split(" ").length >= 3) {
+        const line = document.createElement("div");
+        line.innerHTML = `<strong class="text-sky-300">AI AGENT:</strong> <span class="ai-stream">Thinking...</span>`;
+        cliOut.appendChild(line);
+        const span = line.querySelector(".ai-stream");
+        LocalRecruiterAI.ask(raw, txtChunk => { span.textContent = txtChunk; cliOut.scrollTop = cliOut.scrollHeight; }).then(res => {
+          span.innerHTML = `${res.text} <span class="text-[10px] text-purple-300">[${res.engine}]</span> <button type="button" onclick="flyToProject('${res.project}')" class="ml-1 underline text-emerald-300 hover:text-white cursor-pointer">[Fly to ${PROJECTS[res.project].title} X-Ray ↗]</button>`;
+          if (nl) flyToProject(res.project);
+        });
         return;
       }
       printCli(`<span class="text-rose-400">Unknown command:</span> ${cmd}. Type <code class="text-sky-300">help</code> or ask a question.`);
     }
 
-    printCli(`<span class="text-slate-500"># bajrangi.me spatial shell v3 — type 'help', 'chaos', 'tour', or ask a plain-English question</span>`);
+    printCli(`<span class="text-slate-500"># bajrangi.me spatial shell v4 — type 'help', 'chaos', 'tour', or ask a plain-English question</span>`);
     document.getElementById("cli-form").addEventListener("submit", e => { e.preventDefault(); runCli(cliInput.value); cliInput.value = ""; });
     document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => runCli(b.dataset.cmd)));
 
@@ -3937,6 +4344,14 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     let cmdIdx = 0, activeNlMatch = null;
 
     const COMMANDS = [
+      { label: "Boot On-Device Local AI Recruiter Agent (Nano / WebGPU)", tag: "LOCAL AI", action: () => { openCmd(); LocalRecruiterAI.bootLocalModel(); } },
+      { label: "Compile Tailored Resume PDF: Backend & Cloud (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("backend") },
+      { label: "Compile Tailored Resume PDF: Full-Stack & 3D (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("fullstack") },
+      { label: "Compile Tailored Resume PDF: Embedded & Systems (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("embedded") },
+      { label: "Launch SQLite WASM ParkPulse SQL Sandbox", tag: "WASM SQL", action: () => SqlSandbox.open() },
+      { label: "Launch Web Worker Alpha-Beta Tactical Chess Lab", tag: "CHESS AI", action: () => ChessLab.open(false) },
+      { label: "Plug In Real ESP32 via USB (Web Serial HIL Mode)", tag: "USB IOT", action: () => { document.getElementById("lab-drainsafe").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => window.__CONNECT_ESP32__?.(), 400); } },
+      { label: "Toggle Engineers-in-Orbit Multiplayer Trails", tag: "ORBIT", action: () => OrbitPresence.toggleDemoPeers() },
       { label: "Inject Live Chaos Engineering Fault (11s Self-Heal)", tag: "CHAOS", action: () => runChaosMode() },
       { label: "Start 30-Second Cinematic Auto-Pilot Tour", tag: "TOUR", action: () => startAutoTour() },
       { label: "Toggle Scroll-Reactive Generative Ambient Synth", tag: "AUDIO", action: () => toggleAmbientSynth() },
@@ -3972,10 +4387,20 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     function renderCommands() {
       const q = cmdInput.value.trim();
       activeNlMatch = q.length > 2 ? matchNL(q) : null;
-      if (activeNlMatch) {
+      if (activeNlMatch || (q.length > 6 && LocalRecruiterAI.getMode() !== "index")) {
+        const projKey = activeNlMatch?.project || "parkpulse";
+        const baseAns = activeNlMatch ? activeNlMatch.answer : "Press Ask Local AI to stream an on-device answer grounded in Bajrangi's architecture.";
         cmdNl.classList.remove("hidden");
-        cmdNl.innerHTML = `<div class="font-mono text-[10px] font-bold text-sky-300">INSTANT RECRUITER ANSWER</div><p class="leading-relaxed">${activeNlMatch.answer}</p><button type="button" id="cmd-nl-go" class="console-btn">Fly to ${PROJECTS[activeNlMatch.project].title} &amp; Open X-Ray →</button>`;
-        document.getElementById("cmd-nl-go").addEventListener("click", () => { const pk = activeNlMatch.project; closeCmd(); flyToProject(pk); });
+        cmdNl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] font-bold text-sky-300" id="cmd-nl-hdr">${LocalRecruiterAI.getMode() === "index" ? "INSTANT RECRUITER ANSWER" : "ON-DEVICE LOCAL AI READY"}</span><button type="button" id="cmd-nl-ask" class="console-btn-ghost border-purple-400/40 text-purple-200 text-[9.5px]">✨ Stream Local AI Answer</button></div><p id="cmd-nl-body" class="leading-relaxed">${baseAns}</p><button type="button" id="cmd-nl-go" class="console-btn">Fly to ${PROJECTS[projKey].title} &amp; Open X-Ray →</button>`;
+        document.getElementById("cmd-nl-go").addEventListener("click", () => { closeCmd(); flyToProject(projKey); });
+        document.getElementById("cmd-nl-ask").addEventListener("click", async () => {
+          if (LocalRecruiterAI.getMode() === "index") await LocalRecruiterAI.bootLocalModel();
+          const bodyEl = document.getElementById("cmd-nl-body");
+          const hdrEl = document.getElementById("cmd-nl-hdr");
+          if (bodyEl) bodyEl.textContent = "Streaming on-device response...";
+          const out = await LocalRecruiterAI.ask(q, chunk => { if (bodyEl) bodyEl.textContent = chunk; });
+          if (hdrEl) hdrEl.textContent = `ANSWERED BY ${out.engine}`;
+        });
       } else {
         cmdNl.classList.add("hidden");
       }
@@ -4071,6 +4496,678 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
 
     document.getElementById("copy-email-btn").addEventListener("click", copyEmailAddress);
     document.getElementById("copy-brief-btn").addEventListener("click", copyPitchBrief);
+
+
+    /* =========================================================================
+       v4 ENGINE A: ON-DEVICE LOCAL AI RECRUITER AGENT (CHROME NANO + WEBGPU LLM)
+       ========================================================================= */
+    const LocalRecruiterAI = (function initLocalAI() {
+      const statusEl = document.getElementById("cmd-ai-status");
+      const dotEl = document.getElementById("cmd-ai-dot");
+      const bootBtn = document.getElementById("cmd-ai-boot-btn");
+      const badgeEl = document.getElementById("cmd-ai-badge");
+      const progWrap = document.getElementById("cmd-ai-prog-wrap");
+      const progText = document.getElementById("cmd-ai-prog-text");
+      const progPct = document.getElementById("cmd-ai-prog-pct");
+      const progBar = document.getElementById("cmd-ai-prog-bar");
+
+      const SYSTEM_CONTEXT = [
+        "You are Bajrangi Bhatt's concise engineering portfolio assistant (max 3 crisp sentences).",
+        "Facts: Bajrangi Bhatt is a B.E. CSE undergraduate at DSATM Bengaluru (2025-2029, Class X 95%, Class XII 90%).",
+        "1. ParkPulse (parkpulse.software): Solo multi-tenant smart parking OS with Spring Boot 3, React 18, Three.js 3D twin, MySQL/TiDB (34 Flyway migrations), JPA PESSIMISTIC_WRITE locks (10-thread Testcontainers proven: 1 HTTP 201, 9 HTTP 409), TiDbLockSqlInspector, STOMP WebSockets, Bucket4j, AES-256-GCM vault, HMAC-SHA256 QR, Azure Docker/Caddy CI/CD.",
+        "2. RetireRight (ANVATION 2026 24-hr hackathon): FastAPI + vectorized NumPy 200-path Monte Carlo corpus simulator with strict 2.0s ThreadPoolExecutor yfinance timeout fallback.",
+        "3. ProCMS: Cross-platform Editor.js workspace (Android Capacitor + Electron) with a custom zero-server client-side PDF 1.4 binary compiler (WinAnsi + 10-digit xref offsets).",
+        "4. DrainSafe (1st Prize Winner, IDT DSATM): ESP32 + MQ-135 gas, water flow & water level sensor-fusion preventing false alarms during storm runoff, with Web Serial USB Hardware-in-the-Loop support.",
+        "5. Hostel Escape (games.askbuild.tech): Three.js 3D first-person stealth browser game with PointerLock FPS controls, 4 difficulty tiers, patrol vision AI, and diegetic injury mechanics.",
+        "6. Currently building AskBuild (Next.js, TypeScript, Supabase)."
+      ].join(" ");
+
+      let mode = "index"; // index | nano | webllm
+      let nanoSession = null;
+      let webllmEngine = null;
+      let booting = false;
+
+      async function detectCapabilities() {
+        const hasNano = typeof window.LanguageModel !== "undefined" || !!(window.ai && window.ai.languageModel);
+        const hasGpu = !!navigator.gpu;
+        if (badgeEl) {
+          badgeEl.textContent = hasNano ? "CHROME GEMINI NANO DETECTED" : hasGpu ? "WEBGPU LLM READY" : "CLIENT SEMANTIC INDEX";
+        }
+        if (hasNano && bootBtn) bootBtn.textContent = "⚡ Boot Gemini Nano (0MB)";
+        else if (hasGpu && bootBtn) bootBtn.textContent = "⚡ Boot WebGPU LLM";
+      }
+      detectCapabilities();
+
+      async function bootLocalModel() {
+        if (booting) return;
+        if (mode !== "index") {
+          showToast(`Local AI already running (${mode.toUpperCase()})`);
+          return;
+        }
+        booting = true;
+        if (bootBtn) bootBtn.disabled = true;
+        progWrap?.classList.remove("hidden");
+
+        /* Path 1: Chrome Built-in LanguageModel (Gemini Nano — zero download) */
+        try {
+          const lm = window.LanguageModel || window.ai?.languageModel;
+          if (lm) {
+            const avail = lm.availability ? await lm.availability() : "available";
+            if (avail !== "unavailable") {
+              if (progText) progText.textContent = "Attaching Chrome Built-in Gemini Nano...";
+              if (progPct) progPct.textContent = "65%";
+              if (progBar) progBar.style.width = "65%";
+              nanoSession = await lm.create({
+                systemPrompt: SYSTEM_CONTEXT,
+                monitor(m) {
+                  m.addEventListener("downloadprogress", e => {
+                    const pct = Math.round((e.loaded || 0) * 100);
+                    if (progPct) progPct.textContent = `${pct}%`;
+                    if (progBar) progBar.style.width = `${pct}%`;
+                  });
+                }
+              });
+              mode = "nano";
+              if (statusEl) statusEl.textContent = "AI AGENT: CHROME GEMINI NANO (ON-DEVICE)";
+              if (dotEl) dotEl.className = "w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse";
+              if (bootBtn) { bootBtn.textContent = "● NANO ACTIVE"; bootBtn.classList.add("active-tab"); bootBtn.disabled = false; }
+              progWrap?.classList.add("hidden");
+              booting = false;
+              playMicroArp(523.25, [1, 1.25, 1.5, 2], 40);
+              showToast("Chrome Built-in Gemini Nano Ready (Zero API Keys)");
+              return;
+            }
+          }
+        } catch {}
+
+        /* Path 2: Universal WebGPU LLM via @mlc-ai/web-llm */
+        if (navigator.gpu) {
+          try {
+            if (progText) progText.textContent = "Loading @mlc-ai/web-llm (SmolLM2-360M WebGPU)...";
+            const webllm = await import("https://esm.run/@mlc-ai/web-llm");
+            webllmEngine = await webllm.CreateMLCEngine("SmolLM2-360M-Instruct-q4f16_1-MLC", {
+              initProgressCallback: (rep) => {
+                const pct = Math.round((rep.progress || 0) * 100);
+                if (progText) progText.textContent = (rep.text || "Loading WebGPU shards...").slice(0, 52);
+                if (progPct) progPct.textContent = `${pct}%`;
+                if (progBar) progBar.style.width = `${pct}%`;
+              }
+            });
+            mode = "webllm";
+            if (statusEl) statusEl.textContent = "AI AGENT: WEBGPU LLM (SMOLLM2 ON-DEVICE)";
+            if (dotEl) dotEl.className = "w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse";
+            if (bootBtn) { bootBtn.textContent = "● WEBGPU ACTIVE"; bootBtn.classList.add("active-tab"); bootBtn.disabled = false; }
+            progWrap?.classList.add("hidden");
+            booting = false;
+            playMicroArp(523.25, [1, 1.25, 1.5, 2], 40);
+            showToast("WebGPU On-Device LLM Ready!");
+            return;
+          } catch (err) {
+            if (progText) progText.textContent = "WebGPU LLM unavailable — staying on Instant Client Index";
+            setTimeout(() => progWrap?.classList.add("hidden"), 2200);
+          }
+        } else {
+          if (progText) progText.textContent = "No Chrome AI / WebGPU detected — using Instant Semantic Index";
+          setTimeout(() => progWrap?.classList.add("hidden"), 2200);
+        }
+
+        if (bootBtn) { bootBtn.disabled = false; bootBtn.textContent = "Instant Index Active"; }
+        booting = false;
+        showToast("Using Zero-Latency Client Semantic Index");
+      }
+
+      async function ask(question, onToken) {
+        const fallback = matchNL(question);
+        if (mode === "nano" && nanoSession) {
+          try {
+            if (nanoSession.promptStreaming) {
+              let full = "";
+              for await (const chunk of nanoSession.promptStreaming(question)) {
+                full = chunk.startsWith(full) ? chunk : full + chunk;
+                onToken?.(full);
+              }
+              return { text: full, project: fallback?.project || "parkpulse", engine: "GEMINI NANO" };
+            }
+            const res = await nanoSession.prompt(question);
+            onToken?.(res);
+            return { text: res, project: fallback?.project || "parkpulse", engine: "GEMINI NANO" };
+          } catch {}
+        }
+        if (mode === "webllm" && webllmEngine) {
+          try {
+            const chunks = await webllmEngine.chat.completions.create({
+              messages: [
+                { role: "system", content: SYSTEM_CONTEXT },
+                { role: "user", content: question }
+              ],
+              stream: true,
+              temperature: 0.3,
+              max_tokens: 180
+            });
+            let full = "";
+            for await (const ch of chunks) {
+              full += ch.choices?.[0]?.delta?.content || "";
+              onToken?.(full);
+            }
+            return { text: full, project: fallback?.project || "parkpulse", engine: "WEBGPU LLM" };
+          } catch {}
+        }
+        const ans = fallback
+          ? fallback.answer
+          : "Bajrangi Bhatt is a B.E. CSE undergrad at DSATM Bengaluru building ACID-safe backends (ParkPulse), vectorized NumPy FinTech engines (RetireRight), offline PDF 1.4 compilers (ProCMS), 1st-Prize ESP32 IoT hardware (DrainSafe), and Three.js 3D games (Hostel Escape).";
+        onToken?.(ans);
+        return { text: ans, project: fallback?.project || "parkpulse", engine: "INSTANT INDEX" };
+      }
+
+      bootBtn?.addEventListener("click", bootLocalModel);
+      return { bootLocalModel, ask, getMode: () => mode };
+    })();
+    window.__LOCAL_AI__ = LocalRecruiterAI;
+
+    /* =========================================================================
+       v4 ENGINE B: LIVE MULTIPLAYER PRESENCE ("ENGINEERS IN ORBIT")
+       ========================================================================= */
+    const OrbitPresence = (function initOrbitPresence() {
+      const myId = "eng-" + Math.random().toString(16).slice(2, 8);
+      const peers = new Map(); // id -> { stage, lastSeen, ghost }
+      let ghostCount = 0;
+      const hudOrbit = document.getElementById("hud-orbit");
+
+      function updateOrbitUI() {
+        const now = Date.now();
+        for (const [id, info] of peers) {
+          if (!info.ghost && now - info.lastSeen > 9000) peers.delete(id);
+        }
+        const total = 1 + peers.size;
+        if (hudOrbit) {
+          hudOrbit.textContent = total === 1 ? "👥 1 IN ORBIT" : `👥 ${total} IN ORBIT`;
+        }
+        window.__CINEMA_3D__?.setOrbitPeers?.(total);
+      }
+
+      /* Zero-Config Multi-Tab Realtime BroadcastChannel */
+      let bc = null;
+      try {
+        if ("BroadcastChannel" in window) {
+          bc = new BroadcastChannel("bajrangi_orbit_v4");
+          bc.onmessage = (ev) => {
+            const msg = ev.data;
+            if (!msg || msg.id === myId) return;
+            if (msg.type === "ping") {
+              peers.set(msg.id, { stage: msg.stage || "HERO", lastSeen: Date.now(), ghost: false });
+              updateOrbitUI();
+            } else if (msg.type === "leave") {
+              peers.delete(msg.id);
+              updateOrbitUI();
+            } else if (msg.type === "burst") {
+              window.__CINEMA_3D__?.triggerBurst?.(true);
+              showToast("⚡ Synced 3D Burst from another Engineer in Orbit!");
+            } else if (msg.type === "chaos") {
+              if (!chaosRunning) {
+                runChaosMode(true);
+                showToast("⚠ Synced CHAOS Fault from another Engineer in Orbit!");
+              }
+            }
+          };
+          const sendPing = () => bc.postMessage({ type: "ping", id: myId, stage: document.getElementById("hud-stage")?.textContent || "HERO" });
+          sendPing();
+          setInterval(sendPing, 2500);
+          window.addEventListener("beforeunload", () => { try { bc.postMessage({ type: "leave", id: myId }); } catch {} });
+        }
+      } catch {}
+
+      /* Optional Global Supabase Realtime Presence + Broadcast (when SITE_CONFIG keys are provided) */
+      let sbChannel = null;
+      if (SITE_CONFIG.supabaseUrl?.trim() && SITE_CONFIG.supabaseAnonKey?.trim()) {
+        import("https://esm.run/@supabase/supabase-js").then(({ createClient }) => {
+          const sb = createClient(SITE_CONFIG.supabaseUrl.trim(), SITE_CONFIG.supabaseAnonKey.trim());
+          sbChannel = sb.channel("bajrangi-orbit", { config: { presence: { key: myId } } });
+          sbChannel
+            .on("presence", { event: "sync" }, () => {
+              const st = sbChannel.presenceState();
+              for (const [k] of Object.entries(st)) {
+                if (k !== myId) peers.set("sb-" + k, { stage: "REMOTE", lastSeen: Date.now(), ghost: false });
+              }
+              updateOrbitUI();
+            })
+            .on("broadcast", { event: "burst" }, () => window.__CINEMA_3D__?.triggerBurst?.(true))
+            .on("broadcast", { event: "chaos" }, () => { if (!chaosRunning) runChaosMode(true); })
+            .subscribe(async status => {
+              if (status === "SUBSCRIBED") {
+                await sbChannel.track({ online_at: new Date().toISOString() });
+              }
+            });
+        }).catch(() => {});
+      }
+
+      function broadcast(event) {
+        try { bc?.postMessage({ type: event, id: myId }); } catch {}
+        try { sbChannel?.send({ type: "broadcast", event, payload: { from: myId } }); } catch {}
+      }
+
+      function toggleDemoPeers() {
+        if (ghostCount > 0) {
+          for (const [k, v] of peers) if (v.ghost) peers.delete(k);
+          ghostCount = 0;
+          updateOrbitUI();
+          showToast("Cleared Simulated Orbit Peers (Live Multi-Tab Sync Still Active)");
+        } else {
+          ghostCount = 3;
+          for (let i = 1; i <= 3; i++) peers.set("ghost-" + i, { stage: "LABS", lastSeen: Date.now(), ghost: true });
+          updateOrbitUI();
+          window.__CINEMA_3D__?.triggerBurst?.(true);
+          showToast("Engineers in Orbit: 4 Orbital Trails Active (Open a 2nd tab for real sync!)");
+        }
+      }
+
+      setInterval(updateOrbitUI, 3000);
+      updateOrbitUI();
+      return { broadcast, toggleDemoPeers };
+    })();
+    window.__ORBIT_SYNC__ = OrbitPresence;
+
+    /* =========================================================================
+       v4 ENGINE C: ON-DEMAND SQLITE WASM SANDBOX (PARKPULSE SCHEMA)
+       ========================================================================= */
+    const SqlSandbox = (function initSqlSandbox() {
+      const panel = document.getElementById("cli-sql-lab");
+      const badge = document.getElementById("sql-engine-badge");
+      const input = document.getElementById("sql-query-input");
+      const resBox = document.getElementById("sql-result-box");
+      let db = null, wasmReady = false, loading = false;
+
+      const SEED_SQL = `
+        CREATE TABLE facilities (id INTEGER PRIMARY KEY, code TEXT, name TEXT, city TEXT);
+        CREATE TABLE physical_bays (id INTEGER PRIMARY KEY, facility_id INTEGER, bay_code TEXT UNIQUE, floor TEXT, bay_type TEXT, status TEXT, hourly_rate INTEGER);
+        CREATE INDEX idx_bays_code_status ON physical_bays(bay_code, status);
+        CREATE TABLE bookings (id INTEGER PRIMARY KEY, facility_id INTEGER, bay_id INTEGER, tx_ref TEXT, thread_id TEXT, http_status INTEGER, lock_ms REAL, amount_inr INTEGER);
+        INSERT INTO facilities VALUES (1, 'LOC-01', 'DSATM Tech Park Deck', 'Bengaluru'), (2, 'LOC-02', 'Kanakapura Metro Hub', 'Bengaluru');
+        INSERT INTO physical_bays VALUES
+          (1, 1, 'EV-01', 'Deck A', 'EV_FAST', 'LOCKED', 80),
+          (2, 1, 'A-01',  'Deck A', 'COMPACT', 'OCCUPIED', 40),
+          (3, 1, 'A-02',  'Deck A', 'STANDARD', 'OPEN', 50),
+          (4, 1, 'B-01',  'Deck B', 'SUV', 'OPEN', 60),
+          (5, 2, 'M-01',  'Level 1', 'EV_FAST', 'OPEN', 90),
+          (6, 2, 'M-02',  'Level 1', 'STANDARD', 'OCCUPIED', 50);
+        INSERT INTO bookings VALUES
+          (101, 1, 1, 'PP-9F8A2C', 'T-03', 201, 1.8, 160),
+          (102, 1, 1, 'PP-CONFLICT', 'T-07', 409, 0.4, 0),
+          (103, 1, 2, 'PP-4C1B9E', 'T-01', 201, 1.5, 120),
+          (104, 2, 5, 'PP-7D2E11', 'T-02', 201, 1.9, 270);
+      `;
+
+      function renderTable(columns, values, ms) {
+        if (!columns || !columns.length) {
+          resBox.innerHTML = `<div class="text-emerald-400 p-1">Query executed cleanly in ${ms}ms (0 rows returned).</div>`;
+          return;
+        }
+        const thead = `<thead><tr>${columns.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
+        const tbody = `<tbody>${values.map(row => `<tr>${row.map(v => `<td>${v === null ? "NULL" : String(v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+        resBox.innerHTML = `<table class="sql-res-table">${thead}${tbody}</table><div class="text-[9.5px] text-slate-500 pt-1.5">${values.length} row(s) · ${ms}ms · ${wasmReady ? "SQLite 3 WASM" : "In-Memory Fallback"}</div>`;
+      }
+
+      async function bootWasm() {
+        if (db || loading) return;
+        loading = true;
+        if (badge) { badge.textContent = "BOOTING SQLITE WASM..."; badge.className = "px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-[9.5px] text-amber-300"; }
+        try {
+          if (!window.initSqlJs) {
+            await new Promise((resolve, reject) => {
+              const s = document.createElement("script");
+              s.src = "https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/sql-wasm.js";
+              s.onload = resolve; s.onerror = reject;
+              document.head.appendChild(s);
+            });
+          }
+          const SQL = await window.initSqlJs({ locateFile: f => `https://cdn.jsdelivr.net/npm/sql.js@1.11.0/dist/${f}` });
+          db = new SQL.Database();
+          db.run(SEED_SQL);
+          wasmReady = true;
+          if (badge) { badge.textContent = "SQLITE 3 WASM · LIVE"; badge.className = "px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-[9.5px] text-emerald-300"; }
+        } catch {
+          wasmReady = false;
+          if (badge) { badge.textContent = "LOCAL SQL FALLBACK"; badge.className = "px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-[9.5px] text-sky-300"; }
+        }
+        loading = false;
+      }
+
+      async function execute(sql) {
+        if (!db && !loading) await bootWasm();
+        const q = (sql || input.value).trim();
+        if (!q) return;
+        const t0 = performance.now();
+        if (db && wasmReady) {
+          try {
+            const out = db.exec(q);
+            const ms = Math.max(0.1, +(performance.now() - t0).toFixed(1));
+            if (out.length) renderTable(out[out.length - 1].columns, out[out.length - 1].values, ms);
+            else renderTable([], [], ms);
+            playTone(700, 0.04, "sine", 0.03);
+          } catch (err) {
+            resBox.innerHTML = `<div class="text-rose-400 p-1">SQL ERROR: ${err.message}</div>`;
+            playTone(260, 0.07, "sawtooth", 0.03);
+          }
+          return;
+        }
+        /* Offline fallback presets */
+        const low = q.toLowerCase();
+        if (low.includes("explain")) {
+          renderTable(["id", "parent", "detail"], [[2, 0, "SEARCH physical_bays USING INDEX idx_bays_code_status (bay_code=? AND status=?)"]], 0.4);
+        } else if (low.includes("sum(")) {
+          renderTable(["facility", "bookings", "revenue_inr"], [["DSATM Tech Park Deck", 3, 280], ["Kanakapura Metro Hub", 1, 270]], 0.5);
+        } else if (low.includes("bookings")) {
+          renderTable(["tx_ref", "bay_code", "thread_id", "http_status", "lock_ms"], [["PP-7D2E11", "M-01", "T-02", 201, 1.9], ["PP-4C1B9E", "A-01", "T-01", 201, 1.5], ["PP-CONFLICT", "EV-01", "T-07", 409, 0.4], ["PP-9F8A2C", "EV-01", "T-03", 201, 1.8]], 0.4);
+        } else {
+          renderTable(["bay_code", "floor", "bay_type", "status", "hourly_rate"], [["EV-01", "Deck A", "EV_FAST", "LOCKED", 80], ["A-01", "Deck A", "COMPACT", "OCCUPIED", 40], ["A-02", "Deck A", "STANDARD", "OPEN", 50], ["B-01", "Deck B", "SUV", "OPEN", 60], ["M-01", "Level 1", "EV_FAST", "OPEN", 90]], 0.3);
+        }
+      }
+
+      async function open() {
+        document.getElementById("cli-chess-lab")?.classList.add("hidden");
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        await bootWasm();
+        execute(input.value);
+      }
+
+      document.getElementById("sql-close-btn")?.addEventListener("click", () => panel.classList.add("hidden"));
+      document.getElementById("sql-run-btn")?.addEventListener("click", () => execute(input.value));
+      input?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); execute(input.value); } });
+      document.querySelectorAll(".sql-preset").forEach(b => b.addEventListener("click", () => { input.value = b.dataset.sql; execute(b.dataset.sql); }));
+      return { open, execute };
+    })();
+
+    /* =========================================================================
+       v4 ENGINE D: ON-DEMAND INTERACTIVE CHESS WEB WORKER ENGINE (ALPHA-BETA)
+       ========================================================================= */
+    const ChessLab = (function initChessLab() {
+      const panel = document.getElementById("cli-chess-lab");
+      const boardEl = document.getElementById("chess-board");
+      const statusEl = document.getElementById("chess-status");
+      const metaEl = document.getElementById("chess-engine-meta");
+      const evalEl = document.getElementById("chess-eval");
+      const nodesEl = document.getElementById("chess-nodes");
+      const msEl = document.getElementById("chess-ms");
+      const movesEl = document.getElementById("chess-moves");
+
+      const GLYPHS = {
+        P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔",
+        p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚"
+      };
+      const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+      const PUZZLE_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR";
+
+      let board = [], turn = "w", selected = null, legalForSel = [], lastMove = null, thinking = false, history = [], worker = null;
+
+      const isW = p => p && p === p.toUpperCase();
+      const isB = p => p && p === p.toLowerCase();
+      const sideOf = p => !p ? null : (isW(p) ? "w" : "b");
+
+      function loadFen(fen) {
+        board = Array(64).fill("");
+        const rows = fen.split("/");
+        let idx = 0;
+        for (const row of rows) {
+          for (const ch of row) {
+            if (ch >= "1" && ch <= "8") idx += Number(ch);
+            else board[idx++] = ch;
+          }
+        }
+        turn = "w"; selected = null; legalForSel = []; lastMove = null; thinking = false; history = [];
+        if (movesEl) movesEl.textContent = "Moves: —";
+        if (metaEl) metaEl.textContent = "READY · WHITE TO MOVE";
+        if (evalEl) evalEl.textContent = "0.00";
+        render();
+      }
+
+      function pseudoMoves(b, side) {
+        const out = [];
+        for (let sq = 0; sq < 64; sq++) {
+          const p = b[sq];
+          if (!p || sideOf(p) !== side) continue;
+          const r = sq >> 3, c = sq & 7, t = p.toLowerCase();
+          const push = (nr, nc) => {
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
+            const to = (nr << 3) | nc, tp = b[to];
+            if (tp && sideOf(tp) === side) return false;
+            out.push({ from: sq, to, cap: !!tp });
+            return !tp;
+          };
+          if (t === "p") {
+            const dir = side === "w" ? -1 : 1, startR = side === "w" ? 6 : 1;
+            const f1 = ((r + dir) << 3) | c;
+            if (r + dir >= 0 && r + dir <= 7 && !b[f1]) {
+              out.push({ from: sq, to: f1, cap: false });
+              const f2 = ((r + dir * 2) << 3) | c;
+              if (r === startR && !b[f2]) out.push({ from: sq, to: f2, cap: false });
+            }
+            for (const dc of [-1, 1]) {
+              const nr = r + dir, nc = c + dc;
+              if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+                const to = (nr << 3) | nc;
+                if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: true });
+              }
+            }
+          } else if (t === "n") {
+            [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
+          } else if (t === "k") {
+            for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
+          } else {
+            const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+            for (const [dr, dc] of dirs) {
+              for (let k = 1; k < 8; k++) if (!push(r + dr * k, c + dc * k)) break;
+            }
+          }
+        }
+        return out;
+      }
+
+      function applyMove(b, m) {
+        const nb = b.slice();
+        let p = nb[m.from];
+        nb[m.from] = "";
+        if (p === "P" && (m.to >> 3) === 0) p = "Q";
+        if (p === "p" && (m.to >> 3) === 7) p = "q";
+        nb[m.to] = p;
+        return nb;
+      }
+
+      function inCheck(b, side) {
+        const king = side === "w" ? "K" : "k";
+        const kSq = b.indexOf(king);
+        if (kSq < 0) return true;
+        const opp = side === "w" ? "b" : "w";
+        return pseudoMoves(b, opp).some(m => m.to === kSq);
+      }
+
+      function legalMoves(b, side) {
+        return pseudoMoves(b, side).filter(m => !inCheck(applyMove(b, m), side));
+      }
+
+      function sqName(sq) { return "abcdefgh"[sq & 7] + (8 - (sq >> 3)); }
+
+      function ensureWorker() {
+        if (worker) return worker;
+        const code = `
+          const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+          const sideOf = p => !p ? null : (p === p.toUpperCase() ? "w" : "b");
+          function pseudo(b, side) {
+            const out = [];
+            for (let sq = 0; sq < 64; sq++) {
+              const p = b[sq]; if (!p || sideOf(p) !== side) continue;
+              const r = sq >> 3, c = sq & 7, t = p.toLowerCase();
+              const push = (nr, nc) => {
+                if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
+                const to = (nr << 3) | nc, tp = b[to];
+                if (tp && sideOf(tp) === side) return false;
+                out.push({ from: sq, to, cap: tp ? VAL[tp.toLowerCase()] : 0 });
+                return !tp;
+              };
+              if (t === "p") {
+                const d = side === "w" ? -1 : 1, sr = side === "w" ? 6 : 1;
+                const f1 = ((r + d) << 3) | c;
+                if (r + d >= 0 && r + d <= 7 && !b[f1]) {
+                  out.push({ from: sq, to: f1, cap: 0 });
+                  const f2 = ((r + d * 2) << 3) | c;
+                  if (r === sr && !b[f2]) out.push({ from: sq, to: f2, cap: 0 });
+                }
+                for (const dc of [-1, 1]) {
+                  const nr = r + d, nc = c + dc;
+                  if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+                    const to = (nr << 3) | nc;
+                    if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: VAL[b[to].toLowerCase()] });
+                  }
+                }
+              } else if (t === "n") [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
+              else if (t === "k") { for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc); }
+              else {
+                const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+                for (const [dr, dc] of dirs) for (let k = 1; k < 8; k++) if (!push(r + dr * k, c + dc * k)) break;
+              }
+            }
+            return out;
+          }
+          function apply(b, m) {
+            const nb = b.slice(); let p = nb[m.from]; nb[m.from] = "";
+            if (p === "P" && (m.to >> 3) === 0) p = "Q";
+            if (p === "p" && (m.to >> 3) === 7) p = "q";
+            nb[m.to] = p; return nb;
+          }
+          function inChk(b, side) {
+            const k = b.indexOf(side === "w" ? "K" : "k");
+            if (k < 0) return true;
+            return pseudo(b, side === "w" ? "b" : "w").some(m => m.to === k);
+          }
+          function evalB(b) {
+            let s = 0;
+            for (let i = 0; i < 64; i++) {
+              const p = b[i]; if (!p) continue;
+              const r = i >> 3, c = i & 7;
+              const center = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
+              const v = VAL[p.toLowerCase()] + center * 4;
+              s += p === p.toUpperCase() ? v : -v;
+            }
+            return s;
+          }
+          let nodes = 0;
+          function ab(b, depth, alpha, beta, side) {
+            nodes++;
+            if (depth === 0) return evalB(b);
+            const moves = pseudo(b, side).filter(m => !inChk(apply(b, m), side)).sort((a, z) => z.cap - a.cap);
+            if (!moves.length) return inChk(b, side) ? (side === "w" ? -19000 - depth : 19000 + depth) : 0;
+            if (side === "w") {
+              let best = -99999;
+              for (const m of moves) { best = Math.max(best, ab(apply(b, m), depth - 1, alpha, beta, "b")); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
+              return best;
+            } else {
+              let best = 99999;
+              for (const m of moves) { best = Math.min(best, ab(apply(b, m), depth - 1, alpha, beta, "w")); beta = Math.min(beta, best); if (beta <= alpha) break; }
+              return best;
+            }
+          }
+          onmessage = (e) => {
+            const { board, depth } = e.data;
+            const t0 = performance.now(); nodes = 0;
+            const moves = pseudo(board, "b").filter(m => !inChk(apply(board, m), "b")).sort((a, z) => z.cap - a.cap);
+            let bestMove = moves[0] || null, bestVal = 99999;
+            for (const m of moves) {
+              const v = ab(apply(board, m), depth - 1, -99999, 99999, "w");
+              if (v < bestVal) { bestVal = v; bestMove = m; }
+            }
+            postMessage({ move: bestMove, evalScore: bestVal / 100, nodes, ms: Math.max(1, Math.round(performance.now() - t0)) });
+          };
+        `;
+        worker = new Worker(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
+        worker.onmessage = (e) => {
+          const { move, evalScore, nodes, ms } = e.data;
+          thinking = false;
+          if (nodesEl) nodesEl.textContent = nodes.toLocaleString();
+          if (msEl) msEl.textContent = `${ms}ms`;
+          if (evalEl) evalEl.textContent = (evalScore >= 0 ? "+" : "") + evalScore.toFixed(2);
+          if (move) {
+            board = applyMove(board, move);
+            lastMove = move;
+            history.push(`...${sqName(move.from)}${sqName(move.to)}`);
+            turn = "w";
+            playTone(move.cap ? 360 : 520, 0.05, "triangle", 0.035);
+          }
+          checkEndAndRender();
+        };
+        return worker;
+      }
+
+      function checkEndAndRender() {
+        const lm = legalMoves(board, turn);
+        if (!lm.length) {
+          const chk = inCheck(board, turn);
+          if (metaEl) metaEl.textContent = chk ? (turn === "w" ? "CHECKMATE · BLACK WINS" : "CHECKMATE · YOU WIN!") : "STALEMATE · DRAW";
+          if (statusEl) statusEl.textContent = chk ? (turn === "w" ? "Checkmate! Click Reset to play again." : "Brilliant checkmate! You beat the Web Worker engine.") : "Draw by stalemate.";
+        } else {
+          if (metaEl) metaEl.textContent = thinking ? "WORKER THINKING (DEPTH 3)..." : (inCheck(board, turn) ? "CHECK! · WHITE TO MOVE" : "READY · WHITE TO MOVE");
+        }
+        if (movesEl) movesEl.textContent = "Moves: " + (history.length ? history.join(" ") : "—");
+        render();
+      }
+
+      function render() {
+        if (!boardEl) return;
+        let html = "";
+        for (let sq = 0; sq < 64; sq++) {
+          const r = sq >> 3, c = sq & 7;
+          const isLight = (r + c) % 2 === 0;
+          const isSel = selected === sq;
+          const isLast = lastMove && (lastMove.from === sq || lastMove.to === sq);
+          const mv = legalForSel.find(m => m.to === sq);
+          const cls = ["chess-sq", isLight ? "light" : "dark", isSel ? "sel" : "", isLast ? "last" : "", mv ? (mv.cap ? "hint-cap" : "hint") : ""].join(" ");
+          const p = board[sq];
+          const pCol = isW(p) ? "text-sky-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" : "text-amber-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]";
+          html += `<button type="button" class="${cls}" data-sq="${sq}">${p ? `<span class="${pCol}">${GLYPHS[p]}</span>` : ""}</button>`;
+        }
+        boardEl.innerHTML = html;
+        boardEl.querySelectorAll("[data-sq]").forEach(btn => btn.addEventListener("click", () => onSquareClick(Number(btn.dataset.sq))));
+      }
+
+      function onSquareClick(sq) {
+        if (thinking || turn !== "w") return;
+        const move = legalForSel.find(m => m.to === sq);
+        if (move) {
+          board = applyMove(board, move);
+          lastMove = move;
+          history.push(`${sqName(move.from)}${sqName(move.to)}`);
+          selected = null; legalForSel = []; turn = "b";
+          playTone(move.cap ? 460 : 660, 0.045, "sine", 0.035);
+          const blackMoves = legalMoves(board, "b");
+          if (!blackMoves.length) { checkEndAndRender(); return; }
+          thinking = true;
+          checkEndAndRender();
+          ensureWorker().postMessage({ board, depth: 3 });
+          return;
+        }
+        if (board[sq] && sideOf(board[sq]) === "w") {
+          selected = sq;
+          legalForSel = legalMoves(board, "w").filter(m => m.from === sq);
+          playTone(580, 0.025, "sine", 0.02);
+          render();
+        } else {
+          selected = null; legalForSel = []; render();
+        }
+      }
+
+      function open(puzzle = false) {
+        document.getElementById("cli-sql-lab")?.classList.add("hidden");
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        loadFen(puzzle ? PUZZLE_FEN : START_FEN);
+        if (puzzle && statusEl) statusEl.textContent = "Tactical Puzzle: White Queen on h5 & Bishop on c4 — find Scholar's Checkmate on f7!";
+        ensureWorker();
+      }
+
+      document.getElementById("chess-close-btn")?.addEventListener("click", () => panel.classList.add("hidden"));
+      document.getElementById("chess-reset-btn")?.addEventListener("click", () => { loadFen(START_FEN); playTone(600, 0.04, "sine", 0.03); });
+      document.getElementById("chess-puzzle-btn")?.addEventListener("click", () => { open(true); playChord([523.25, 659.25], 0.08); });
+      return { open };
+    })();
+
 
     /* Export 1200x630 Dark-Mode 3D Open Graph Preview PNG */
     function exportOgPng() {
@@ -4319,26 +5416,165 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     bgPlane.position.z = -24;
     scene.add(bgPlane);
 
-    /* Additive Cosmic Particle Field (1,200 Particles Preserved from v2) */
-    const MAX_PARTICLES = 1200;
-    const pPos = new Float32Array(MAX_PARTICLES * 3);
-    const pCol = new Float32Array(MAX_PARTICLES * 3);
-    for (let i = 0; i < MAX_PARTICLES; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 44;
-      pPos[i * 3 + 1] = (Math.random() - 0.5) * 32;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 28 - 4;
+    /* v4 24,000-Particle GPU Vertex-Shader Morphing Swarm (100% GPU Interpolation) */
+    const SWARM_MAX = 24000;
+    const swarmShapes = {
+      HELIX: new Float32Array(SWARM_MAX * 3),
+      LATTICE: new Float32Array(SWARM_MAX * 3),
+      DECK: new Float32Array(SWARM_MAX * 3),
+      FAN: new Float32Array(SWARM_MAX * 3),
+      SHEETS: new Float32Array(SWARM_MAX * 3),
+      PIPE: new Float32Array(SWARM_MAX * 3),
+      CORRIDOR: new Float32Array(SWARM_MAX * 3),
+      SPHERE: new Float32Array(SWARM_MAX * 3)
+    };
+    const pCol = new Float32Array(SWARM_MAX * 3);
+    const pSeed = new Float32Array(SWARM_MAX);
+
+    for (let i = 0; i < SWARM_MAX; i++) {
+      const i3 = i * 3;
+      const u = i / SWARM_MAX;
+      pSeed[i] = Math.random();
+
+      /* 1. HELIX (Hero Orbital Galaxy) */
+      const ang = u * Math.PI * 18 + (i % 3) * 2.094;
+      const rad = 2.6 + (i % 100) * 0.14 + Math.random() * 1.4;
+      swarmShapes.HELIX[i3]     = Math.cos(ang) * rad;
+      swarmShapes.HELIX[i3 + 1] = (Math.random() - 0.5) * 14.0;
+      swarmShapes.HELIX[i3 + 2] = Math.sin(ang) * rad - 5.0;
+
+      /* 2. LATTICE (Now · AskBuild Grid) */
+      const gx = (i % 40) - 20, gy = (Math.floor(i / 40) % 24) - 12, gz = (Math.floor(i / 960) % 25) - 12;
+      swarmShapes.LATTICE[i3]     = gx * 0.72;
+      swarmShapes.LATTICE[i3 + 1] = gy * 0.65;
+      swarmShapes.LATTICE[i3 + 2] = gz * 0.55 - 7.0;
+
+      /* 3. DECK (ParkPulse 3D Multi-Floor Parking Deck) */
+      const floor = i % 3;
+      const bayX = ((Math.floor(i / 3) % 80) / 80 - 0.5) * 16;
+      const bayZ = ((Math.floor(i / 240) % 100) / 100 - 0.5) * 10;
+      swarmShapes.DECK[i3]     = bayX + (Math.random() - 0.5) * 0.15;
+      swarmShapes.DECK[i3 + 1] = (floor - 1) * 2.4 + (Math.random() - 0.5) * 0.12;
+      swarmShapes.DECK[i3 + 2] = bayZ - 6.0;
+
+      /* 4. FAN (RetireRight 3D Gaussian Monte Carlo Probability Fan) */
+      const tX = u;
+      const spread = (Math.random() + Math.random() + Math.random() - 1.5) * (0.6 + tX * 5.2);
+      swarmShapes.FAN[i3]     = (tX - 0.5) * 18.0;
+      swarmShapes.FAN[i3 + 1] = -2.2 + tX * 4.0 + spread;
+      swarmShapes.FAN[i3 + 2] = (Math.random() - 0.5) * 4.5 - 6.5;
+
+      /* 5. SHEETS (ProCMS Stacked PDF Document Planes) */
+      const page = i % 4;
+      swarmShapes.SHEETS[i3]     = (Math.random() - 0.5) * 8.5 + (page - 1.5) * 1.4;
+      swarmShapes.SHEETS[i3 + 1] = (Math.random() - 0.5) * 10.5;
+      swarmShapes.SHEETS[i3 + 2] = -4.0 - page * 1.8;
+
+      /* 6. PIPE (DrainSafe 3D Cylindrical Flow Field) */
+      const pAng = Math.random() * Math.PI * 2;
+      const pRad = 2.6 + (Math.random() - 0.5) * 0.45;
+      swarmShapes.PIPE[i3]     = (u - 0.5) * 22.0;
+      swarmShapes.PIPE[i3 + 1] = Math.sin(pAng) * pRad;
+      swarmShapes.PIPE[i3 + 2] = Math.cos(pAng) * pRad - 6.0;
+
+      /* 7. CORRIDOR (Hostel Escape Darkened Hallway Blueprint) */
+      const wall = i % 4;
+      const depth = (Math.random() - 0.5) * 20.0 - 6.0;
+      if (wall === 0) { swarmShapes.CORRIDOR[i3] = -4.2; swarmShapes.CORRIDOR[i3 + 1] = (Math.random() - 0.5) * 6.5; }
+      else if (wall === 1) { swarmShapes.CORRIDOR[i3] = 4.2; swarmShapes.CORRIDOR[i3 + 1] = (Math.random() - 0.5) * 6.5; }
+      else if (wall === 2) { swarmShapes.CORRIDOR[i3] = (Math.random() - 0.5) * 8.4; swarmShapes.CORRIDOR[i3 + 1] = -3.2; }
+      else { swarmShapes.CORRIDOR[i3] = (Math.random() - 0.5) * 8.4; swarmShapes.CORRIDOR[i3 + 1] = 3.2; }
+      swarmShapes.CORRIDOR[i3 + 2] = depth;
+
+      /* 8. SPHERE (Stack & Milestones Tech Constellation Sphere) */
+      const phi = Math.acos(1 - 2 * u);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const sr = 6.8 + (i % 5) * 0.32;
+      swarmShapes.SPHERE[i3]     = sr * Math.sin(phi) * Math.cos(theta);
+      swarmShapes.SPHERE[i3 + 1] = sr * Math.cos(phi);
+      swarmShapes.SPHERE[i3 + 2] = sr * Math.sin(phi) * Math.sin(theta) - 6.0;
     }
+
     const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-    pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
-    const pMat = new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false });
+    const posFrom = new Float32Array(swarmShapes.HELIX);
+    const posTo   = new Float32Array(swarmShapes.HELIX);
+    pGeo.setAttribute("position", new THREE.BufferAttribute(posFrom, 3));
+    pGeo.setAttribute("aTarget",  new THREE.BufferAttribute(posTo, 3));
+    pGeo.setAttribute("color",    new THREE.BufferAttribute(pCol, 3));
+    pGeo.setAttribute("aSeed",    new THREE.BufferAttribute(pSeed, 1));
+    pGeo.setDrawRange(0, SWARM_MAX);
+
+    const swarmUniforms = {
+      uMorph: { value: 1.0 },
+      uTime:  { value: 0.0 },
+      uSize:  { value: 11.5 * Math.min(window.devicePixelRatio || 1, 2) },
+      uChaos: { value: 0.0 }
+    };
+
+    const pMat = new THREE.ShaderMaterial({
+      uniforms: swarmUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexColors: true,
+      vertexShader: `
+        attribute vec3 aTarget;
+        attribute float aSeed;
+        uniform float uMorph;
+        uniform float uTime;
+        uniform float uSize;
+        uniform float uChaos;
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          vColor = color;
+          float m = smoothstep(0.0, 1.0, uMorph);
+          vec3 pos = mix(position, aTarget, m);
+          float wave = sin(uTime * 0.9 + aSeed * 18.0 + pos.x * 0.35) * (0.14 + uChaos * 0.32);
+          pos.y += wave;
+          pos.z += cos(uTime * 0.7 + aSeed * 14.0) * 0.12;
+          vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPos;
+          float dist = max(2.0, -mvPos.z);
+          gl_PointSize = clamp((uSize / dist) * (0.65 + aSeed * 0.7), 1.2, 6.0);
+          vAlpha = smoothstep(38.0, 4.0, dist) * (0.38 + aSeed * 0.42);
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float glow = smoothstep(0.5, 0.05, d);
+          gl_FragColor = vec4(vColor, glow * vAlpha);
+        }
+      `
+    });
     const cosmosPoints = new THREE.Points(pGeo, pMat);
     scene.add(cosmosPoints);
+
+    let activeSwarmName = "HELIX";
+    function morphSwarmTo(name) {
+      if (!swarmShapes[name] || name === activeSwarmName) return;
+      const fromAttr = pGeo.attributes.position;
+      const toAttr = pGeo.attributes.aTarget;
+      const m = Math.max(0, Math.min(1, swarmUniforms.uMorph.value));
+      const fa = fromAttr.array, ta = toAttr.array, nextArr = swarmShapes[name];
+      for (let i = 0; i < fa.length; i++) {
+        fa[i] = fa[i] + (ta[i] - fa[i]) * m;
+        ta[i] = nextArr[i];
+      }
+      fromAttr.needsUpdate = true;
+      toAttr.needsUpdate = true;
+      swarmUniforms.uMorph.value = 0.0;
+      activeSwarmName = name;
+    }
 
     function applyParticleColors(c1, c2, c3) {
       const pal = [new THREE.Color(c1), new THREE.Color(c2), new THREE.Color(c3)];
       const attr = pGeo.attributes.color;
-      for (let i = 0; i < MAX_PARTICLES; i++) {
+      for (let i = 0; i < SWARM_MAX; i++) {
         const c = pal[i % 3];
         attr.setXYZ(i, c.r, c.g, c.b);
       }
@@ -4491,8 +5727,9 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       packets.push({ mesh, dir: up ? 1 : -1, speed: (1.7 + Math.random() * 1.5) * speedMult, reroute: isReroute, drop: isDrop, u: up ? 0 : 1, dropped: false });
     }
 
-    function triggerBurst() {
+    function triggerBurst(fromRemote = false) {
       burstChroma = 0.017;
+      if (!fromRemote) window.__ORBIT_SYNC__?.broadcast("burst");
       for (let i = 0; i < 18; i++) setTimeout(() => spawnPacket(2.1), i * 28);
       if (telemetryEl) {
         telemetryEl.textContent = "BURST: 18 PACKETS/S";
@@ -4564,6 +5801,31 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     const latticeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 });
     constellationGroup.add(new THREE.LineSegments(latticeGeo, latticeMat));
     monolithAnchor.add(constellationGroup);
+
+    /* v4 Live Multiplayer Presence ("Engineers in Orbit" — Glowing Orbital Trails Around Monolith) */
+    const orbitPeersGroup = new THREE.Group();
+    const orbitProbes = [];
+    const probeColors = [0x38bdf8, 0xa855f7, 0x10b981, 0xf59e0b, 0xf43f5e, 0x06b6d4];
+    for (let i = 0; i < 6; i++) {
+      const rad = 2.65 + i * 0.24;
+      const ringGeo = new THREE.TorusGeometry(rad, 0.008, 8, 84);
+      const ringMat = new THREE.MeshBasicMaterial({ color: probeColors[i], transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2 + (i - 2.5) * 0.18;
+      ring.rotation.y = i * 0.45;
+      const probe = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), new THREE.MeshBasicMaterial({ color: probeColors[i] }));
+      const holder = new THREE.Group();
+      holder.add(ring, probe);
+      holder.visible = i === 0; // Always show at least 1 subtle orbital probe for current user
+      orbitPeersGroup.add(holder);
+      orbitProbes.push({ holder, probe, rad, speed: 0.65 + i * 0.18, phase: i * 1.3 });
+    }
+    monolithAnchor.add(orbitPeersGroup);
+
+    function setOrbitPeers(count) {
+      const visibleCount = Math.max(1, Math.min(orbitProbes.length, count));
+      orbitProbes.forEach((p, idx) => { p.holder.visible = idx < visibleCount; });
+    }
 
     /* Pointer Drag Orbit + Raycasting on #hero-3d-hit */
     const raycaster = new THREE.Raycaster();
@@ -4708,25 +5970,30 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     }
 
     let gpuTier = "ULTRA";
+    let activeSwarmCount = SWARM_MAX;
     function setQuality(q) {
       gpuTier = q;
       if (q === "ULTRA") {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         bloomEnabled = !!composer;
+        activeSwarmCount = SWARM_MAX;
         if (hudGpu) { hudGpu.textContent = "ULTRA"; hudGpu.className = "text-emerald-400"; }
       } else if (q === "HIGH") {
         renderer.setPixelRatio(1);
         bloomEnabled = !!composer;
+        activeSwarmCount = 12000;
         if (hudGpu) { hudGpu.textContent = "HIGH"; hudGpu.className = "text-amber-300"; }
       } else {
         renderer.setPixelRatio(1);
         bloomEnabled = false;
+        activeSwarmCount = 5000;
         if (hudGpu) { hudGpu.textContent = "ECO"; hudGpu.className = "text-slate-400"; }
       }
+      pGeo.setDrawRange(0, activeSwarmCount);
       document.querySelectorAll(".prof-q-btn").forEach(b => b.classList.toggle("active-tab", b.dataset.q === q));
     }
 
-    window.__CINEMA_3D__ = { triggerBurst, setTheme, setChaos, setQuality };
+    window.__CINEMA_3D__ = { triggerBurst, setTheme, setChaos, setQuality, setOrbitPeers };
 
     /* Resize Handler */
     function resize() {
@@ -4786,6 +6053,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     const sparkCtx = sparkC ? sparkC.getContext("2d") : null;
     const profMs = document.getElementById("prof-ms"), profCalls = document.getElementById("prof-calls");
     const profTris = document.getElementById("prof-tris"), profCa = document.getElementById("prof-ca"), profBloom = document.getElementById("prof-bloom");
+    const profApi = document.getElementById("prof-api"), profSwarm = document.getElementById("prof-swarm");
+    if (profApi) profApi.textContent = navigator.gpu ? "WEBGPU READY" : "WEBGL2";
 
     let fpsFrames = 0, fpsLast = performance.now(), lowFpsStreak = 0;
     const clock = new THREE.Clock();
@@ -4839,47 +6108,58 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       let stage = "HERO · ORBIT";
       let autoExplode = isExploded;
       let showConstellation = false;
+      let desiredSwarm = "HELIX";
 
       if (mileTop < vh * 0.6) {
         stage = "MILESTONES · ZENITH";
+        desiredSwarm = "SPHERE";
         anchorGoal.set(0, 0.2, -2.5);
         camGoal.set(0, 4.2, 12.2);
         lookGoal.set(0, 0, -2.5);
       } else if (stackTop < vh * 0.65) {
         stage = "STACK · CONSTELLATION";
+        desiredSwarm = "SPHERE";
         showConstellation = true;
         anchorGoal.set(0, 0, -2.0);
         camGoal.set(0, 1.4, 11.5);
         lookGoal.set(0, 0, -2.0);
       } else if (labsTop < vh * 0.65) {
         stage = "LABS · EXPLODED";
+        desiredSwarm = "DECK";
         autoExplode = true;
         anchorGoal.set(isWide ? -2.8 : 0, -0.1, -2.6);
         camGoal.set(0.4, 1.2, 10.6);
         lookGoal.set(0, 0, -2.0);
 
-        if (!chaosActive) {
-          for (const card of labCards) {
-            const r = card.getBoundingClientRect();
-            if (r.top < vh * 0.55 && r.bottom > vh * 0.25 && card.dataset.labColor) {
-              rimLight.color.lerp(new THREE.Color(card.dataset.labColor), 0.05);
-              break;
-            }
+        const labSwarmMap = { parkpulse: "DECK", retireright: "FAN", procms: "SHEETS", drainsafe: "PIPE", hostelescape: "CORRIDOR" };
+        for (const card of labCards) {
+          const r = card.getBoundingClientRect();
+          if (r.top < vh * 0.58 && r.bottom > vh * 0.22) {
+            if (labSwarmMap[card.dataset.project]) desiredSwarm = labSwarmMap[card.dataset.project];
+            if (!chaosActive && card.dataset.labColor) rimLight.color.lerp(new THREE.Color(card.dataset.labColor), 0.05);
+            break;
           }
         }
       } else if (nowTop < vh * 0.65) {
         stage = "NOW · CLIENT TIER";
+        desiredSwarm = "LATTICE";
         anchorGoal.set(isWide ? 2.4 : 0, -0.95, -0.5);
         camGoal.set(0.6, 2.1, 7.6);
         lookGoal.set(isWide ? 1.8 : 0, 0.45, -0.5);
       } else {
         stage = "HERO · ORBIT";
+        desiredSwarm = "HELIX";
         anchorGoal.set(isWide ? 2.35 : 0, isWide ? 0.15 : -0.8, 0);
         if (camPreset === "top") camGoal.set(isWide ? 2.35 : 0, 8.8, 2.2);
         else if (camPreset === "side") camGoal.set(isWide ? 2.35 : 0, 0.4, 10.6);
         else camGoal.set(0, 1.85, 10.2);
         lookGoal.set(0, 0.05, 0);
       }
+
+      morphSwarmTo(desiredSwarm);
+      swarmUniforms.uTime.value = t;
+      swarmUniforms.uMorph.value = Math.min(1.0, swarmUniforms.uMorph.value + dt * 1.45);
+      swarmUniforms.uChaos.value += ((chaosActive ? 1.0 : 0.0) - swarmUniforms.uChaos.value) * 0.1;
 
       if (hudStage && hudStage.textContent !== stage) hudStage.textContent = stage;
 
@@ -4902,8 +6182,13 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       root.rotation.y = currentRotY;
       root.rotation.x = currentRotX;
 
-      cosmosPoints.rotation.y = t * 0.025 + smoothScrollY * 0.00025;
+      cosmosPoints.rotation.y = t * 0.028 + smoothScrollY * 0.0002;
       cosmosPoints.rotation.x = Math.sin(t * 0.08) * 0.05;
+      orbitProbes.forEach(op => {
+        if (!op.holder.visible) return;
+        const a = t * op.speed + op.phase;
+        op.probe.position.set(Math.cos(a) * op.rad, Math.sin(a) * op.rad, 0);
+      });
       bypassLine.material.opacity += ((chaosActive ? 0.82 : 0.0) - bypassLine.material.opacity) * 0.12;
 
       layerGroups.forEach(({ group, cfg, edgeMat, slabMat }, idx) => {
@@ -5024,6 +6309,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         if (profTris) profTris.textContent = sceneTris;
         if (profCa && chromaPass) profCa.textContent = chromaPass.uniforms.uCA.value.toFixed(3);
         if (profBloom) profBloom.textContent = bloomEnabled && bloomPass ? bloomPass.strength.toFixed(2) : "OFF";
+        if (profSwarm) profSwarm.textContent = `${Math.round(activeSwarmCount / 1000)}K · ${activeSwarmName}`;
       }
     }
 
