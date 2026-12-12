@@ -3512,7 +3512,7 @@ void loop() {
   int gas = analogRead(34) / 4;      // MQ-135 ppm estimate
   float flow = 14.2;                 // Hall-effect flow L/m
   int level = map(analogRead(35), 0, 4095, 0, 100);
-  Serial.printf("{\"gas\":%d,\"flow\":%.1f,\"level\":%d}\n", gas, flow, level);
+  Serial.printf("{\\\"gas\\\":%d,\\\"flow\\\":%.1f,\\\"level\\\":%d}\\n", gas, flow, level);
   delay(500);
 }`;
 
@@ -3601,9 +3601,7 @@ void loop() {
                 const { value, done } = await serialReader.read();
                 if (done) break;
                 buf += value;
-                const lines = buf.split(/
-?
-/);
+                const lines = buf.split(/\r?\n/);
                 buf = lines.pop() || "";
                 lines.forEach(parseEsp32Line);
               }
@@ -5212,7 +5210,7 @@ void loop() {
 
       ctx.fillStyle = "#38bdf8";
       ctx.font = "700 22px 'JetBrains Mono', monospace";
-      ctx.fillText("OBSIDIAN SPATIAL CINEMA v3 · BAJRANGI.ME", 84, 155);
+      ctx.fillText("OBSIDIAN SPATIAL CINEMA v4 · BAJRANGI.ME", 84, 155);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 72px 'Space Grotesk', sans-serif";
