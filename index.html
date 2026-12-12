@@ -3031,7 +3031,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       printCli(`<span class="text-emerald-400 font-bold">❯</span> <strong class="text-white">${raw}</strong>`);
 
       if (cmd === "clear") { cliOut.innerHTML = ""; return; }
-      if (cmd === "boot") { runBootSequence(true); return; }
+      if (cmd === "boot" || cmd === "replay-boot") { runBootSequence(true); return; }
       if (cmd === "bloom") { document.getElementById("bloom-toggle-btn").click(); printCli("Toggled UnrealBloomPass post-processing."); return; }
       if (cmd === "recruiter") { openTldr(); printCli("Opening Recruiter TL;DR brief modal..."); return; }
       if (cmd === "why-hire") {
@@ -3073,6 +3073,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
 
     const COMMANDS = [
       { label: "Open Recruiter TL;DR Brief", tag: "MODAL", action: () => openTldr() },
+      { label: "Export 1200×630 OG Preview PNG", tag: "EXPORT", action: () => exportOgPng() },
       { label: "Replay 1.2s Aperture Boot Sequence", tag: "CINEMA", action: () => runBootSequence(true) },
       { label: "Toggle Unreal Bloom Post-Processing", tag: "WEBGL", action: () => document.getElementById("bloom-toggle-btn").click() },
       { label: "Colorway: Obsidian Aurora (Default)", tag: "THEME", action: () => setSpatialTheme("aurora") },
@@ -3175,6 +3176,80 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
 
     document.getElementById("copy-email-btn").addEventListener("click", copyEmailAddress);
     document.getElementById("copy-brief-btn").addEventListener("click", copyPitchBrief);
+
+    /* Export 1200x630 Dark-Mode 3D Open Graph Preview PNG */
+    function exportOgPng() {
+      const c = document.createElement("canvas");
+      c.width = 1200;
+      c.height = 630;
+      const ctx = c.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+      bg.addColorStop(0, "#03050a");
+      bg.addColorStop(0.55, "#0b132b");
+      bg.addColorStop(1, "#03050a");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      const glow = ctx.createRadialGradient(910, 315, 20, 910, 315, 290);
+      glow.addColorStop(0, "rgba(56,189,248,0.28)");
+      glow.addColorStop(0.55, "rgba(99,102,241,0.14)");
+      glow.addColorStop(1, "rgba(3,5,10,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      /* Isometric 4-Tier 3D Monolith Illustration */
+      const tiers = [
+        { y: 175, c: "#38bdf8" },
+        { y: 245, c: "#6366f1" },
+        { y: 315, c: "#10b981" },
+        { y: 385, c: "#a855f7" }
+      ];
+      tiers.forEach(t => {
+        ctx.beginPath();
+        ctx.moveTo(910, t.y - 52);
+        ctx.lineTo(1035, t.y);
+        ctx.lineTo(910, t.y + 52);
+        ctx.lineTo(785, t.y);
+        ctx.closePath();
+        ctx.fillStyle = `${t.c}24`;
+        ctx.fill();
+        ctx.strokeStyle = t.c;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 22px 'JetBrains Mono', monospace";
+      ctx.fillText("OBSIDIAN SPATIAL CINEMA · BAJRANGI.ME", 84, 155);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 72px 'Space Grotesk', sans-serif";
+      ctx.fillText("Bajrangi Bhatt", 84, 250);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 28px 'Inter', sans-serif";
+      ctx.fillText("Full-Stack, Cloud & Systems Engineer", 84, 310);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 21px 'JetBrains Mono', monospace";
+      ctx.fillText("ParkPulse 3D · RetireRight Monte Carlo", 84, 385);
+      ctx.fillText("ProCMS PDF 1.4 · DrainSafe IoT (1st Prize)", 84, 422);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "700 20px 'JetBrains Mono', monospace";
+      ctx.fillText("B.E. CSE @ DSATM Bengaluru · github.com/takkutiwari32", 84, 520);
+
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "bajrangi-me-og-1200x630.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      playChord([523.25, 659.25, 783.99], 0.12);
+      showToast("Exported 1200×630 Open Graph Preview PNG");
+    }
   </script>
 
   <!-- PERSISTENT FULL-VIEWPORT SCROLL-CHOREOGRAPHED 3D WEBGL CINEMA (THREE.JS r170 + UNREAL BLOOM + GLSL FIELD) -->
@@ -3472,3 +3547,351 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         else { root.remove(ring); rGeo.dispose(); rMat.dispose(); }
       };
       requestAnimationFrame(expand);
+    }
+
+    legendBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectLayer(Number(btn.dataset.layer));
+        triggerBurst();
+      });
+    });
+
+    /* 3D Orbiting Tech Constellation (Appears during Stack section) */
+    const constellationGroup = new THREE.Group();
+    constellationGroup.visible = false;
+    const nodeGeo = new THREE.OctahedronGeometry(0.14, 0);
+    const constNodes = [];
+    const constPts = [];
+    for (let i = 0; i < 18; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / 18);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 3.4 + (i % 3) * 0.45;
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.cos(phi) * 0.72;
+      const z = r * Math.sin(phi) * Math.sin(theta);
+      const c = packetColors[i % packetColors.length];
+      const m = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: c }));
+      m.position.set(x, y, z);
+      constellationGroup.add(m);
+      constNodes.push(m);
+      constPts.push(new THREE.Vector3(x, y, z));
+    }
+    const latticeVerts = [];
+    for (let i = 0; i < constPts.length; i++) {
+      for (let j = i + 1; j < constPts.length; j++) {
+        if (constPts[i].distanceTo(constPts[j]) < 3.6) {
+          latticeVerts.push(constPts[i], constPts[j]);
+        }
+      }
+    }
+    const latticeGeo = new THREE.BufferGeometry().setFromPoints(latticeVerts);
+    const latticeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 });
+    constellationGroup.add(new THREE.LineSegments(latticeGeo, latticeMat));
+    monolithAnchor.add(constellationGroup);
+
+    /* Pointer Drag Orbit + Raycasting on #hero-3d-hit */
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    let isDragging = false, dragMoved = false, prevX = 0, prevY = 0;
+    let targetRotY = -0.58, targetRotX = 0.14;
+    let currentRotY = targetRotY, currentRotX = targetRotX;
+    let camPreset = "iso";
+
+    function updatePointerNDC(e) {
+      pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      bgUniforms.uMouse.value.set(e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight);
+    }
+
+    window.addEventListener("pointermove", e => {
+      updatePointerNDC(e);
+      if (isDragging) {
+        if (Math.hypot(e.clientX - prevX, e.clientY - prevY) > 3) dragMoved = true;
+        targetRotY += (e.clientX - prevX) * 0.0085;
+        targetRotX = Math.max(-0.45, Math.min(0.5, targetRotX + (e.clientY - prevY) * 0.006));
+        prevX = e.clientX;
+        prevY = e.clientY;
+        return;
+      }
+      if (window.scrollY < window.innerHeight * 0.8) {
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(pickTargets, false);
+        hoveredLayer = hits.length ? hits[0].object.userData.layerIdx : null;
+        if (hitZone) hitZone.style.cursor = hoveredLayer !== null ? "pointer" : "grab";
+      } else {
+        hoveredLayer = null;
+      }
+    }, { passive: true });
+
+    if (hitZone) {
+      hitZone.addEventListener("pointerdown", e => {
+        isDragging = true;
+        dragMoved = false;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        updatePointerNDC(e);
+      });
+    }
+
+    window.addEventListener("pointerup", () => {
+      if (isDragging && !dragMoved && hoveredLayer !== null) {
+        selectLayer(hoveredLayer);
+        triggerBurst();
+      }
+      isDragging = false;
+    });
+
+    /* Camera Presets & Controls */
+    camBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        camBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        camPreset = btn.dataset.cam;
+        if (camPreset === "top") targetRotX = 0.85;
+        else if (camPreset === "side") targetRotX = 0.0;
+        else targetRotX = 0.14;
+        window.__PLAY_TONE__?.(640, 0.04, "sine", 0.035);
+      });
+    });
+
+    explodeBtn?.addEventListener("click", () => {
+      isExploded = !isExploded;
+      explodeBtn.classList.toggle("active", isExploded);
+      explodeBtn.textContent = isExploded ? "Collapse" : "Explode";
+      window.__PLAY_TONE__?.(isExploded ? 720 : 480, 0.055, "triangle", 0.04);
+    });
+
+    burstBtn?.addEventListener("click", triggerBurst);
+
+    wireBtn?.addEventListener("click", () => {
+      isWireframe = !isWireframe;
+      wireBtn.classList.toggle("active", isWireframe);
+      materials.forEach(m => { m.wireframe = isWireframe; });
+      window.__PLAY_TONE__?.(isWireframe ? 700 : 520, 0.04, "sine", 0.035);
+    });
+
+    function setTheme(name) {
+      if (name === "crimson") {
+        bgUniforms.uColorA.value.setHex(0xf43f5e);
+        bgUniforms.uColorB.value.setHex(0xf59e0b);
+        bgUniforms.uColorC.value.setHex(0x94a3b8);
+        rimLight.color.setHex(0xf43f5e);
+        warmLight.color.setHex(0xf59e0b);
+        conduitMat.color.setHex(0xf43f5e);
+        latticeMat.color.setHex(0xf43f5e);
+        packetColors = [0xf43f5e, 0xf59e0b, 0xfb7185, 0xe2e8f0];
+        applyParticleColors(0xf43f5e, 0xf59e0b, 0x94a3b8);
+      } else if (name === "emerald") {
+        bgUniforms.uColorA.value.setHex(0x10b981);
+        bgUniforms.uColorB.value.setHex(0x06b6d4);
+        bgUniforms.uColorC.value.setHex(0xf59e0b);
+        rimLight.color.setHex(0x10b981);
+        warmLight.color.setHex(0x06b6d4);
+        conduitMat.color.setHex(0x10b981);
+        latticeMat.color.setHex(0x10b981);
+        packetColors = [0x10b981, 0x06b6d4, 0xf59e0b, 0x34d399];
+        applyParticleColors(0x10b981, 0x06b6d4, 0xf59e0b);
+      } else {
+        bgUniforms.uColorA.value.setHex(0x38bdf8);
+        bgUniforms.uColorB.value.setHex(0x6366f1);
+        bgUniforms.uColorC.value.setHex(0xa855f7);
+        rimLight.color.setHex(0x38bdf8);
+        warmLight.color.setHex(0xa855f7);
+        conduitMat.color.setHex(0x38bdf8);
+        latticeMat.color.setHex(0x38bdf8);
+        packetColors = [0x38bdf8, 0x6366f1, 0x10b981, 0xa855f7];
+        applyParticleColors(0x38bdf8, 0x6366f1, 0xa855f7);
+      }
+    }
+
+    window.__CINEMA_3D__ = { triggerBurst, setTheme };
+
+    /* Resize Handler */
+    function resize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / Math.max(1, h);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      if (composer) composer.setSize(w, h);
+      if (bloomPass) bloomPass.resolution.set(w, h);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    /* Scroll Choreography + Auto-Adaptive GPU Scaler */
+    let smoothScrollY = window.scrollY;
+    let lastScrollY = window.scrollY;
+    const camGoal = new THREE.Vector3(0, 1.8, 10.2);
+    const lookGoal = new THREE.Vector3(0, 0, 0);
+    const lookCur = new THREE.Vector3(0, 0, 0);
+    const anchorGoal = new THREE.Vector3(2.35, 0.15, 0);
+
+    const secNow = document.getElementById("now");
+    const secLabs = document.getElementById("labs");
+    const secStack = document.getElementById("stack");
+    const secMilestones = document.getElementById("milestones");
+    const labCards = Array.from(document.querySelectorAll(".project-card"));
+
+    let fpsFrames = 0, fpsLast = performance.now(), lowFpsStreak = 0, gpuTier = "ULTRA";
+    const clock = new THREE.Clock();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      /* Auto-Adaptive GPU Scaler */
+      fpsFrames++;
+      if (now - fpsLast >= 700) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+        if (hudFps) hudFps.textContent = `${fps} FPS`;
+        if (fps < 42) {
+          lowFpsStreak++;
+          if (lowFpsStreak === 2 && gpuTier === "ULTRA") {
+            gpuTier = "HIGH";
+            renderer.setPixelRatio(1);
+            if (hudGpu) { hudGpu.textContent = "HIGH"; hudGpu.className = "text-amber-300"; }
+          } else if (lowFpsStreak >= 4 && gpuTier !== "ECO") {
+            gpuTier = "ECO";
+            bloomEnabled = false;
+            if (hudGpu) { hudGpu.textContent = "ECO"; hudGpu.className = "text-slate-400"; }
+          }
+        } else {
+          lowFpsStreak = 0;
+        }
+        fpsFrames = 0;
+        fpsLast = now;
+      }
+
+      /* Smooth Lerped Scroll Tracking */
+      smoothScrollY += (window.scrollY - smoothScrollY) * 0.09;
+      const scrollVel = (window.scrollY - lastScrollY) * 0.015;
+      lastScrollY = window.scrollY;
+      bgUniforms.uTime.value = t;
+      bgUniforms.uScrollVel.value += (scrollVel - bgUniforms.uScrollVel.value) * 0.1;
+
+      /* Determine Active Scroll Choreography Stage */
+      const isWide = window.innerWidth >= 1024;
+      const vh = window.innerHeight;
+      const nowTop = secNow ? secNow.getBoundingClientRect().top : 9999;
+      const labsTop = secLabs ? secLabs.getBoundingClientRect().top : 9999;
+      const stackTop = secStack ? secStack.getBoundingClientRect().top : 9999;
+      const mileTop = secMilestones ? secMilestones.getBoundingClientRect().top : 9999;
+
+      let stage = "HERO · ORBIT";
+      let autoExplode = isExploded;
+      let showConstellation = false;
+
+      if (mileTop < vh * 0.6) {
+        stage = "MILESTONES · ZENITH";
+        anchorGoal.set(0, 0.2, -2.5);
+        camGoal.set(0, 4.2, 12.2);
+        lookGoal.set(0, 0, -2.5);
+      } else if (stackTop < vh * 0.65) {
+        stage = "STACK · CONSTELLATION";
+        showConstellation = true;
+        anchorGoal.set(0, 0, -2.0);
+        camGoal.set(0, 1.4, 11.5);
+        lookGoal.set(0, 0, -2.0);
+      } else if (labsTop < vh * 0.65) {
+        stage = "LABS · EXPLODED";
+        autoExplode = true;
+        anchorGoal.set(isWide ? -2.8 : 0, -0.1, -2.6);
+        camGoal.set(0.4, 1.2, 10.6);
+        lookGoal.set(0, 0, -2.0);
+
+        /* Morph rim light to match active lab in viewport */
+        for (const card of labCards) {
+          const r = card.getBoundingClientRect();
+          if (r.top < vh * 0.55 && r.bottom > vh * 0.25 && card.dataset.labColor) {
+            rimLight.color.lerp(new THREE.Color(card.dataset.labColor), 0.05);
+            break;
+          }
+        }
+      } else if (nowTop < vh * 0.65) {
+        stage = "NOW · CLIENT TIER";
+        anchorGoal.set(isWide ? 2.4 : 0, -0.95, -0.5);
+        camGoal.set(0.6, 2.1, 7.6);
+        lookGoal.set(isWide ? 1.8 : 0, 0.45, -0.5);
+      } else {
+        stage = "HERO · ORBIT";
+        anchorGoal.set(isWide ? 2.35 : 0, isWide ? 0.15 : -0.8, 0);
+        if (camPreset === "top") camGoal.set(isWide ? 2.35 : 0, 8.8, 2.2);
+        else if (camPreset === "side") camGoal.set(isWide ? 2.35 : 0, 0.4, 10.6);
+        else camGoal.set(0, 1.85, 10.2);
+        lookGoal.set(0, 0.05, 0);
+      }
+
+      if (hudStage && hudStage.textContent !== stage) hudStage.textContent = stage;
+
+      monolithAnchor.position.lerp(anchorGoal, 0.06);
+      camera.position.lerp(camGoal, 0.06);
+      lookCur.lerp(lookGoal, 0.07);
+      camera.lookAt(lookCur);
+
+      /* Constellation vs Monolith Crossfade */
+      constellationGroup.visible = showConstellation;
+      constellationGroup.rotation.y += dt * 0.22;
+      constellationGroup.rotation.x = Math.sin(t * 0.4) * 0.15;
+      const targetRootScale = showConstellation ? 0.45 : 1.0;
+      root.scale.lerp(new THREE.Vector3(targetRootScale, targetRootScale, targetRootScale), 0.08);
+
+      if (!isDragging && hoveredLayer === null) targetRotY += dt * 0.24;
+      currentRotY += (targetRotY - currentRotY) * 0.08;
+      currentRotX += (targetRotX - currentRotX) * 0.08;
+      root.rotation.y = currentRotY;
+      root.rotation.x = currentRotX;
+
+      cosmosPoints.rotation.y = t * 0.025 + smoothScrollY * 0.00025;
+      cosmosPoints.rotation.x = Math.sin(t * 0.08) * 0.05;
+
+      layerGroups.forEach(({ group, cfg, edgeMat }, idx) => {
+        const isActive = idx === hoveredLayer || idx === selectedLayer;
+        const lift = isActive ? 0.14 : 0;
+        const destY = (autoExplode ? cfg.expY : cfg.y) + lift + Math.sin(t * 1.45 + idx * 0.9) * 0.04;
+        group.position.y += (destY - group.position.y) * 0.1;
+        const sc = isActive ? 1.05 : 1.0;
+        group.scale.x += (sc - group.scale.x) * 0.12;
+        group.scale.z += (sc - group.scale.z) * 0.12;
+        edgeMat.opacity = isActive ? 1.0 : 0.72;
+      });
+
+      const bracketTargetIdx = hoveredLayer !== null ? hoveredLayer : selectedLayer;
+      if (bracketTargetIdx !== null && layerGroups[bracketTargetIdx]) {
+        bracketGroup.visible = true;
+        bracketGroup.position.y += (layerGroups[bracketTargetIdx].group.position.y - bracketGroup.position.y) * 0.18;
+      }
+
+      animatedNodes.forEach(n => {
+        if (n.spin) n.mesh.rotation.y += dt * 1.2;
+        n.mesh.position.y = n.baseY + Math.sin(t * 2.2 + n.phase) * 0.035;
+      });
+
+      const limit = autoExplode ? 2.15 : 1.5;
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.mesh.position.y += p.dir * p.speed * dt;
+        if (Math.abs(p.mesh.position.y) > limit) {
+          root.remove(p.mesh);
+          p.mesh.material.dispose();
+          packets.splice(i, 1);
+        }
+      }
+
+      if (composer && bloomEnabled) {
+        try {
+          composer.render();
+        } catch {
+          bloomEnabled = false;
+          renderer.render(scene, camera);
+        }
+      } else {
+        renderer.render(scene, camera);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
