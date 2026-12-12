@@ -3231,7 +3231,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n",
           "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n",
           "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\nendobj\n",
-          `6 0 obj\n<< /Title (${encodePdfString(cleanTitle)}) /Author (Bajrangi Bhatt) /Creator (ProCMS PDF 1.4) >>\nendobj\n`,
+          `6 0 obj\n<< /Title (${encodePdfString(cleanTitle.replace(/[\u2013\u2014]/g, "-"))}) /Author (Bajrangi Bhatt) /Creator (ProCMS PDF 1.4) >>\nendobj\n`,
           ...pageObjects
         ];
 
@@ -4896,9 +4896,10 @@ void loop() {
       const PUZZLE_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR";
 
       let board = [], turn = "w", selected = null, legalForSel = [], lastMove = null, thinking = false, history = [], worker = null;
+      let rights = { wk: true, wq: true, bk: true, bq: true };
+      let epSq = -1;
 
       const isW = p => p && p === p.toUpperCase();
-      const isB = p => p && p === p.toLowerCase();
       const sideOf = p => !p ? null : (isW(p) ? "w" : "b");
 
       function loadFen(fen) {
@@ -4912,14 +4913,58 @@ void loop() {
           }
         }
         turn = "w"; selected = null; legalForSel = []; lastMove = null; thinking = false; history = [];
+        rights = {
+          wk: board[60] === "K" && board[63] === "R",
+          wq: board[60] === "K" && board[56] === "R",
+          bk: board[4] === "k" && board[7] === "r",
+          bq: board[4] === "k" && board[0] === "r"
+        };
+        epSq = -1;
         if (movesEl) movesEl.textContent = "Moves: —";
         if (metaEl) metaEl.textContent = "READY · WHITE TO MOVE";
         if (evalEl) evalEl.textContent = "0.00";
         render();
       }
 
-      function pseudoMoves(b, side) {
+      function isAttacked(b, targetSq, bySide) {
+        const tr = targetSq >> 3, tc = targetSq & 7;
+        for (let sq = 0; sq < 64; sq++) {
+          const p = b[sq];
+          if (!p || sideOf(p) !== bySide) continue;
+          const r = sq >> 3, c = sq & 7, t = p.toLowerCase();
+          if (t === "p") {
+            const dir = bySide === "w" ? -1 : 1;
+            if (r + dir === tr && Math.abs(c - tc) === 1) return true;
+          } else if (t === "n") {
+            const dr = Math.abs(r - tr), dc = Math.abs(c - tc);
+            if ((dr === 2 && dc === 1) || (dr === 1 && dc === 2)) return true;
+          } else if (t === "k") {
+            if (Math.max(Math.abs(r - tr), Math.abs(c - tc)) === 1) return true;
+          } else {
+            const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+            for (const [dr, dc] of dirs) {
+              for (let k = 1; k < 8; k++) {
+                const nr = r + dr * k, nc = c + dc * k;
+                if (nr < 0 || nr > 7 || nc < 0 || nc > 7) break;
+                const nsq = (nr << 3) | nc;
+                if (nsq === targetSq) return true;
+                if (b[nsq]) break;
+              }
+            }
+          }
+        }
+        return false;
+      }
+
+      function inCheck(b, side) {
+        const kSq = b.indexOf(side === "w" ? "K" : "k");
+        if (kSq < 0) return true;
+        return isAttacked(b, kSq, side === "w" ? "b" : "w");
+      }
+
+      function pseudoMoves(b, side, rts, ep) {
         const out = [];
+        const opp = side === "w" ? "b" : "w";
         for (let sq = 0; sq < 64; sq++) {
           const p = b[sq];
           if (!p || sideOf(p) !== side) continue;
@@ -4937,19 +4982,36 @@ void loop() {
             if (r + dir >= 0 && r + dir <= 7 && !b[f1]) {
               out.push({ from: sq, to: f1, cap: false });
               const f2 = ((r + dir * 2) << 3) | c;
-              if (r === startR && !b[f2]) out.push({ from: sq, to: f2, cap: false });
+              if (r === startR && !b[f2]) out.push({ from: sq, to: f2, cap: false, dp: true });
             }
             for (const dc of [-1, 1]) {
               const nr = r + dir, nc = c + dc;
               if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
                 const to = (nr << 3) | nc;
                 if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: true });
+                else if (to === ep) out.push({ from: sq, to, cap: true, ep: true });
               }
             }
           } else if (t === "n") {
             [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
           } else if (t === "k") {
             for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
+            /* Full legal Kingside (O-O) & Queenside (O-O-O) Castling */
+            if (side === "w" && sq === 60 && !isAttacked(b, 60, opp)) {
+              if (rts.wk && b[63] === "R" && !b[61] && !b[62] && !isAttacked(b, 61, opp) && !isAttacked(b, 62, opp)) {
+                out.push({ from: 60, to: 62, cap: false, castle: "K" });
+              }
+              if (rts.wq && b[56] === "R" && !b[59] && !b[58] && !b[57] && !isAttacked(b, 59, opp) && !isAttacked(b, 58, opp)) {
+                out.push({ from: 60, to: 58, cap: false, castle: "Q" });
+              }
+            } else if (side === "b" && sq === 4 && !isAttacked(b, 4, opp)) {
+              if (rts.bk && b[7] === "r" && !b[5] && !b[6] && !isAttacked(b, 5, opp) && !isAttacked(b, 6, opp)) {
+                out.push({ from: 4, to: 6, cap: false, castle: "k" });
+              }
+              if (rts.bq && b[0] === "r" && !b[3] && !b[2] && !b[1] && !isAttacked(b, 3, opp) && !isAttacked(b, 2, opp)) {
+                out.push({ from: 4, to: 2, cap: false, castle: "q" });
+              }
+            }
           } else {
             const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
             for (const [dr, dc] of dirs) {
@@ -4960,37 +5022,77 @@ void loop() {
         return out;
       }
 
-      function applyMove(b, m) {
+      function applyState(b, rts, m) {
         const nb = b.slice();
+        const nr = { wk: rts.wk, wq: rts.wq, bk: rts.bk, bq: rts.bq };
         let p = nb[m.from];
         nb[m.from] = "";
+        if (m.ep) {
+          const capSq = ((m.from >> 3) << 3) | (m.to & 7);
+          nb[capSq] = "";
+        }
+        if (m.castle === "K") { nb[63] = ""; nb[61] = "R"; }
+        else if (m.castle === "Q") { nb[56] = ""; nb[59] = "R"; }
+        else if (m.castle === "k") { nb[7] = ""; nb[5] = "r"; }
+        else if (m.castle === "q") { nb[0] = ""; nb[3] = "r"; }
         if (p === "P" && (m.to >> 3) === 0) p = "Q";
         if (p === "p" && (m.to >> 3) === 7) p = "q";
         nb[m.to] = p;
-        return nb;
+
+        if (m.from === 60 || m.to === 60) { nr.wk = false; nr.wq = false; }
+        if (m.from === 4  || m.to === 4)  { nr.bk = false; nr.bq = false; }
+        if (m.from === 63 || m.to === 63) nr.wk = false;
+        if (m.from === 56 || m.to === 56) nr.wq = false;
+        if (m.from === 7  || m.to === 7)  nr.bk = false;
+        if (m.from === 0  || m.to === 0)  nr.bq = false;
+
+        const nextEp = m.dp ? ((m.from + m.to) >> 1) : -1;
+        return { board: nb, rights: nr, epSq: nextEp };
       }
 
-      function inCheck(b, side) {
-        const king = side === "w" ? "K" : "k";
-        const kSq = b.indexOf(king);
-        if (kSq < 0) return true;
-        const opp = side === "w" ? "b" : "w";
-        return pseudoMoves(b, opp).some(m => m.to === kSq);
-      }
-
-      function legalMoves(b, side) {
-        return pseudoMoves(b, side).filter(m => !inCheck(applyMove(b, m), side));
+      function legalMoves(b, side, rts, ep) {
+        return pseudoMoves(b, side, rts, ep).filter(m => !inCheck(applyState(b, rts, m).board, side));
       }
 
       function sqName(sq) { return "abcdefgh"[sq & 7] + (8 - (sq >> 3)); }
+      function fmtMove(m) {
+        if (m.castle === "K" || m.castle === "k") return "O-O";
+        if (m.castle === "Q" || m.castle === "q") return "O-O-O";
+        return `${sqName(m.from)}${sqName(m.to)}`;
+      }
 
       function ensureWorker() {
         if (worker) return worker;
         const code = `
           const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
           const sideOf = p => !p ? null : (p === p.toUpperCase() ? "w" : "b");
-          function pseudo(b, side) {
-            const out = [];
+          function isAtk(b, tsq, by) {
+            const tr = tsq >> 3, tc = tsq & 7;
+            for (let sq = 0; sq < 64; sq++) {
+              const p = b[sq]; if (!p || sideOf(p) !== by) continue;
+              const r = sq >> 3, c = sq & 7, t = p.toLowerCase();
+              if (t === "p") { if (r + (by === "w" ? -1 : 1) === tr && Math.abs(c - tc) === 1) return true; }
+              else if (t === "n") { const dr = Math.abs(r - tr), dc = Math.abs(c - tc); if ((dr === 2 && dc === 1) || (dr === 1 && dc === 2)) return true; }
+              else if (t === "k") { if (Math.max(Math.abs(r - tr), Math.abs(c - tc)) === 1) return true; }
+              else {
+                const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+                for (const [dr, dc] of dirs) for (let k = 1; k < 8; k++) {
+                  const nr = r + dr * k, nc = c + dc * k;
+                  if (nr < 0 || nr > 7 || nc < 0 || nc > 7) break;
+                  const nsq = (nr << 3) | nc;
+                  if (nsq === tsq) return true;
+                  if (b[nsq]) break;
+                }
+              }
+            }
+            return false;
+          }
+          function inChk(b, side) {
+            const k = b.indexOf(side === "w" ? "K" : "k");
+            return k < 0 ? true : isAtk(b, k, side === "w" ? "b" : "w");
+          }
+          function pseudo(b, side, rts, ep) {
+            const out = [], opp = side === "w" ? "b" : "w";
             for (let sq = 0; sq < 64; sq++) {
               const p = b[sq]; if (!p || sideOf(p) !== side) continue;
               const r = sq >> 3, c = sq & 7, t = p.toLowerCase();
@@ -5007,34 +5109,51 @@ void loop() {
                 if (r + d >= 0 && r + d <= 7 && !b[f1]) {
                   out.push({ from: sq, to: f1, cap: 0 });
                   const f2 = ((r + d * 2) << 3) | c;
-                  if (r === sr && !b[f2]) out.push({ from: sq, to: f2, cap: 0 });
+                  if (r === sr && !b[f2]) out.push({ from: sq, to: f2, cap: 0, dp: true });
                 }
                 for (const dc of [-1, 1]) {
                   const nr = r + d, nc = c + dc;
                   if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
                     const to = (nr << 3) | nc;
                     if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: VAL[b[to].toLowerCase()] });
+                    else if (to === ep) out.push({ from: sq, to, cap: 100, ep: true });
                   }
                 }
               } else if (t === "n") [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
-              else if (t === "k") { for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc); }
-              else {
+              else if (t === "k") {
+                for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
+                if (side === "w" && sq === 60 && !isAtk(b, 60, opp)) {
+                  if (rts.wk && b[63] === "R" && !b[61] && !b[62] && !isAtk(b, 61, opp) && !isAtk(b, 62, opp)) out.push({ from: 60, to: 62, cap: 40, castle: "K" });
+                  if (rts.wq && b[56] === "R" && !b[59] && !b[58] && !b[57] && !isAtk(b, 59, opp) && !isAtk(b, 58, opp)) out.push({ from: 60, to: 58, cap: 35, castle: "Q" });
+                } else if (side === "b" && sq === 4 && !isAtk(b, 4, opp)) {
+                  if (rts.bk && b[7] === "r" && !b[5] && !b[6] && !isAtk(b, 5, opp) && !isAtk(b, 6, opp)) out.push({ from: 4, to: 6, cap: 40, castle: "k" });
+                  if (rts.bq && b[0] === "r" && !b[3] && !b[2] && !b[1] && !isAtk(b, 3, opp) && !isAtk(b, 2, opp)) out.push({ from: 4, to: 2, cap: 35, castle: "q" });
+                }
+              } else {
                 const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
                 for (const [dr, dc] of dirs) for (let k = 1; k < 8; k++) if (!push(r + dr * k, c + dc * k)) break;
               }
             }
             return out;
           }
-          function apply(b, m) {
-            const nb = b.slice(); let p = nb[m.from]; nb[m.from] = "";
+          function apply(b, rts, m) {
+            const nb = b.slice(), nr = { wk: rts.wk, wq: rts.wq, bk: rts.bk, bq: rts.bq };
+            let p = nb[m.from]; nb[m.from] = "";
+            if (m.ep) nb[((m.from >> 3) << 3) | (m.to & 7)] = "";
+            if (m.castle === "K") { nb[63] = ""; nb[61] = "R"; }
+            else if (m.castle === "Q") { nb[56] = ""; nb[59] = "R"; }
+            else if (m.castle === "k") { nb[7] = ""; nb[5] = "r"; }
+            else if (m.castle === "q") { nb[0] = ""; nb[3] = "r"; }
             if (p === "P" && (m.to >> 3) === 0) p = "Q";
             if (p === "p" && (m.to >> 3) === 7) p = "q";
-            nb[m.to] = p; return nb;
-          }
-          function inChk(b, side) {
-            const k = b.indexOf(side === "w" ? "K" : "k");
-            if (k < 0) return true;
-            return pseudo(b, side === "w" ? "b" : "w").some(m => m.to === k);
+            nb[m.to] = p;
+            if (m.from === 60 || m.to === 60) { nr.wk = false; nr.wq = false; }
+            if (m.from === 4  || m.to === 4)  { nr.bk = false; nr.bq = false; }
+            if (m.from === 63 || m.to === 63) nr.wk = false;
+            if (m.from === 56 || m.to === 56) nr.wq = false;
+            if (m.from === 7  || m.to === 7)  nr.bk = false;
+            if (m.from === 0  || m.to === 0)  nr.bq = false;
+            return { b: nb, rts: nr, ep: m.dp ? ((m.from + m.to) >> 1) : -1 };
           }
           function evalB(b) {
             let s = 0;
@@ -5048,28 +5167,29 @@ void loop() {
             return s;
           }
           let nodes = 0;
-          function ab(b, depth, alpha, beta, side) {
+          function ab(b, rts, ep, depth, alpha, beta, side) {
             nodes++;
             if (depth === 0) return evalB(b);
-            const moves = pseudo(b, side).filter(m => !inChk(apply(b, m), side)).sort((a, z) => z.cap - a.cap);
+            const moves = pseudo(b, side, rts, ep).filter(m => !inChk(apply(b, rts, m).b, side)).sort((a, z) => z.cap - a.cap);
             if (!moves.length) return inChk(b, side) ? (side === "w" ? -19000 - depth : 19000 + depth) : 0;
             if (side === "w") {
               let best = -99999;
-              for (const m of moves) { best = Math.max(best, ab(apply(b, m), depth - 1, alpha, beta, "b")); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
+              for (const m of moves) { const nx = apply(b, rts, m); best = Math.max(best, ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "b")); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
               return best;
             } else {
               let best = 99999;
-              for (const m of moves) { best = Math.min(best, ab(apply(b, m), depth - 1, alpha, beta, "w")); beta = Math.min(beta, best); if (beta <= alpha) break; }
+              for (const m of moves) { const nx = apply(b, rts, m); best = Math.min(best, ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "w")); beta = Math.min(beta, best); if (beta <= alpha) break; }
               return best;
             }
           }
           onmessage = (e) => {
-            const { board, depth } = e.data;
+            const { board, rights, epSq, depth } = e.data;
             const t0 = performance.now(); nodes = 0;
-            const moves = pseudo(board, "b").filter(m => !inChk(apply(board, m), "b")).sort((a, z) => z.cap - a.cap);
+            const moves = pseudo(board, "b", rights, epSq).filter(m => !inChk(apply(board, rights, m).b, "b")).sort((a, z) => z.cap - a.cap);
             let bestMove = moves[0] || null, bestVal = 99999;
             for (const m of moves) {
-              const v = ab(apply(board, m), depth - 1, -99999, 99999, "w");
+              const nx = apply(board, rights, m);
+              const v = ab(nx.b, nx.rts, nx.ep, depth - 1, -99999, 99999, "w");
               if (v < bestVal) { bestVal = v; bestMove = m; }
             }
             postMessage({ move: bestMove, evalScore: bestVal / 100, nodes, ms: Math.max(1, Math.round(performance.now() - t0)) });
@@ -5083,9 +5203,10 @@ void loop() {
           if (msEl) msEl.textContent = `${ms}ms`;
           if (evalEl) evalEl.textContent = (evalScore >= 0 ? "+" : "") + evalScore.toFixed(2);
           if (move) {
-            board = applyMove(board, move);
+            const nx = applyState(board, rights, move);
+            board = nx.board; rights = nx.rights; epSq = nx.epSq;
             lastMove = move;
-            history.push(`...${sqName(move.from)}${sqName(move.to)}`);
+            history.push(`...${fmtMove(move)}`);
             turn = "w";
             playTone(move.cap ? 360 : 520, 0.05, "triangle", 0.035);
           }
@@ -5095,7 +5216,7 @@ void loop() {
       }
 
       function checkEndAndRender() {
-        const lm = legalMoves(board, turn);
+        const lm = legalMoves(board, turn, rights, epSq);
         if (!lm.length) {
           const chk = inCheck(board, turn);
           if (metaEl) metaEl.textContent = chk ? (turn === "w" ? "CHECKMATE · BLACK WINS" : "CHECKMATE · YOU WIN!") : "STALEMATE · DRAW";
@@ -5127,23 +5248,28 @@ void loop() {
 
       function onSquareClick(sq) {
         if (thinking || turn !== "w") return;
-        const move = legalForSel.find(m => m.to === sq);
+        /* Support both 2-square King click (g1/c1) AND Chess.com-style King -> own Rook click (h1/a1) to castle */
+        let move = legalForSel.find(m => m.to === sq);
+        if (!move && selected === 60 && sq === 63) move = legalForSel.find(m => m.castle === "K");
+        if (!move && selected === 60 && sq === 56) move = legalForSel.find(m => m.castle === "Q");
+
         if (move) {
-          board = applyMove(board, move);
+          const nx = applyState(board, rights, move);
+          board = nx.board; rights = nx.rights; epSq = nx.epSq;
           lastMove = move;
-          history.push(`${sqName(move.from)}${sqName(move.to)}`);
+          history.push(fmtMove(move));
           selected = null; legalForSel = []; turn = "b";
-          playTone(move.cap ? 460 : 660, 0.045, "sine", 0.035);
-          const blackMoves = legalMoves(board, "b");
+          playTone(move.castle ? 740 : move.cap ? 460 : 660, 0.045, "sine", 0.035);
+          const blackMoves = legalMoves(board, "b", rights, epSq);
           if (!blackMoves.length) { checkEndAndRender(); return; }
           thinking = true;
           checkEndAndRender();
-          ensureWorker().postMessage({ board, depth: 3 });
+          ensureWorker().postMessage({ board, rights, epSq, depth: 3 });
           return;
         }
         if (board[sq] && sideOf(board[sq]) === "w") {
           selected = sq;
-          legalForSel = legalMoves(board, "w").filter(m => m.from === sq);
+          legalForSel = legalMoves(board, "w", rights, epSq).filter(m => m.from === sq);
           playTone(580, 0.025, "sine", 0.02);
           render();
         } else {
@@ -5157,6 +5283,7 @@ void loop() {
         panel.scrollIntoView({ behavior: "smooth", block: "center" });
         loadFen(puzzle ? PUZZLE_FEN : START_FEN);
         if (puzzle && statusEl) statusEl.textContent = "Tactical Puzzle: White Queen on h5 & Bishop on c4 — find Scholar's Checkmate on f7!";
+        else if (statusEl) statusEl.textContent = "Click any White piece for legal moves (supports O-O / O-O-O castling via g1/c1 or clicking your Rook, plus En Passant). Black replies via Web Worker.";
         ensureWorker();
       }
 
@@ -5165,7 +5292,6 @@ void loop() {
       document.getElementById("chess-puzzle-btn")?.addEventListener("click", () => { open(true); playChord([523.25, 659.25], 0.08); });
       return { open };
     })();
-
 
     /* Export 1200x630 Dark-Mode 3D Open Graph Preview PNG */
     function exportOgPng() {
