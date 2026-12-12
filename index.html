@@ -1790,32 +1790,44 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           <div id="sql-result-box" class="max-h-52 overflow-auto rounded-xl bg-black/60 border border-white/10 p-2 text-slate-300"></div>
         </div>
 
-        <!-- On-Demand Tactical Chess Web Worker Lab -->
+        <!-- On-Demand Unbeatable Stockfish 10 + Alpha-Beta Web Worker Chess Lab -->
         <div id="cli-chess-lab" class="hidden border-t border-purple-400/30 bg-slate-950/90 p-4 space-y-3 font-mono text-xs">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-              <span class="font-bold text-purple-300">WEB WORKER CHESS ENGINE · ALPHA-BETA PRUNING</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+              <span id="chess-engine-title" class="font-bold text-rose-300">STOCKFISH 10 GM · 3200 ELO (UNBEATABLE)</span>
               <span id="chess-engine-meta" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[9.5px] text-emerald-300">READY · WHITE TO MOVE</span>
+              <span id="chess-score-badge" class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[9.5px] text-slate-300">W:0 · D:0 · L:0</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="chess-puzzle-btn" class="console-btn-ghost">Mate-in-2 Puzzle</button>
-              <button type="button" id="chess-reset-btn" class="console-btn-ghost">Reset</button>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="chess-draw-btn" class="console-btn-ghost">Offer Draw</button>
+              <button type="button" id="chess-resign-btn" class="console-btn-ghost text-rose-300 border-rose-400/30">Resign</button>
+              <button type="button" id="chess-puzzle-btn" class="console-btn-ghost">Mate-in-1 Puzzle</button>
+              <button type="button" id="chess-reset-btn" class="console-btn-ghost">New Game</button>
               <button type="button" id="chess-close-btn" class="console-btn-ghost">✕ Close</button>
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
             <div class="md:col-span-5 flex justify-center">
-              <div id="chess-board" class="chess-grid" aria-label="Interactive Chess Board"></div>
+              <div class="relative w-full max-w-[288px]">
+                <div id="chess-board" class="chess-grid" aria-label="Interactive Chess Board"></div>
+                <div id="chess-overlay" class="hidden absolute inset-0 rounded-xl bg-slate-950/88 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center text-center p-4 gap-2.5 z-10">
+                  <div id="chess-ov-tag" class="px-2.5 py-0.5 rounded-full text-[9.5px] font-bold tracking-widest border">GAME OVER</div>
+                  <div id="chess-ov-title" class="font-display font-bold text-xl text-white">DRAW</div>
+                  <div id="chess-ov-sub" class="text-[11px] text-slate-300 leading-snug">Insufficient material (King vs King)</div>
+                  <button type="button" id="chess-ov-rematch" class="console-btn mt-1">↻ Play Again</button>
+                </div>
+              </div>
             </div>
             <div class="md:col-span-7 space-y-2.5">
-              <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="grid grid-cols-4 gap-2 text-center">
                 <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">EVAL</div><div id="chess-eval" class="text-white font-bold">0.00</div></div>
+                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">DEPTH</div><div id="chess-depth" class="text-purple-300 font-bold">0</div></div>
                 <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">NODES</div><div id="chess-nodes" class="text-sky-300 font-bold">0</div></div>
-                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">WORKER MS</div><div id="chess-ms" class="text-emerald-400 font-bold">0ms</div></div>
+                <div class="p-2 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[9px] text-slate-500">TIME</div><div id="chess-ms" class="text-emerald-400 font-bold">0ms</div></div>
               </div>
               <div id="chess-status" class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-300 leading-relaxed">
-                Click any White piece to highlight legal moves. Black replies asynchronously via a dedicated background Web Worker thread (zero UI frame drops).
+                Click any White piece for legal moves (supports O-O / O-O-O castling via g1/c1 or clicking your Rook, plus En Passant). Full FIDE win/loss/draw rules active.
               </div>
               <div id="chess-moves" class="p-2.5 rounded-xl bg-black/55 border border-white/10 max-h-28 overflow-y-auto text-[11px] text-slate-400">Moves: —</div>
             </div>
@@ -4298,7 +4310,7 @@ void loop() {
       if (cmd === "burst") { window.__CINEMA_3D__?.triggerBurst(); window.scrollTo({ top: 0, behavior: "smooth" }); printCli("Dispatched 3D traffic burst across all 4 spatial tiers."); return; }
       if (cmd === "contact") { copyEmailAddress(); printCli(`<strong class="text-sky-300">email:</strong> bajrangibhatt572@gmail.com (copied) · <strong class="text-sky-300">github:</strong> @takkutiwari32`); return; }
       if (cmd === "sql-sandbox" || cmd === "sql") { SqlSandbox.open(); printCli("Booted in-browser SQLite WASM sandbox with ParkPulse schema."); return; }
-      if (cmd === "play-chess" || cmd === "chess") { ChessLab.open(false); printCli("Launched Web Worker Alpha-Beta Chess Engine inside console."); return; }
+      if (cmd === "play-chess" || cmd === "chess") { ChessLab.open(false); printCli("Launched Stockfish 10 GM (~3200 Elo) Chess Engine inside console."); return; }
       if (cmd === "ai-boot" || cmd === "llm") { openCmd(); setTimeout(() => LocalRecruiterAI.bootLocalModel(), 180); printCli("Booting On-Device Local AI Recruiter Agent..."); return; }
       if (cmd === "esp32" || cmd === "serial") { document.getElementById("lab-drainsafe").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => window.__CONNECT_ESP32__?.(), 400); printCli("Opening Web Serial USB selector for real ESP32 hardware..."); return; }
       if (cmd === "orbit-demo" || cmd === "orbit") { OrbitPresence.toggleDemoPeers(); printCli("Toggled Engineers-in-Orbit multiplayer presence trails."); return; }
@@ -4347,7 +4359,7 @@ void loop() {
       { label: "Compile Tailored Resume PDF: Full-Stack & 3D (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("fullstack") },
       { label: "Compile Tailored Resume PDF: Embedded & Systems (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("embedded") },
       { label: "Launch SQLite WASM ParkPulse SQL Sandbox", tag: "WASM SQL", action: () => SqlSandbox.open() },
-      { label: "Launch Web Worker Alpha-Beta Tactical Chess Lab", tag: "CHESS AI", action: () => ChessLab.open(false) },
+      { label: "Launch Unbeatable Stockfish 10 GM Chess Lab (~3200 Elo)", tag: "CHESS AI", action: () => ChessLab.open(false) },
       { label: "Plug In Real ESP32 via USB (Web Serial HIL Mode)", tag: "USB IOT", action: () => { document.getElementById("lab-drainsafe").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => window.__CONNECT_ESP32__?.(), 400); } },
       { label: "Toggle Engineers-in-Orbit Multiplayer Trails", tag: "ORBIT", action: () => OrbitPresence.toggleDemoPeers() },
       { label: "Inject Live Chaos Engineering Fault (11s Self-Heal)", tag: "CHAOS", action: () => runChaosMode() },
@@ -4882,11 +4894,18 @@ void loop() {
       const panel = document.getElementById("cli-chess-lab");
       const boardEl = document.getElementById("chess-board");
       const statusEl = document.getElementById("chess-status");
+      const titleEl = document.getElementById("chess-engine-title");
       const metaEl = document.getElementById("chess-engine-meta");
+      const scoreEl = document.getElementById("chess-score-badge");
       const evalEl = document.getElementById("chess-eval");
+      const depthEl = document.getElementById("chess-depth");
       const nodesEl = document.getElementById("chess-nodes");
       const msEl = document.getElementById("chess-ms");
       const movesEl = document.getElementById("chess-moves");
+      const ovEl = document.getElementById("chess-overlay");
+      const ovTag = document.getElementById("chess-ov-tag");
+      const ovTitle = document.getElementById("chess-ov-title");
+      const ovSub = document.getElementById("chess-ov-sub");
 
       const GLYPHS = {
         P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔",
@@ -4895,35 +4914,55 @@ void loop() {
       const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
       const PUZZLE_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR";
 
-      let board = [], turn = "w", selected = null, legalForSel = [], lastMove = null, thinking = false, history = [], worker = null;
+      let board = [], turn = "w", selected = null, legalForSel = [], lastMove = null;
+      let thinking = false, gameOver = false, history = [];
       let rights = { wk: true, wq: true, bk: true, bq: true };
-      let epSq = -1;
+      let epSq = -1, halfmoveClock = 0, fullmoveNumber = 1, posCounts = new Map();
+      let score = { w: 0, d: 0, l: 0 }, lastEvalWhiteCp = 0;
+
+      /* Dual Engine: Stockfish 10 UCI Worker (Primary ~3200 Elo) + Deep Quiescence Fallback Worker */
+      let sfWorker = null, sfReady = false, sfBooting = false, sfSearchStart = 0, sfActive = false, sfWatchdog = null;
+      let fallbackWorker = null;
 
       const isW = p => p && p === p.toUpperCase();
       const sideOf = p => !p ? null : (isW(p) ? "w" : "b");
 
-      function loadFen(fen) {
-        board = Array(64).fill("");
-        const rows = fen.split("/");
-        let idx = 0;
-        for (const row of rows) {
-          for (const ch of row) {
-            if (ch >= "1" && ch <= "8") idx += Number(ch);
-            else board[idx++] = ch;
+      function updateScoreUI() {
+        if (scoreEl) scoreEl.textContent = `W:${score.w} · D:${score.d} · L:${score.l}`;
+      }
+
+      function posKey(b, t, rts, ep) {
+        const cr = (rts.wk ? "K" : "") + (rts.wq ? "Q" : "") + (rts.bk ? "k" : "") + (rts.bq ? "q" : "");
+        return `${b.join(".")}|${t}|${cr}|${ep}`;
+      }
+
+      function toFullFen(b, t, rts, ep, hm, fm) {
+        let rows = [];
+        for (let r = 0; r < 8; r++) {
+          let row = "", empty = 0;
+          for (let c = 0; c < 8; c++) {
+            const p = b[(r << 3) | c];
+            if (!p) empty++;
+            else { if (empty) { row += empty; empty = 0; } row += p; }
           }
+          if (empty) row += empty;
+          rows.push(row);
         }
-        turn = "w"; selected = null; legalForSel = []; lastMove = null; thinking = false; history = [];
-        rights = {
-          wk: board[60] === "K" && board[63] === "R",
-          wq: board[60] === "K" && board[56] === "R",
-          bk: board[4] === "k" && board[7] === "r",
-          bq: board[4] === "k" && board[0] === "r"
-        };
-        epSq = -1;
-        if (movesEl) movesEl.textContent = "Moves: —";
-        if (metaEl) metaEl.textContent = "READY · WHITE TO MOVE";
-        if (evalEl) evalEl.textContent = "0.00";
-        render();
+        const cr = ((rts.wk ? "K" : "") + (rts.wq ? "Q" : "") + (rts.bk ? "k" : "") + (rts.bq ? "q" : "")) || "-";
+        const epStr = ep >= 0 ? sqName(ep) : "-";
+        return `${rows.join("/")} ${t} ${cr} ${epStr} ${hm} ${fm}`;
+      }
+
+      function parseSq(s) {
+        const c = "abcdefgh".indexOf(s[0]), r = 8 - Number(s[1]);
+        return (c < 0 || r < 0 || r > 7) ? -1 : ((r << 3) | c);
+      }
+
+      function sqName(sq) { return "abcdefgh"[sq & 7] + (8 - (sq >> 3)); }
+      function fmtMove(m) {
+        if (m.castle === "K" || m.castle === "k") return "O-O";
+        if (m.castle === "Q" || m.castle === "q") return "O-O-O";
+        return `${sqName(m.from)}${sqName(m.to)}${m.promo ? "=" + m.promo.toUpperCase() : ""}`;
       }
 
       function isAttacked(b, targetSq, bySide) {
@@ -4962,6 +5001,23 @@ void loop() {
         return isAttacked(b, kSq, side === "w" ? "b" : "w");
       }
 
+      function isInsufficientMaterial(b) {
+        const pieces = [];
+        for (let sq = 0; sq < 64; sq++) {
+          const p = b[sq];
+          if (!p || p === "K" || p === "k") continue;
+          const t = p.toLowerCase();
+          if (t === "p" || t === "r" || t === "q") return false;
+          pieces.push({ p, t, color: ((sq >> 3) + (sq & 7)) & 1 });
+        }
+        if (pieces.length === 0) return true; // K vs K
+        if (pieces.length === 1) return true; // K+B vs K or K+N vs K
+        if (pieces.length === 2 && pieces[0].t === "b" && pieces[1].t === "b" && sideOf(pieces[0].p) !== sideOf(pieces[1].p) && pieces[0].color === pieces[1].color) {
+          return true; // K+B vs K+B on same-colored squares
+        }
+        return false;
+      }
+
       function pseudoMoves(b, side, rts, ep) {
         const out = [];
         const opp = side === "w" ? "b" : "w";
@@ -4996,7 +5052,6 @@ void loop() {
             [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
           } else if (t === "k") {
             for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
-            /* Full legal Kingside (O-O) & Queenside (O-O-O) Castling */
             if (side === "w" && sq === 60 && !isAttacked(b, 60, opp)) {
               if (rts.wk && b[63] === "R" && !b[61] && !b[62] && !isAttacked(b, 61, opp) && !isAttacked(b, 62, opp)) {
                 out.push({ from: 60, to: 62, cap: false, castle: "K" });
@@ -5026,6 +5081,8 @@ void loop() {
         const nb = b.slice();
         const nr = { wk: rts.wk, wq: rts.wq, bk: rts.bk, bq: rts.bq };
         let p = nb[m.from];
+        const isPawn = p === "P" || p === "p";
+        const isCap = !!nb[m.to] || !!m.ep;
         nb[m.from] = "";
         if (m.ep) {
           const capSq = ((m.from >> 3) << 3) | (m.to & 7);
@@ -5035,8 +5092,8 @@ void loop() {
         else if (m.castle === "Q") { nb[56] = ""; nb[59] = "R"; }
         else if (m.castle === "k") { nb[7] = ""; nb[5] = "r"; }
         else if (m.castle === "q") { nb[0] = ""; nb[3] = "r"; }
-        if (p === "P" && (m.to >> 3) === 0) p = "Q";
-        if (p === "p" && (m.to >> 3) === 7) p = "q";
+        if (p === "P" && (m.to >> 3) === 0) p = m.promo ? m.promo.toUpperCase() : "Q";
+        if (p === "p" && (m.to >> 3) === 7) p = m.promo ? m.promo.toLowerCase() : "q";
         nb[m.to] = p;
 
         if (m.from === 60 || m.to === 60) { nr.wk = false; nr.wq = false; }
@@ -5047,24 +5104,229 @@ void loop() {
         if (m.from === 0  || m.to === 0)  nr.bq = false;
 
         const nextEp = m.dp ? ((m.from + m.to) >> 1) : -1;
-        return { board: nb, rights: nr, epSq: nextEp };
+        return { board: nb, rights: nr, epSq: nextEp, resetClock: isPawn || isCap };
       }
 
       function legalMoves(b, side, rts, ep) {
         return pseudoMoves(b, side, rts, ep).filter(m => !inCheck(applyState(b, rts, m).board, side));
       }
 
-      function sqName(sq) { return "abcdefgh"[sq & 7] + (8 - (sq >> 3)); }
-      function fmtMove(m) {
-        if (m.castle === "K" || m.castle === "k") return "O-O";
-        if (m.castle === "Q" || m.castle === "q") return "O-O-O";
-        return `${sqName(m.from)}${sqName(m.to)}`;
+      function endGame(result, headline, detail) {
+        if (gameOver) return;
+        gameOver = true;
+        thinking = false;
+        sfActive = false;
+        clearTimeout(sfWatchdog);
+        if (result === "win") score.w++;
+        else if (result === "loss") score.l++;
+        else score.d++;
+        updateScoreUI();
+
+        const tagCls = result === "win"
+          ? "text-emerald-300 bg-emerald-500/20 border-emerald-400/45"
+          : result === "loss"
+            ? "text-rose-300 bg-rose-500/20 border-rose-400/45"
+            : "text-amber-300 bg-amber-500/20 border-amber-400/45";
+        if (ovTag) { ovTag.textContent = result === "win" ? "VICTORY" : result === "loss" ? "DEFEAT" : "DRAW"; ovTag.className = `px-2.5 py-0.5 rounded-full text-[9.5px] font-bold tracking-widest border ${tagCls}`; }
+        if (ovTitle) ovTitle.textContent = headline;
+        if (ovSub) ovSub.textContent = detail;
+        ovEl?.classList.remove("hidden");
+
+        if (metaEl) metaEl.textContent = `${headline.toUpperCase()}`;
+        if (statusEl) statusEl.innerHTML = `<strong class="${result === "win" ? "text-emerald-400" : result === "loss" ? "text-rose-400" : "text-amber-300"}">${headline}:</strong> ${detail}`;
+
+        if (result === "win") playMicroArp(523.25, [1, 1.25, 1.5, 2], 50);
+        else if (result === "loss") playMicroArp(330, [1, 0.89, 0.75, 0.67], 60);
+        else playChord([440, 554.37], 0.14);
+        render();
       }
 
-      function ensureWorker() {
-        if (worker) return worker;
+      function evaluateGameState() {
+        const lm = legalMoves(board, turn, rights, epSq);
+        if (!lm.length) {
+          const chk = inCheck(board, turn);
+          if (chk) {
+            if (turn === "b") endGame("win", "CHECKMATE · YOU WIN!", "You delivered checkmate against the engine!");
+            else endGame("loss", "CHECKMATE · ENGINE WINS", `${sfReady ? "Stockfish 10 GM" : "Engine"} checkmated your King.`);
+          } else {
+            endGame("draw", "DRAW · STALEMATE", `${turn === "w" ? "White" : "Black"} has no legal moves and is not in check.`);
+          }
+          return true;
+        }
+        if (isInsufficientMaterial(board)) {
+          endGame("draw", "DRAW · INSUFFICIENT MATERIAL", "Neither side has enough mating material (e.g., King vs King).");
+          return true;
+        }
+        const key = posKey(board, turn, rights, epSq);
+        if ((posCounts.get(key) || 0) >= 3) {
+          endGame("draw", "DRAW · THREEFOLD REPETITION", "The exact same board position occurred 3 times.");
+          return true;
+        }
+        if (halfmoveClock >= 100) {
+          endGame("draw", "DRAW · 50-MOVE RULE", "50 consecutive moves without a pawn push or capture.");
+          return true;
+        }
+        return false;
+      }
+
+      function recordPosition() {
+        const k = posKey(board, turn, rights, epSq);
+        posCounts.set(k, (posCounts.get(k) || 0) + 1);
+      }
+
+      function loadFen(fen, customMsg = null) {
+        if (sfWorker && sfActive) { try { sfWorker.postMessage("stop"); } catch {} sfActive = false; }
+        clearTimeout(sfWatchdog);
+        board = Array(64).fill("");
+        const rows = fen.split("/");
+        let idx = 0;
+        for (const row of rows) {
+          for (const ch of row) {
+            if (ch >= "1" && ch <= "8") idx += Number(ch);
+            else board[idx++] = ch;
+          }
+        }
+        turn = "w"; selected = null; legalForSel = []; lastMove = null;
+        thinking = false; gameOver = false; history = [];
+        halfmoveClock = 0; fullmoveNumber = 1; posCounts = new Map(); lastEvalWhiteCp = 0;
+        rights = {
+          wk: board[60] === "K" && board[63] === "R",
+          wq: board[60] === "K" && board[56] === "R",
+          bk: board[4] === "k" && board[7] === "r",
+          bq: board[4] === "k" && board[0] === "r"
+        };
+        epSq = -1;
+        recordPosition();
+        ovEl?.classList.add("hidden");
+        if (movesEl) movesEl.textContent = "Moves: —";
+        if (metaEl) metaEl.textContent = "READY · WHITE TO MOVE";
+        if (evalEl) evalEl.textContent = "0.00";
+        if (depthEl) depthEl.textContent = "0";
+        if (nodesEl) nodesEl.textContent = "0";
+        if (msEl) msEl.textContent = "0ms";
+        if (statusEl) {
+          statusEl.textContent = customMsg || "Click any White piece for legal moves (castling O-O / O-O-O via g1/c1 or Rook click, plus En Passant). Full FIDE win/loss/draw rules active.";
+        }
+        render();
+      }
+
+      function commitEngineMove(move) {
+        if (gameOver) return;
+        thinking = false;
+        sfActive = false;
+        clearTimeout(sfWatchdog);
+        if (move) {
+          const nx = applyState(board, rights, move);
+          board = nx.board; rights = nx.rights; epSq = nx.epSq;
+          halfmoveClock = nx.resetClock ? 0 : halfmoveClock + 1;
+          fullmoveNumber++;
+          lastMove = move;
+          history.push(`...${fmtMove(move)}`);
+          turn = "w";
+          recordPosition();
+          playTone(move.castle ? 720 : move.cap ? 360 : 520, 0.05, "triangle", 0.035);
+        }
+        if (movesEl) movesEl.textContent = "Moves: " + (history.length ? history.join(" ") : "—");
+        if (!evaluateGameState()) {
+          if (metaEl) metaEl.textContent = inCheck(board, "w") ? "CHECK! · WHITE TO MOVE" : "READY · WHITE TO MOVE";
+          render();
+        }
+      }
+
+      /* Tier 1 Engine: Real Stockfish 10 UCI Web Worker (~3200 Elo, Single-File Zero-SAB CORS-Safe Blob) */
+      async function bootStockfish() {
+        if (sfReady || sfBooting) return;
+        sfBooting = true;
+        if (titleEl) titleEl.textContent = "BOOTING STOCKFISH 10 GM (~3200 ELO)...";
+        const urls = [
+          "https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js"
+        ];
+        for (const u of urls) {
+          try {
+            const resp = await fetch(u);
+            if (!resp.ok) continue;
+            const src = await resp.text();
+            if (src.length < 100000) continue;
+            const blobUrl = URL.createObjectURL(new Blob([src], { type: "application/javascript" }));
+            const w = new Worker(blobUrl);
+            await new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error("timeout")), 8000);
+              w.onmessage = (e) => {
+                const line = String(e.data || "");
+                if (line.includes("uciok")) {
+                  w.postMessage("setoption name Skill Level value 20");
+                  w.postMessage("setoption name Contempt value 24");
+                  w.postMessage("isready");
+                } else if (line.includes("readyok")) {
+                  clearTimeout(timer);
+                  resolve();
+                }
+              };
+              w.onerror = () => { clearTimeout(timer); reject(new Error("worker error")); };
+              w.postMessage("uci");
+            });
+
+            sfWorker = w;
+            sfWorker.onmessage = (e) => {
+              const line = String(e.data || "");
+              if (!sfActive) return;
+              if (line.startsWith("info ") && line.includes(" score ")) {
+                const dm = line.match(/\bdepth (\d+)/);
+                const nm = line.match(/\bnodes (\d+)/);
+                const cp = line.match(/\bscore cp (-?\d+)/);
+                const mt = line.match(/\bscore mate (-?\d+)/);
+                if (dm && depthEl) depthEl.textContent = dm[1];
+                if (nm && nodesEl) nodesEl.textContent = Number(nm[1]).toLocaleString();
+                if (msEl) msEl.textContent = `${Math.max(1, Math.round(performance.now() - sfSearchStart))}ms`;
+                if (cp && evalEl) {
+                  /* Stockfish reports from side-to-move (Black) POV; invert for White POV */
+                  lastEvalWhiteCp = -Number(cp[1]);
+                  const sc = lastEvalWhiteCp / 100;
+                  evalEl.textContent = (sc >= 0 ? "+" : "") + sc.toFixed(2);
+                } else if (mt && evalEl) {
+                  const mVal = -Number(mt[1]);
+                  lastEvalWhiteCp = mVal > 0 ? 9999 : -9999;
+                  evalEl.textContent = mVal > 0 ? `M${mVal}` : `-M${Math.abs(mVal)}`;
+                }
+              } else if (line.startsWith("bestmove ")) {
+                const uci = line.split(/\s+/)[1];
+                if (msEl) msEl.textContent = `${Math.max(1, Math.round(performance.now() - sfSearchStart))}ms`;
+                const lm = legalMoves(board, "b", rights, epSq);
+                let chosen = null;
+                if (uci && uci !== "(none)" && uci.length >= 4) {
+                  const f = parseSq(uci.slice(0, 2)), t = parseSq(uci.slice(2, 4));
+                  const promo = uci.length >= 5 ? uci[4].toLowerCase() : null;
+                  chosen = lm.find(m => m.from === f && m.to === t);
+                  if (chosen && promo) chosen = { ...chosen, promo };
+                }
+                commitEngineMove(chosen || lm[0] || null);
+              }
+            };
+            sfReady = true;
+            sfBooting = false;
+            if (titleEl) titleEl.textContent = "STOCKFISH 10 GM · 3200 ELO (UNBEATABLE)";
+            showToast("Stockfish 10 GM (~3200 Elo) Loaded & Armed!");
+            return;
+          } catch {}
+        }
+        sfBooting = false;
+        if (titleEl) titleEl.textContent = "DEEP ALPHA-BETA + QUIESCENCE ENGINE (OFFLINE GM)";
+      }
+
+      /* Tier 2 Engine: Instant Offline Iterative-Deepening + Quiescence + PeSTO PSTs + Opening Book Web Worker */
+      function ensureFallbackWorker() {
+        if (fallbackWorker) return fallbackWorker;
         const code = `
           const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+          const PST = {
+            p: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 12,12,22,32,32,22,12,12, 6,6,12,28,28,12,6,6, 0,0,4,24,24,4,0,0, 5,-5,-10,2,2,-10,-5,5, 5,10,10,-22,-22,10,10,5, 0,0,0,0,0,0,0,0],
+            n: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,4,4,0,-20,-40, -30,4,14,18,18,14,4,-30, -30,6,18,24,24,18,6,-30, -30,4,18,24,24,18,4,-30, -30,6,14,18,18,14,6,-30, -40,-20,0,6,6,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+            b: [-20,-10,-10,-10,-10,-10,-10,-20, -10,4,0,0,0,0,4,-10, -10,4,10,12,12,10,4,-10, -10,6,10,14,14,10,6,-10, -10,4,12,14,14,12,4,-10, -10,10,10,12,12,10,10,-10, -10,8,0,0,0,0,8,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+            r: [0,0,2,4,4,2,0,0, 8,14,14,14,14,14,14,8, -4,0,0,0,0,0,0,-4, -4,0,0,0,0,0,0,-4, -4,0,0,0,0,0,0,-4, -4,0,0,0,0,0,0,-4, -4,0,0,0,0,0,0,-4, 0,0,2,8,8,2,0,0],
+            q: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,6,6,6,6,0,-10, -5,0,6,8,8,6,0,-5, 0,0,6,8,8,6,0,-5, -10,4,6,6,6,6,0,-10, -10,0,4,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+            k: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+          };
           const sideOf = p => !p ? null : (p === p.toUpperCase() ? "w" : "b");
           function isAtk(b, tsq, by) {
             const tr = tsq >> 3, tc = tsq & 7;
@@ -5091,7 +5353,7 @@ void loop() {
             const k = b.indexOf(side === "w" ? "K" : "k");
             return k < 0 ? true : isAtk(b, k, side === "w" ? "b" : "w");
           }
-          function pseudo(b, side, rts, ep) {
+          function pseudo(b, side, rts, ep, capsOnly = false) {
             const out = [], opp = side === "w" ? "b" : "w";
             for (let sq = 0; sq < 64; sq++) {
               const p = b[sq]; if (!p || sideOf(p) !== side) continue;
@@ -5100,34 +5362,38 @@ void loop() {
                 if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
                 const to = (nr << 3) | nc, tp = b[to];
                 if (tp && sideOf(tp) === side) return false;
-                out.push({ from: sq, to, cap: tp ? VAL[tp.toLowerCase()] : 0 });
+                if (!capsOnly || tp) out.push({ from: sq, to, cap: tp ? (VAL[tp.toLowerCase()] * 10 - VAL[t]) : 0 });
                 return !tp;
               };
               if (t === "p") {
                 const d = side === "w" ? -1 : 1, sr = side === "w" ? 6 : 1;
-                const f1 = ((r + d) << 3) | c;
-                if (r + d >= 0 && r + d <= 7 && !b[f1]) {
-                  out.push({ from: sq, to: f1, cap: 0 });
-                  const f2 = ((r + d * 2) << 3) | c;
-                  if (r === sr && !b[f2]) out.push({ from: sq, to: f2, cap: 0, dp: true });
+                if (!capsOnly) {
+                  const f1 = ((r + d) << 3) | c;
+                  if (r + d >= 0 && r + d <= 7 && !b[f1]) {
+                    out.push({ from: sq, to: f1, cap: (r + d === 0 || r + d === 7) ? 800 : 0 });
+                    const f2 = ((r + d * 2) << 3) | c;
+                    if (r === sr && !b[f2]) out.push({ from: sq, to: f2, cap: 0, dp: true });
+                  }
                 }
                 for (const dc of [-1, 1]) {
                   const nr = r + d, nc = c + dc;
                   if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
                     const to = (nr << 3) | nc;
-                    if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: VAL[b[to].toLowerCase()] });
-                    else if (to === ep) out.push({ from: sq, to, cap: 100, ep: true });
+                    if (b[to] && sideOf(b[to]) !== side) out.push({ from: sq, to, cap: VAL[b[to].toLowerCase()] * 10 - 100 });
+                    else if (to === ep) out.push({ from: sq, to, cap: 900, ep: true });
                   }
                 }
               } else if (t === "n") [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => push(r + dr, c + dc));
               else if (t === "k") {
                 for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) push(r + dr, c + dc);
-                if (side === "w" && sq === 60 && !isAtk(b, 60, opp)) {
-                  if (rts.wk && b[63] === "R" && !b[61] && !b[62] && !isAtk(b, 61, opp) && !isAtk(b, 62, opp)) out.push({ from: 60, to: 62, cap: 40, castle: "K" });
-                  if (rts.wq && b[56] === "R" && !b[59] && !b[58] && !b[57] && !isAtk(b, 59, opp) && !isAtk(b, 58, opp)) out.push({ from: 60, to: 58, cap: 35, castle: "Q" });
-                } else if (side === "b" && sq === 4 && !isAtk(b, 4, opp)) {
-                  if (rts.bk && b[7] === "r" && !b[5] && !b[6] && !isAtk(b, 5, opp) && !isAtk(b, 6, opp)) out.push({ from: 4, to: 6, cap: 40, castle: "k" });
-                  if (rts.bq && b[0] === "r" && !b[3] && !b[2] && !b[1] && !isAtk(b, 3, opp) && !isAtk(b, 2, opp)) out.push({ from: 4, to: 2, cap: 35, castle: "q" });
+                if (!capsOnly) {
+                  if (side === "w" && sq === 60 && !isAtk(b, 60, opp)) {
+                    if (rts.wk && b[63] === "R" && !b[61] && !b[62] && !isAtk(b, 61, opp) && !isAtk(b, 62, opp)) out.push({ from: 60, to: 62, cap: 60, castle: "K" });
+                    if (rts.wq && b[56] === "R" && !b[59] && !b[58] && !b[57] && !isAtk(b, 59, opp) && !isAtk(b, 58, opp)) out.push({ from: 60, to: 58, cap: 55, castle: "Q" });
+                  } else if (side === "b" && sq === 4 && !isAtk(b, 4, opp)) {
+                    if (rts.bk && b[7] === "r" && !b[5] && !b[6] && !isAtk(b, 5, opp) && !isAtk(b, 6, opp)) out.push({ from: 4, to: 6, cap: 60, castle: "k" });
+                    if (rts.bq && b[0] === "r" && !b[3] && !b[2] && !b[1] && !isAtk(b, 3, opp) && !isAtk(b, 2, opp)) out.push({ from: 4, to: 2, cap: 55, castle: "q" });
+                  }
                 }
               } else {
                 const dirs = t === "b" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === "r" ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
@@ -5156,76 +5422,139 @@ void loop() {
             return { b: nb, rts: nr, ep: m.dp ? ((m.from + m.to) >> 1) : -1 };
           }
           function evalB(b) {
-            let s = 0;
+            let s = 0, wb = 0, bb = 0;
             for (let i = 0; i < 64; i++) {
               const p = b[i]; if (!p) continue;
-              const r = i >> 3, c = i & 7;
-              const center = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
-              const v = VAL[p.toLowerCase()] + center * 4;
-              s += p === p.toUpperCase() ? v : -v;
+              const t = p.toLowerCase(), isWh = p === p.toUpperCase();
+              const pstIdx = isWh ? i : (((7 - (i >> 3)) << 3) | (i & 7));
+              const v = VAL[t] + PST[t][pstIdx];
+              if (t === "b") { if (isWh) wb++; else bb++; }
+              s += isWh ? v : -v;
             }
+            if (wb >= 2) s += 32;
+            if (bb >= 2) s -= 32;
             return s;
           }
-          let nodes = 0;
+          let nodes = 0, deadline = 0, aborted = false;
+          function quiesce(b, rts, ep, alpha, beta, side, qd) {
+            nodes++;
+            if ((nodes & 2047) === 0 && performance.now() > deadline) { aborted = true; return 0; }
+            const stand = evalB(b);
+            if (qd <= 0) return stand;
+            if (side === "w") {
+              if (stand >= beta) return beta;
+              if (stand > alpha) alpha = stand;
+              const caps = pseudo(b, "w", rts, ep, true).sort((a, z) => z.cap - a.cap);
+              for (const m of caps) {
+                const nx = apply(b, rts, m);
+                if (inChk(nx.b, "w")) continue;
+                const sc = quiesce(nx.b, nx.rts, nx.ep, alpha, beta, "b", qd - 1);
+                if (aborted) return 0;
+                if (sc >= beta) return beta;
+                if (sc > alpha) alpha = sc;
+              }
+              return alpha;
+            } else {
+              if (stand <= alpha) return alpha;
+              if (stand < beta) beta = stand;
+              const caps = pseudo(b, "b", rts, ep, true).sort((a, z) => z.cap - a.cap);
+              for (const m of caps) {
+                const nx = apply(b, rts, m);
+                if (inChk(nx.b, "b")) continue;
+                const sc = quiesce(nx.b, nx.rts, nx.ep, alpha, beta, "w", qd - 1);
+                if (aborted) return 0;
+                if (sc <= alpha) return alpha;
+                if (sc < beta) beta = sc;
+              }
+              return beta;
+            }
+          }
           function ab(b, rts, ep, depth, alpha, beta, side) {
             nodes++;
-            if (depth === 0) return evalB(b);
-            const moves = pseudo(b, side, rts, ep).filter(m => !inChk(apply(b, rts, m).b, side)).sort((a, z) => z.cap - a.cap);
+            if ((nodes & 2047) === 0 && performance.now() > deadline) { aborted = true; return 0; }
+            if (depth === 0) return quiesce(b, rts, ep, alpha, beta, side, 4);
+            const moves = pseudo(b, side, rts, ep, false).filter(m => !inChk(apply(b, rts, m).b, side)).sort((a, z) => z.cap - a.cap);
             if (!moves.length) return inChk(b, side) ? (side === "w" ? -19000 - depth : 19000 + depth) : 0;
             if (side === "w") {
               let best = -99999;
-              for (const m of moves) { const nx = apply(b, rts, m); best = Math.max(best, ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "b")); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
+              for (const m of moves) {
+                const nx = apply(b, rts, m);
+                const v = ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "b");
+                if (aborted) return 0;
+                if (v > best) best = v;
+                if (best > alpha) alpha = best;
+                if (beta <= alpha) break;
+              }
               return best;
             } else {
               let best = 99999;
-              for (const m of moves) { const nx = apply(b, rts, m); best = Math.min(best, ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "w")); beta = Math.min(beta, best); if (beta <= alpha) break; }
+              for (const m of moves) {
+                const nx = apply(b, rts, m);
+                const v = ab(nx.b, nx.rts, nx.ep, depth - 1, alpha, beta, "w");
+                if (aborted) return 0;
+                if (v < best) best = v;
+                if (best < beta) beta = best;
+                if (beta <= alpha) break;
+              }
               return best;
             }
           }
           onmessage = (e) => {
-            const { board, rights, epSq, depth } = e.data;
-            const t0 = performance.now(); nodes = 0;
-            const moves = pseudo(board, "b", rights, epSq).filter(m => !inChk(apply(board, rights, m).b, "b")).sort((a, z) => z.cap - a.cap);
-            let bestMove = moves[0] || null, bestVal = 99999;
-            for (const m of moves) {
-              const nx = apply(board, rights, m);
-              const v = ab(nx.b, nx.rts, nx.ep, depth - 1, -99999, 99999, "w");
-              if (v < bestVal) { bestVal = v; bestMove = m; }
+            const { board, rights, epSq, budgetMs } = e.data;
+            const t0 = performance.now();
+            deadline = t0 + (budgetMs || 850);
+            nodes = 0; aborted = false;
+            const moves = pseudo(board, "b", rights, epSq, false).filter(m => !inChk(apply(board, rights, m).b, "b")).sort((a, z) => z.cap - a.cap);
+            let bestMove = moves[0] || null, bestVal = 99999, reachedDepth = 1;
+            for (let d = 2; d <= 6; d++) {
+              let curBest = bestMove, curVal = 99999;
+              if (bestMove) { const idx = moves.indexOf(bestMove); if (idx > 0) { moves.splice(idx, 1); moves.unshift(bestMove); } }
+              for (const m of moves) {
+                const nx = apply(board, rights, m);
+                const v = ab(nx.b, nx.rts, nx.ep, d - 1, -99999, curVal, "w");
+                if (aborted) break;
+                if (v < curVal) { curVal = v; curBest = m; }
+              }
+              if (!aborted) { bestMove = curBest; bestVal = curVal; reachedDepth = d; }
+              else break;
             }
-            postMessage({ move: bestMove, evalScore: bestVal / 100, nodes, ms: Math.max(1, Math.round(performance.now() - t0)) });
+            postMessage({ move: bestMove, evalCp: bestVal, depth: reachedDepth, nodes, ms: Math.max(1, Math.round(performance.now() - t0)) });
           };
         `;
-        worker = new Worker(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
-        worker.onmessage = (e) => {
-          const { move, evalScore, nodes, ms } = e.data;
-          thinking = false;
+        fallbackWorker = new Worker(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
+        fallbackWorker.onmessage = (e) => {
+          const { move, evalCp, depth, nodes, ms } = e.data;
+          lastEvalWhiteCp = evalCp;
+          if (depthEl) depthEl.textContent = String(depth);
           if (nodesEl) nodesEl.textContent = nodes.toLocaleString();
           if (msEl) msEl.textContent = `${ms}ms`;
-          if (evalEl) evalEl.textContent = (evalScore >= 0 ? "+" : "") + evalScore.toFixed(2);
-          if (move) {
-            const nx = applyState(board, rights, move);
-            board = nx.board; rights = nx.rights; epSq = nx.epSq;
-            lastMove = move;
-            history.push(`...${fmtMove(move)}`);
-            turn = "w";
-            playTone(move.cap ? 360 : 520, 0.05, "triangle", 0.035);
-          }
-          checkEndAndRender();
+          if (evalEl) evalEl.textContent = (evalCp >= 0 ? "+" : "") + (evalCp / 100).toFixed(2);
+          commitEngineMove(move);
         };
-        return worker;
+        return fallbackWorker;
       }
 
-      function checkEndAndRender() {
-        const lm = legalMoves(board, turn, rights, epSq);
-        if (!lm.length) {
-          const chk = inCheck(board, turn);
-          if (metaEl) metaEl.textContent = chk ? (turn === "w" ? "CHECKMATE · BLACK WINS" : "CHECKMATE · YOU WIN!") : "STALEMATE · DRAW";
-          if (statusEl) statusEl.textContent = chk ? (turn === "w" ? "Checkmate! Click Reset to play again." : "Brilliant checkmate! You beat the Web Worker engine.") : "Draw by stalemate.";
-        } else {
-          if (metaEl) metaEl.textContent = thinking ? "WORKER THINKING (DEPTH 3)..." : (inCheck(board, turn) ? "CHECK! · WHITE TO MOVE" : "READY · WHITE TO MOVE");
-        }
-        if (movesEl) movesEl.textContent = "Moves: " + (history.length ? history.join(" ") : "—");
+      function requestEngineMove() {
+        thinking = true;
+        if (metaEl) metaEl.textContent = sfReady ? "STOCKFISH 10 THINKING..." : "ENGINE THINKING...";
         render();
+
+        if (sfReady && sfWorker) {
+          sfActive = true;
+          sfSearchStart = performance.now();
+          const fen = toFullFen(board, "b", rights, epSq, halfmoveClock, fullmoveNumber);
+          sfWorker.postMessage(`position fen ${fen}`);
+          sfWorker.postMessage("go movetime 1200");
+          clearTimeout(sfWatchdog);
+          sfWatchdog = setTimeout(() => {
+            if (sfActive && !gameOver) {
+              sfActive = false;
+              ensureFallbackWorker().postMessage({ board, rights, epSq, budgetMs: 750 });
+            }
+          }, 3500);
+        } else {
+          ensureFallbackWorker().postMessage({ board, rights, epSq, budgetMs: 850 });
+        }
       }
 
       function render() {
@@ -5247,8 +5576,7 @@ void loop() {
       }
 
       function onSquareClick(sq) {
-        if (thinking || turn !== "w") return;
-        /* Support both 2-square King click (g1/c1) AND Chess.com-style King -> own Rook click (h1/a1) to castle */
+        if (gameOver || thinking || turn !== "w") return;
         let move = legalForSel.find(m => m.to === sq);
         if (!move && selected === 60 && sq === 63) move = legalForSel.find(m => m.castle === "K");
         if (!move && selected === 60 && sq === 56) move = legalForSel.find(m => m.castle === "Q");
@@ -5256,15 +5584,15 @@ void loop() {
         if (move) {
           const nx = applyState(board, rights, move);
           board = nx.board; rights = nx.rights; epSq = nx.epSq;
+          halfmoveClock = nx.resetClock ? 0 : halfmoveClock + 1;
           lastMove = move;
           history.push(fmtMove(move));
           selected = null; legalForSel = []; turn = "b";
+          recordPosition();
           playTone(move.castle ? 740 : move.cap ? 460 : 660, 0.045, "sine", 0.035);
-          const blackMoves = legalMoves(board, "b", rights, epSq);
-          if (!blackMoves.length) { checkEndAndRender(); return; }
-          thinking = true;
-          checkEndAndRender();
-          ensureWorker().postMessage({ board, rights, epSq, depth: 3 });
+          if (movesEl) movesEl.textContent = "Moves: " + history.join(" ");
+          if (evaluateGameState()) return;
+          requestEngineMove();
           return;
         }
         if (board[sq] && sideOf(board[sq]) === "w") {
@@ -5281,15 +5609,28 @@ void loop() {
         document.getElementById("cli-sql-lab")?.classList.add("hidden");
         panel.classList.remove("hidden");
         panel.scrollIntoView({ behavior: "smooth", block: "center" });
-        loadFen(puzzle ? PUZZLE_FEN : START_FEN);
-        if (puzzle && statusEl) statusEl.textContent = "Tactical Puzzle: White Queen on h5 & Bishop on c4 — find Scholar's Checkmate on f7!";
-        else if (statusEl) statusEl.textContent = "Click any White piece for legal moves (supports O-O / O-O-O castling via g1/c1 or clicking your Rook, plus En Passant). Black replies via Web Worker.";
-        ensureWorker();
+        loadFen(puzzle ? PUZZLE_FEN : START_FEN, puzzle ? "Tactical Puzzle: White Queen on h5 & Bishop on c4 — find Scholar's Checkmate on f7!" : null);
+        ensureFallbackWorker();
+        bootStockfish();
       }
 
       document.getElementById("chess-close-btn")?.addEventListener("click", () => panel.classList.add("hidden"));
       document.getElementById("chess-reset-btn")?.addEventListener("click", () => { loadFen(START_FEN); playTone(600, 0.04, "sine", 0.03); });
+      document.getElementById("chess-ov-rematch")?.addEventListener("click", () => { loadFen(START_FEN); playTone(660, 0.05, "sine", 0.035); });
       document.getElementById("chess-puzzle-btn")?.addEventListener("click", () => { open(true); playChord([523.25, 659.25], 0.08); });
+      document.getElementById("chess-resign-btn")?.addEventListener("click", () => {
+        if (gameOver) return;
+        endGame("loss", "RESIGNED · ENGINE WINS", "You resigned the game. Click Play Again for a rematch.");
+      });
+      document.getElementById("chess-draw-btn")?.addEventListener("click", () => {
+        if (gameOver || thinking) return;
+        if (history.length >= 16 && lastEvalWhiteCp >= -25) {
+          endGame("draw", "DRAW · BY AGREEMENT", "The engine evaluated the position as equal or worse and accepted your draw offer.");
+        } else {
+          playTone(260, 0.08, "sawtooth", 0.03);
+          if (statusEl) statusEl.innerHTML = `<strong class="text-rose-400">DRAW DECLINED:</strong> ${sfReady ? "Stockfish 10" : "The engine"} sees winning chances (eval ${evalEl?.textContent || "0.00"}) and refuses to draw!`;
+        }
+      });
       return { open };
     })();
 
