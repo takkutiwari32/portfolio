@@ -36,6 +36,8 @@
 
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
@@ -896,6 +898,25 @@
       #boot-overlay { display: none !important; }
     }
 
+    /* v5 Crown-Jewel Interactive Annotated Source Code Viewer */
+    .code-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.22rem 0.6rem;
+      border-left: 2px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .code-line.annotated { cursor: pointer; background: rgba(56, 189, 248, 0.045); border-left-color: rgba(56, 189, 248, 0.45); }
+    .code-line.annotated:hover, .code-line.annotated.active-line { background: rgba(56, 189, 248, 0.14); border-left-color: #38bdf8; }
+    .code-ln { min-width: 1.5rem; text-align: right; color: #475569; user-select: none; font-size: 10px; }
+    .code-txt { flex: 1; white-space: pre-wrap; word-break: break-word; color: #e2e8f0; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-fn { color: #38bdf8; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-cm { color: #64748b; font-style: italic; }
+
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--void); }
@@ -970,7 +991,9 @@
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">ENV MAP</span><span id="prof-env" class="text-emerald-300 font-bold">PMREM</span></div>
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">uBLOOM</span><span id="prof-bloom" class="text-sky-300 font-bold">0.54</span></div>
       <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">GPU API</span><span id="prof-api" class="text-amber-300 font-bold">WEBGL2</span></div>
-      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">SWARM</span><span id="prof-swarm" class="text-sky-300 font-bold">60K · PORTRAIT</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">SWARM</span><span id="prof-swarm" class="text-sky-300 font-bold">60K · CURL</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">AUDIO FFT</span><span id="prof-fft" class="text-purple-300 font-bold">IDLE</span></div>
+      <div class="px-2 py-1 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between"><span class="text-slate-500">FIRST PAINT</span><span id="prof-load" class="text-emerald-300 font-bold">--ms</span></div>
     </div>
     <div class="flex items-center justify-between gap-1 pt-1">
       <span class="text-[9.5px] text-slate-400">QUALITY:</span>
@@ -1016,6 +1039,8 @@
     <span class="text-white/20">|</span>
     <span id="hud-orbit" class="text-purple-300" title="Live Engineers in Orbit (Multi-Tab / Supabase Realtime)">👥 1 IN ORBIT</span>
     <span class="text-white/20">|</span>
+    <span id="hud-sha" class="text-emerald-300 hidden md:inline" title="Latest Live GitHub Commit Velocity">SHIP · LIVE</span>
+    <span class="text-white/20 hidden md:inline">|</span>
     <span id="hud-xy" class="text-slate-400">X:0 Y:0</span>
   </button>
 
@@ -1072,8 +1097,12 @@
         BLOOM
       </button>
 
-      <button type="button" id="ambient-toggle-btn" class="hidden md:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Scroll-Reactive Generative Ambient Synth">
+      <button type="button" id="ambient-toggle-btn" class="hidden md:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Audio-Reactive Generative Ambient Synth (Drives 3D FFT)">
         AMBIENT
+      </button>
+
+      <button type="button" id="mic-fft-btn" class="hidden lg:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Opt-In Live Microphone Audio-Reactive 3D Portrait &amp; Monolith">
+        🎙 FFT
       </button>
 
       <button type="button" id="sfx-toggle-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 transition-all shrink-0 cursor-pointer" title="Toggle Tactile Web Audio">
@@ -2032,6 +2061,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       <div class="flex gap-2 px-6 py-3 border-b border-white/10 bg-slate-950/60 overflow-x-auto no-scrollbar" role="tablist">
         <button type="button" class="drawer-tab console-btn-ghost active-tab shrink-0" data-dtab="arch">Architecture Flow</button>
         <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="specs">Solved Constraints</button>
+        <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="code">Source Code</button>
         <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="tradeoffs">Trade-Offs</button>
         <button type="button" class="drawer-tab console-btn-ghost shrink-0" data-dtab="stack">Stack &amp; Links</button>
       </div>
@@ -2083,6 +2113,31 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
             <button type="button" id="tldr-compile-resume-btn" class="console-btn shrink-0">⬇ Download Resume PDF</button>
           </div>
         </div>
+
+        <!-- 1-Click Recruiter Fast-Track Direct Inquiry -->
+        <form id="recruiter-fasttrack-form" class="p-4 rounded-2xl bg-white/[0.03] border border-emerald-400/25 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-mono text-[10.5px] font-bold text-emerald-300 tracking-wider">⚡ 1-CLICK RECRUITER FAST-TRACK INQUIRY</span>
+            <span id="ft-status" class="font-mono text-[10px] text-slate-400">DIRECT TO BAJRANGI · INSTANT</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="ft-name" required placeholder="Your Name &amp; Company" class="px-3 py-2 rounded-xl bg-slate-950/85 border border-white/12 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
+            <input type="email" id="ft-email" required placeholder="Work Email" class="px-3 py-2 rounded-xl bg-slate-950/85 border border-white/12 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="ft-role" class="px-3 py-2 rounded-xl bg-slate-950/90 border border-white/12 text-xs text-slate-200 outline-none focus:border-emerald-400">
+              <option value="SWE Internship">SWE Internship</option>
+              <option value="Backend / Cloud Role">Backend / Cloud Role</option>
+              <option value="Full-Stack / 3D Role">Full-Stack / 3D Role</option>
+              <option value="Hackathon / Startup Team">Hackathon / Startup Team</option>
+            </select>
+            <input type="text" id="ft-msg" required placeholder="Quick note, role link, or preferred 15-min call slot..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950/85 border border-white/12 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-mono text-[10px] text-slate-400">Sends via Web3Forms (if keyed) or opens pre-filled mail + copies brief.</span>
+            <button type="submit" id="ft-submit-btn" class="console-btn shrink-0">Send Fast-Track Inquiry →</button>
+          </div>
+        </form>
 
         <div class="flex flex-wrap gap-2.5 pt-2">
           <button type="button" onclick="copyPitchBrief()" class="btn-spatial btn-spatial-primary cursor-pointer">Copy Pitch Brief</button>
@@ -2140,7 +2195,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         { title: "Edge of Intelligence — 3-Day National Hardware Hackathon", issuer: "MakerSpace @ DSATM Bengaluru · ESP32", date: "Mar 2026", fileUrl: "#lab-drainsafe" }
       ],
       supabaseUrl: "",      // Optional: paste your Supabase project URL to enable global multiplayer orbit
-      supabaseAnonKey: ""   // Optional: paste your Supabase anon key (zero-config multi-tab sync works automatically!)
+      supabaseAnonKey: "",  // Optional: paste your Supabase anon key (zero-config multi-tab sync works automatically!)
+      web3formsKey: ""      // Optional: paste a free Web3Forms access_key for silent 1-click recruiter inquiry POST
     };
 
     const PROJECTS = {
@@ -2175,6 +2231,25 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           { decision: "Custom TiDbLockSqlInspector StatementInspector over vendor-specific native queries", why: "Hibernate emits MySQL-specific 'FOR UPDATE OF alias' syntax that TiDB Cloud rejects. Intercepting at the Hibernate SQL layer preserves full JPA portability across both MySQL 8 and TiDB Cloud." },
           { decision: "Self-hosted Docker + Caddy TLS on Azure VM over managed PaaS", why: "Eliminates cold-start latency for STOMP WebSockets and keeps student cloud burn at ₹0 while providing automated TLS renewal and CI/CD health probes." }
         ],
+        code: {
+          file: "TiDbLockSqlInspector.java + BayBookingService.java",
+          lang: "Java · Spring Boot 3 / Hibernate",
+          lines: [
+            { t: "@Transactional(isolation = Isolation.READ_COMMITTED)", note: "Wraps bay allocation + booking insert in one atomic ACID transaction so partial locks never leak." },
+            { t: "public BookingDto reserveBay(String bayCode, String idempotencyKey) {" },
+            { t: "  PhysicalBay bay = bayRepo.findByCodeForUpdate(bayCode);", note: "Issues JPA LockModeType.PESSIMISTIC_WRITE (SELECT ... FOR UPDATE) — proven with 10-thread Testcontainers: 1 HTTP 201, 9 HTTP 409." },
+            { t: "  if (bay.getStatus() != BayStatus.OPEN) throw new Conflict409Exception();" },
+            { t: "  bay.setStatus(BayStatus.LOCKED);" },
+            { t: "  String qrSig = qrTokenSigner.signHmacSha256(bayCode, idempotencyKey);", note: "Signs gate QR tokens with HMAC-SHA256 so offline gate scanners can verify authenticity without DB hits." },
+            { t: "  stompBroadcaster.pushDelta(\"/topic/facility/\" + bay.getFacilityId(), bay);" },
+            { t: "  return BookingDto.created(bay, qrSig);" },
+            { t: "}" },
+            { t: "// Hibernate StatementInspector for TiDB Cloud Compatibility" },
+            { t: "public String inspect(String sql) {", note: "Hibernate emits MySQL-specific 'FOR UPDATE OF alias' syntax that TiDB Cloud rejects; sanitizing at the StatementInspector layer preserves 100% JPA portability." },
+            { t: "  return sql.replaceAll(\"(?i)\\bfor\\s+update\\s+of\\s+[a-z0-9_]+\", \"for update\");" },
+            { t: "}" }
+          ]
+        },
         links: [{ label: "Open parkpulse.software ↗", url: "https://parkpulse.software", primary: true }]
       },
       retireright: {
@@ -2208,6 +2283,23 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Modeled +4% inflation surges, career interruption gaps (ages 40–41), and $45k acute medical shocks (age 48) with dynamic equity/bond glide-path allocation."
         ],
         tags: ["Python", "FastAPI", "NumPy", "yfinance", "Monte Carlo", "Render"],
+        code: {
+          file: "monte_carlo_engine.py",
+          lang: "Python · FastAPI + Vectorized NumPy",
+          lines: [
+            { t: "def fetch_sp500_volatility(timeout_sec: float = 2.0) -> tuple[float, float]:", note: "Bounds yfinance network I/O inside a ThreadPoolExecutor so unstable hackathon Wi-Fi never stalls FastAPI workers." },
+            { t: "  with ThreadPoolExecutor(max_workers=1) as pool:" },
+            { t: "    try: return pool.submit(_pull_gspc_stats).result(timeout=timeout_sec)" },
+            { t: "    except TimeoutError: return (0.082, 0.120)  # Calibrated historical fallback", note: "Deterministic fallback guarantees sub-2.5s UX even when Yahoo Finance rate-limits or times out." },
+            { t: "" },
+            { t: "def simulate_paths(n_paths: int = 200, years: int = 55, mu=0.082, vol=0.13):" },
+            { t: "  shocks = np.random.normal(mu, vol, size=(n_paths, years))", note: "Vectorizes all 200 multi-decade trajectories in one C-level NumPy allocation (<15ms on free-tier Render CPU)." },
+            { t: "  wealth = np.zeros((n_paths, years + 1)); wealth[:, 0] = 50_000.0" },
+            { t: "  for t in range(years):" },
+            { t: "    wealth[:, t+1] = np.maximum(0.0, wealth[:, t] * (1 + shocks[:, t]) + cashflow[t])", note: "Clamps depleted portfolios at $0 so bankrupt paths never falsely compound back to positive wealth." },
+            { t: "  return np.percentile(wealth, [10, 50, 90], axis=0)" }
+          ]
+        },
         links: [
           { label: "Open Live Demo ↗", url: "https://retireright-qw1q.onrender.com/", primary: true },
           { label: "GitHub Source ↗", url: "https://github.com/takkutiwari32/ANV26-FT-03-RetireRight", primary: false }
@@ -2242,6 +2334,26 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           { decision: "Zero-dependency client-side PDF 1.4 binary compiler over headless Chromium / Puppeteer", why: "Eliminates server round-trips, works 100% offline on Android Capacitor APKs and Electron, and compiles exact WinAnsi streams + 10-digit xref offsets in <5ms." },
           { decision: "Structured Editor.js JSON blocks over raw HTML contenteditable", why: "Clean block ASTs map deterministically to PDF typography primitives (H2, bullet, monospace code block) without brittle DOM-to-canvas rasterization." }
         ],
+        code: {
+          file: "pdf14_binary_compiler.js",
+          lang: "JavaScript · Zero-Dependency PDF 1.4 Compiler",
+          lines: [
+            { t: "function buildRealPdfBinary(title, rawBody) {", note: "Compiles valid multi-page %PDF-1.4 files 100% offline in <5ms — powering both ProCMS and this site's Resume Download button." },
+            { t: "  let pdf = \"%PDF-1.4\\n\";" },
+            { t: "  const offsets = [0];" },
+            { t: "  for (const obj of objects) {", note: "Tracks the exact byte offset of every PDF indirect object before appending it to the stream." },
+            { t: "    offsets.push(pdf.length);" },
+            { t: "    pdf += obj;" },
+            { t: "  }" },
+            { t: "  const xrefStart = pdf.length;" },
+            { t: "  pdf += `xref\\n0 ${objects.length + 1}\\n0000000000 65535 f \\n`;" },
+            { t: "  for (let i = 1; i < offsets.length; i++) {", note: "Formats exact 10-digit zero-padded xref entries required by ISO 32000-1 PDF readers (Chrome, Preview, Acrobat)." },
+            { t: "    pdf += `${String(offsets[i]).padStart(10, \"0\")} 00000 n \\n`;" },
+            { t: "  }" },
+            { t: "  return pdf + `trailer\\n<< /Size ${objects.length+1} /Root 1 0 R >>\\nstartxref\\n${xrefStart}\\n%%EOF\\n`;" },
+            { t: "}" }
+          ]
+        },
         links: [{ label: "GitHub Repo ↗", url: "https://github.com/takkutiwari32/text-editor", primary: true }]
       },
       drainsafe: {
@@ -2264,6 +2376,21 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           "Awarded 1st Prize at DSATM's Inter-Class IDT Project Competition."
         ],
         tags: ["ESP32", "Embedded C++", "MQ-135", "Water Flow Sensor", "Water Level Sensor"],
+        code: {
+          file: "drainsafe_esp32_fusion.ino",
+          lang: "Embedded C++ · ESP32 Multi-Sensor Fusion",
+          lines: [
+            { t: "void evaluateDrainNode(int gasPpm, float flowLpm, int levelPct) {", note: "Fuses 3 independent sensors on-chip so underground nodes trigger alerts even if Wi-Fi/cellular drops." },
+            { t: "  bool toxicGas   = (gasPpm >= 450);" },
+            { t: "  bool stormRunoff = (levelPct >= 55 && flowLpm >= 12.0 && !toxicGas);", note: "Key 1st-Prize insight: High water level WITH strong flow velocity means healthy monsoon drainage — suppresses false flood alarms." },
+            { t: "  bool physicalClog = (levelPct >= 75 && flowLpm < 3.0);", note: "High water level paired with collapsed flow velocity isolates a real physical debris blockage before surface flooding starts." },
+            { t: "  if (physicalClog || toxicGas) {" },
+            { t: "    digitalWrite(BUZZER_PIN, HIGH);" },
+            { t: "    Serial.printf(\"{\\\"alert\\\":true,\\\"gas\\\":%d,\\\"flow\\\":%.1f,\\\"level\\\":%d}\\n\", gasPpm, flowLpm, levelPct);", note: "Streams JSON telemetry at 115200 baud directly to this website's Web Serial HIL oscilloscope." },
+            { t: "  }" },
+            { t: "}" }
+          ]
+        },
         tradeoffs: [
           { decision: "Multi-sensor fusion (Level + Flow + MQ-135) over single ultrasonic water-level trigger", why: "Single-sensor nodes trigger false flood alarms during healthy monsoon runoff. Requiring high water level AND collapsed flow velocity isolates true physical debris blockages." },
           { decision: "Local edge thresholding on ESP32 + Web Serial HIL over cloud-only polling", why: "Enables zero-latency local buzzer/LED alerting when cellular/Wi-Fi drops underground, while exposing live 115200-baud telemetry directly to the browser." }
@@ -2299,6 +2426,22 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           { decision: "Diegetic injury feedback (camera limp, crimson vignette, heartbeat) over arcade health bars", why: "Preserves first-person stealth immersion on constrained laptop screens without cluttering the WebGL viewport with HUD chrome." },
           { decision: "Lightweight AABB corridor collision & FOV cone raycasts over full rigid-body physics engine", why: "Keeps bundle size tiny for instant Vercel Edge load and locks 60 FPS on integrated student laptop GPUs." }
         ],
+        code: {
+          file: "warden_stealth_ai.js",
+          lang: "JavaScript · Three.js FPS Stealth & Diegetic Injury",
+          lines: [
+            { t: "function updateWardenDetection(playerPos, wardenPos, heading, tierCfg, dt) {" },
+            { t: "  const toPlayer = playerPos.clone().sub(wardenPos);" },
+            { t: "  const dist = toPlayer.length();" },
+            { t: "  const angle = Math.abs(Math.atan2(toPlayer.z, toPlayer.x) - heading);", note: "Computes angular offset between warden patrol vector and player position for real-time FOV vision cones." },
+            { t: "  const spotted = (dist < tierCfg.range && angle < tierCfg.fov);" },
+            { t: "  const heard   = (player.isSprinting && dist < tierCfg.hearingRadius);", note: "Acoustic stealth layer: sprinting emits sound radius ripples that alert wardens even behind their vision cone." },
+            { t: "  player.detection = clamp(player.detection + (spotted || heard ? 65 * tierCfg.gain : -28) * dt, 0, 100);" },
+            { t: "  // Diegetic injury feedback — zero arcade HUD bars" },
+            { t: "  camera.position.y = baseEyeY + (player.injured ? Math.sin(t * 7.5) * 0.08 : 0);", note: "Communicates injury diegetically via camera limp bob, speed penalty (-40%), crimson vignette, and rising heartbeat BPM." },
+            { t: "}" }
+          ]
+        },
         links: [{ label: "Play Live at games.askbuild.tech ↗", url: "https://games.askbuild.tech/", primary: true }]
       }
     };
@@ -2412,26 +2555,42 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       if (sfxEnabled) playMicroArp(523.25, [1, 1.25, 1.5], 38);
     });
 
+    let fftAnalyser = null, fftData = null, micStream = null, micSource = null, micActive = false;
+    function ensureAnalyser(ctx) {
+      if (!fftAnalyser) {
+        fftAnalyser = ctx.createAnalyser();
+        fftAnalyser.fftSize = 128;
+        fftAnalyser.smoothingTimeConstant = 0.78;
+        fftData = new Uint8Array(fftAnalyser.frequencyBinCount);
+      }
+      return fftAnalyser;
+    }
+
     const ambientBtn = document.getElementById("ambient-toggle-btn");
+    const micBtn = document.getElementById("mic-fft-btn");
+
     function toggleAmbientSynth() {
       const ctx = ensureAudio();
       if (!ctx) return;
+      const analyser = ensureAnalyser(ctx);
       if (!ambientOn) {
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.0001, ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.032, ctx.currentTime + 0.85);
+        master.gain.exponentialRampToValueAtTime(0.036, ctx.currentTime + 0.85);
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(220, ctx.currentTime);
-        filter.Q.setValueAtTime(2.5, ctx.currentTime);
+        filter.frequency.setValueAtTime(240, ctx.currentTime);
+        filter.Q.setValueAtTime(2.6, ctx.currentTime);
 
         const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(0.16, ctx.currentTime);
-        lfoGain.gain.setValueAtTime(48, ctx.currentTime);
+        lfo.frequency.setValueAtTime(0.22, ctx.currentTime);
+        lfoGain.gain.setValueAtTime(64, ctx.currentTime);
         lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
 
-        filter.connect(master); master.connect(ctx.destination);
+        filter.connect(master);
+        master.connect(analyser);
+        master.connect(ctx.destination);
         const oscs = [110, 164.81, 220.4, 329.63].map((f, i) => {
           const o = ctx.createOscillator();
           o.type = i === 1 ? "triangle" : "sine";
@@ -2444,7 +2603,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         ambientOn = true;
         ambientBtn?.classList.add("text-purple-200", "bg-purple-500/20", "border-purple-400/40");
         ambientBtn?.classList.remove("text-slate-400");
-        showToast("Generative Spatial Ambient Synth: ON");
+        showToast("Audio-Reactive Ambient Synth: ON (3D Portrait & Monolith FFT Active)");
       } else {
         if (ambientNodes) {
           const { oscs, lfo, master } = ambientNodes;
@@ -2462,9 +2621,53 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       }
     }
     ambientBtn?.addEventListener("click", toggleAmbientSynth);
+
+    async function toggleMicFFT() {
+      if (micActive) {
+        try { micSource?.disconnect(); } catch {}
+        try { micStream?.getTracks().forEach(t => t.stop()); } catch {}
+        micStream = null; micSource = null; micActive = false;
+        micBtn?.classList.remove("text-rose-200", "bg-rose-500/25", "border-rose-400/50");
+        micBtn?.classList.add("text-slate-400");
+        if (micBtn) micBtn.textContent = "🎙 FFT";
+        showToast("Live Mic FFT: OFF");
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showToast("Microphone FFT requires HTTPS + browser mic support");
+        return;
+      }
+      try {
+        const ctx = ensureAudio();
+        const analyser = ensureAnalyser(ctx);
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micSource = ctx.createMediaStreamSource(micStream);
+        micSource.connect(analyser);
+        micActive = true;
+        micBtn?.classList.add("text-rose-200", "bg-rose-500/25", "border-rose-400/50");
+        micBtn?.classList.remove("text-slate-400");
+        if (micBtn) micBtn.textContent = "● MIC FFT";
+        showToast("Live Mic Audio-Reactive 3D FFT Active — speak or play music!");
+      } catch {
+        showToast("Mic permission declined — try AMBIENT synth for audio-reactive 3D!");
+      }
+    }
+    micBtn?.addEventListener("click", toggleMicFFT);
+
+    window.__GET_AUDIO_FFT__ = () => {
+      if ((!ambientOn && !micActive) || !fftAnalyser || !fftData) return { bass: 0, high: 0, active: false };
+      fftAnalyser.getByteFrequencyData(fftData);
+      let bass = 0, high = 0;
+      for (let i = 0; i < 8; i++) bass += fftData[i];
+      for (let i = 10; i < 36; i++) high += fftData[i];
+      const bNorm = Math.min(1, (bass / (8 * 255)) * (micActive ? 1.8 : 4.2));
+      const hNorm = Math.min(1, (high / (26 * 255)) * (micActive ? 2.2 : 5.0));
+      return { bass: bNorm, high: hNorm, active: true };
+    };
+
     window.__MODULATE_AMBIENT__ = (vel) => {
       if (!ambientOn || !ambientNodes || !audioCtx) return;
-      const targetCutoff = Math.min(1180, 210 + Math.abs(vel) * 390);
+      const targetCutoff = Math.min(1180, 230 + Math.abs(vel) * 390);
       ambientNodes.filter.frequency.setTargetAtTime(targetCutoff, audioCtx.currentTime, 0.14);
     };
 
@@ -4216,6 +4419,14 @@ void loop() {
         .then(events => {
           if (!Array.isArray(events) || !events.length) throw new Error();
           statusEl.textContent = `LIVE · ${events.length} RECENT EVENTS`;
+          const pushEv = events.find(e => e.type === "PushEvent" && e.payload?.head) || events[0];
+          const sha = (pushEv?.payload?.head || "").slice(0, 7);
+          const hudSha = document.getElementById("hud-sha");
+          if (hudSha && pushEv) {
+            const hrs = Math.max(1, Math.round((Date.now() - new Date(pushEv.created_at).getTime()) / 36e5));
+            const ago = hrs < 24 ? `${hrs}h ago` : `${Math.round(hrs / 24)}d ago`;
+            hudSha.textContent = sha ? `SHA:${sha} · ${ago}` : `PUSH · ${ago}`;
+          }
           const weights = Array.from({ length: 112 }, (_, i) => i > 94 ? Math.min(3, 1 + (i % 3)) : (i * 13) % 3);
           renderMatrix(weights);
           const top = events.slice(0, 4).map(ev => {
@@ -4287,6 +4498,52 @@ void loop() {
           <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-slate-300 leading-relaxed"><span class="text-purple-400 font-mono font-bold mr-2">→</span>${p.bullets[0]}</div>`;
       } else if (activeTab === "specs") {
         body.innerHTML = `<div class="space-y-3">${p.bullets.map(b => `<div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-slate-300 leading-relaxed"><span class="text-purple-400 font-mono font-bold mr-2">→</span>${b}</div>`).join("")}</div>`;
+      } else if (activeTab === "code") {
+        const c = p.code;
+        if (!c) {
+          body.innerHTML = `<div class="font-mono text-xs text-slate-400">Source code preview not available for this module.</div>`;
+        } else {
+          const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+          const hl = s => esc(s)
+            .replace(/(\/\/.*$|#.*$)/g, '<span class="tok-cm">$1</span>')
+            .replace(/(".*?"|'.*?')/g, '<span class="tok-str">$1</span>')
+            .replace(/\b(public|private|return|if|for|while|const|let|var|function|def|void|bool|int|float|class|new|try|except|with|as|throw|true|false)\b/g, '<span class="tok-kw">$1</span>')
+            .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+          const firstAnn = c.lines.findIndex(l => l.note);
+          const rows = c.lines.map((ln, idx) => `
+            <div class="code-line ${ln.note ? "annotated" : ""} ${idx === firstAnn ? "active-line" : ""}" data-lidx="${idx}">
+              <span class="code-ln">${idx + 1}</span>
+              <span class="code-txt">${hl(ln.t) || " "}</span>
+              ${ln.note ? '<span class="text-[9.5px] text-sky-300 font-bold shrink-0">★ WHY</span>' : ""}
+            </div>`).join("");
+          body.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+              <div>
+                <div class="font-mono text-xs font-bold text-sky-300">${c.file}</div>
+                <div class="font-mono text-[10px] text-slate-400">${c.lang} · Click any ★ WHY line to inspect rationale</div>
+              </div>
+              <button type="button" id="xray-copy-code" class="console-btn-ghost">Copy Code</button>
+            </div>
+            <div class="rounded-xl bg-slate-950/95 border border-white/10 font-mono text-[11px] leading-relaxed overflow-x-auto py-2">${rows}</div>
+            <div id="xray-code-note" class="mt-4 p-4 rounded-xl bg-sky-500/10 border border-sky-400/35 text-xs text-slate-200 leading-relaxed">
+              <span class="font-mono text-[10px] font-bold text-sky-300 block mb-1">LINE ${firstAnn + 1} ENGINEERING RATIONALE</span>
+              ${firstAnn >= 0 ? c.lines[firstAnn].note : "Core production implementation."}
+            </div>`;
+          body.querySelectorAll(".code-line.annotated").forEach(el => {
+            el.addEventListener("click", () => {
+              const li = Number(el.dataset.lidx);
+              body.querySelectorAll(".code-line.annotated").forEach(x => x.classList.remove("active-line"));
+              el.classList.add("active-line");
+              const noteBox = document.getElementById("xray-code-note");
+              if (noteBox) noteBox.innerHTML = `<span class="font-mono text-[10px] font-bold text-sky-300 block mb-1">LINE ${li + 1} ENGINEERING RATIONALE</span>${c.lines[li].note}`;
+              playTone(680, 0.035, "sine", 0.03);
+            });
+          });
+          document.getElementById("xray-copy-code")?.addEventListener("click", () => {
+            safeCopy(c.lines.map(l => l.t).join("\n"), `Copied ${c.file} to clipboard`);
+            playTone(720, 0.04, "sine", 0.035);
+          });
+        }
       } else if (activeTab === "tradeoffs") {
         const list = p.tradeoffs || [];
         body.innerHTML = `<div class="font-mono text-xs font-bold text-amber-300 mb-3">ARCHITECTURAL DECISIONS &amp; REJECTED ALTERNATIVES</div><div class="space-y-3">${list.map(t => `<div class="p-4 rounded-xl bg-white/[0.03] border border-amber-400/20 space-y-1.5"><div class="font-mono text-xs font-bold text-white">⚖ ${t.decision}</div><div class="text-xs text-slate-300 leading-relaxed">${t.why}</div></div>`).join("")}</div>`;
@@ -4611,7 +4868,8 @@ void loop() {
       { label: "Toggle Engineers-in-Orbit Multiplayer Trails", tag: "ORBIT", action: () => OrbitPresence.toggleDemoPeers() },
       { label: "Inject Live Chaos Engineering Fault (11s Self-Heal)", tag: "CHAOS", action: () => runChaosMode() },
       { label: "Start 30-Second Cinematic Auto-Pilot Tour", tag: "TOUR", action: () => startAutoTour() },
-      { label: "Toggle Scroll-Reactive Generative Ambient Synth", tag: "AUDIO", action: () => toggleAmbientSynth() },
+      { label: "Toggle Audio-Reactive Generative Ambient Synth (3D FFT)", tag: "AUDIO", action: () => toggleAmbientSynth() },
+      { label: "Toggle Live Microphone Audio-Reactive 3D Portrait & Monolith", tag: "MIC FFT", action: () => document.getElementById("mic-fft-btn")?.click() },
       { label: "Toggle Live WebGL2 Engine Profiler", tag: "GPU", action: () => profPop.classList.toggle("hidden") },
       { label: "Open Recruiter TL;DR Brief", tag: "MODAL", action: () => openTldr() },
       { label: "Export 1200×630 OG Preview PNG", tag: "EXPORT", action: () => exportOgPng() },
@@ -6090,6 +6348,103 @@ void loop() {
       playChord([523.25, 659.25, 783.99], 0.12);
       showToast("Exported 1200×630 Open Graph Preview PNG");
     }
+
+    /* v5 1-Click Recruiter Fast-Track Direct Inquiry Form */
+    (function initRecruiterFastTrack() {
+      const form = document.getElementById("recruiter-fasttrack-form");
+      const status = document.getElementById("ft-status");
+      const btn = document.getElementById("ft-submit-btn");
+      if (!form) return;
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = document.getElementById("ft-name").value.trim();
+        const email = document.getElementById("ft-email").value.trim();
+        const role = document.getElementById("ft-role").value;
+        const msg = document.getElementById("ft-msg").value.trim();
+        if (!name || !email || !msg) return;
+
+        if (SITE_CONFIG.web3formsKey && SITE_CONFIG.web3formsKey.trim()) {
+          btn.disabled = true;
+          btn.textContent = "Sending...";
+          try {
+            const r = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                access_key: SITE_CONFIG.web3formsKey.trim(),
+                subject: `[bajrangi.me Fast-Track] ${role} — ${name}`,
+                from_name: name, email, message: `Role: ${role}\nFrom: ${name} (${email})\n\n${msg}`
+              })
+            });
+            if (r.ok) {
+              status.textContent = "SENT DIRECTLY ✓";
+              status.className = "font-mono text-[10px] text-emerald-400 font-bold";
+              form.reset();
+              playMicroArp(523.25, [1, 1.25, 1.5, 2], 40);
+              showToast("Fast-Track inquiry delivered directly to Bajrangi!");
+              btn.disabled = false; btn.textContent = "Send Fast-Track Inquiry →";
+              return;
+            }
+          } catch {}
+          btn.disabled = false; btn.textContent = "Send Fast-Track Inquiry →";
+        }
+
+        const formatted = `Hi Bajrangi,\n\nOpportunity: ${role}\nFrom: ${name} (${email})\n\n${msg}\n\nSent via bajrangi.me Fast-Track`;
+        safeCopy(formatted, "Inquiry copied + opening mail client...");
+        const subj = encodeURIComponent(`[bajrangi.me] ${role} — ${name}`);
+        const body = encodeURIComponent(formatted);
+        window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subj}&body=${body}`;
+        status.textContent = "MAIL LAUNCHED & COPIED ✓";
+        status.className = "font-mono text-[10px] text-emerald-400 font-bold";
+        playMicroArp(523.25, [1, 1.25, 1.5], 40);
+      });
+    })();
+
+    /* v5 Lenis-Style Damped Inertial Smooth Scroll (Desktop Pointer Only, Respects Modals & Inner Scrollables) */
+    (function initInertialScroll() {
+      if (PREFERS_REDUCED_MOTION || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      let targetY = window.scrollY, currentY = window.scrollY, active = false;
+      function isInsideScrollable(el) {
+        while (el && el !== document.body) {
+          if (el.classList?.contains("modal-backdrop") || el.classList?.contains("drawer-backdrop")) return true;
+          const st = getComputedStyle(el);
+          if ((st.overflowY === "auto" || st.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 2) return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+      window.addEventListener("wheel", e => {
+        if (e.ctrlKey || document.body.style.overflow === "hidden" || isInsideScrollable(e.target)) {
+          active = false;
+          return;
+        }
+        e.preventDefault();
+        if (!active) { targetY = window.scrollY; currentY = window.scrollY; active = true; }
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * 1.05));
+      }, { passive: false });
+      ["mousedown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, () => { active = false; }, { passive: true }));
+      (function tickScroll() {
+        if (active) {
+          const diff = targetY - currentY;
+          if (Math.abs(diff) > 0.35) {
+            currentY += diff * 0.11;
+            window.scrollTo(0, currentY);
+          } else {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            active = false;
+          }
+        }
+        requestAnimationFrame(tickScroll);
+      })();
+    })();
+
+    /* Record First Paint / Ready Timing in Engine Profiler */
+    window.addEventListener("load", () => {
+      const el = document.getElementById("prof-load");
+      if (el) el.textContent = `${Math.max(45, Math.round(performance.now()))}ms`;
+    });
   </script>
 
   <!-- PERSISTENT FULL-VIEWPORT SCROLL-CHOREOGRAPHED 3D WEBGL CINEMA (v2 GLSL FIELD + CONSTELLATION + v3 PMREM + CHROMA + 3D HUD PINS + CHAOS REROUTE + PROFILER) -->
@@ -6495,6 +6850,8 @@ void loop() {
       uPortraitMix:  { value: 0.0 },
       uColorMode:    { value: 0.0 },
       uReduced:      { value: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1.0 : 0.0 },
+      uAudioBass:    { value: 0.0 },
+      uAudioHigh:    { value: 0.0 },
       uMouseWorld:   { value: new THREE.Vector2(99.0, 99.0) }
     };
 
@@ -6518,6 +6875,8 @@ void loop() {
         uniform float uPortraitMix;
         uniform float uColorMode;
         uniform float uReduced;
+        uniform float uAudioBass;
+        uniform float uAudioHigh;
         uniform vec2 uMouseWorld;
         varying vec3 vColor;
         varying float vAlpha;
@@ -6544,13 +6903,18 @@ void loop() {
           float motionScale = 1.0 - uReduced * 0.92;
           float isAura = aRole;
           float calm = (1.0 - uPortraitMix * mix(0.985, 0.52, isAura)) * motionScale;
-          float wave = sin(uTime * 0.9 + aSeed * 18.0 + pos.x * 0.35) * (0.14 + uChaos * 0.32) * calm;
-          pos.y += wave;
-          pos.z += cos(uTime * 0.7 + aSeed * 14.0) * 0.12 * calm;
+          /* 3D Curl-Noise Fluid Advection + Audio-Reactive Spectrum Pulse */
+          float cx = sin(pos.y * 0.55 + uTime * 0.85 + aSeed * 6.28) * cos(pos.z * 0.45 - uTime * 0.6);
+          float cy = cos(pos.x * 0.55 - uTime * 0.75 + aSeed * 9.42) * sin(pos.z * 0.45 + uTime * 0.5);
+          float cz = sin((pos.x - pos.y) * 0.45 + uTime * 0.65);
+          float fluidAmp = (0.16 + uChaos * 0.34 + uAudioBass * 0.42) * calm;
+          pos += vec3(cx, cy, cz) * fluidAmp;
 
           if (uPortraitMix > 0.2 && isAura > 0.5 && uReduced < 0.5) {
-            pos.x += sin(uTime * 0.65 + aSeed * 24.0) * 0.08 * uPortraitMix;
-            pos.y += cos(uTime * 0.55 + aSeed * 19.0) * 0.08 * uPortraitMix;
+            float audioKick = 1.0 + uAudioBass * 3.8 + uAudioHigh * 2.2;
+            pos.x += sin(uTime * 0.7 + aSeed * 24.0) * 0.09 * audioKick * uPortraitMix;
+            pos.y += cos(uTime * 0.6 + aSeed * 19.0) * 0.09 * audioKick * uPortraitMix;
+            pos.z += uAudioHigh * 0.38 * uPortraitMix;
           }
 
           /* GPU Curl-Vortex + Radial Magnetic Dispersion on Portrait Hover */
@@ -7159,7 +7523,15 @@ void loop() {
     const profMs = document.getElementById("prof-ms"), profCalls = document.getElementById("prof-calls");
     const profTris = document.getElementById("prof-tris"), profCa = document.getElementById("prof-ca"), profBloom = document.getElementById("prof-bloom");
     const profApi = document.getElementById("prof-api"), profSwarm = document.getElementById("prof-swarm");
-    if (profApi) profApi.textContent = navigator.gpu ? "WEBGPU READY" : "WEBGL2";
+    const profFft = document.getElementById("prof-fft");
+    if (profApi) profApi.textContent = navigator.gpu ? "WEBGPU HW" : "WEBGL2";
+    if (navigator.gpu && profApi) {
+      navigator.gpu.requestAdapter().then(ad => {
+        if (!ad) return;
+        const vendor = (ad.info?.vendor || ad.info?.architecture || "GPU").toString().toUpperCase().slice(0, 8);
+        profApi.textContent = `WEBGPU · ${vendor}`;
+      }).catch(() => {});
+    }
 
     let fpsFrames = 0, fpsLast = performance.now(), lowFpsStreak = 0;
     const clock = new THREE.Clock();
@@ -7295,11 +7667,19 @@ void loop() {
       /* Hide giant blue orbital torus over face; show delicate concentric rings BEHIND portrait */
       orbitPeersGroup.visible = !inPortrait;
       portraitRingsGroup.visible = inPortrait;
+      const fft = window.__GET_AUDIO_FFT__ ? window.__GET_AUDIO_FFT__() : { bass: 0, high: 0, active: false };
+      swarmUniforms.uAudioBass.value += (fft.bass - swarmUniforms.uAudioBass.value) * 0.22;
+      swarmUniforms.uAudioHigh.value += (fft.high - swarmUniforms.uAudioHigh.value) * 0.22;
+      if (profFft) profFft.textContent = fft.active ? `B:${Math.round(fft.bass * 100)}% H:${Math.round(fft.high * 100)}%` : "IDLE";
+
       if (inPortrait) {
-        portraitRingsGroup.rotation.z = t * 0.05;
+        portraitRingsGroup.rotation.z = t * (0.05 + swarmUniforms.uAudioHigh.value * 0.35);
         portraitRingsGroup.rotation.y = cosmosPoints.rotation.y * 0.65;
         portraitRingsGroup.rotation.x = cosmosPoints.rotation.x * 0.65;
+        const rScale = 1.0 + swarmUniforms.uAudioBass.value * 0.14;
+        portraitRingsGroup.scale.set(rScale, rScale, 1.0);
       }
+      rimLight.intensity = 3.8 + swarmUniforms.uAudioBass.value * 5.2;
       if (bloomPass) {
         const goalBloom = inPortrait ? 0.12 : 0.54;
         bloomPass.strength += (goalBloom - bloomPass.strength) * 0.1;
