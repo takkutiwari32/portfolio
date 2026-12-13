@@ -1000,6 +1000,7 @@
     <button type="button" id="mob-portrait-btn" class="px-2.5 py-1.5 rounded-xl text-cyan-200 bg-cyan-500/20 border border-cyan-400/35">✦ Face</button>
     <button type="button" id="mob-tour-btn" class="px-2.5 py-1.5 rounded-xl text-sky-200 bg-sky-500/15 border border-sky-400/30">▶ Tour</button>
     <button type="button" id="mob-chaos-btn" class="px-2.5 py-1.5 rounded-xl text-rose-300 bg-rose-500/15 border border-rose-400/30">CHAOS</button>
+    <button type="button" id="mob-resume-btn" class="px-2.5 py-1.5 rounded-xl text-emerald-200 bg-emerald-500/20 border border-emerald-400/40">⬇ CV</button>
     <button type="button" id="mob-tldr-btn" class="px-2.5 py-1.5 rounded-xl text-amber-200 bg-amber-500/15 border border-amber-400/30">TL;DR</button>
     <button type="button" id="mob-cmd-btn" class="px-2.5 py-1.5 rounded-xl text-white bg-white/10 border border-white/20">⌘K</button>
   </div>
@@ -1032,7 +1033,11 @@
       <a href="#labs" class="nav-link px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="labs">Labs</a>
       <a href="#stack" class="nav-link hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="stack">Stack</a>
       <a href="#milestones" class="nav-link hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="milestones">Milestones</a>
-      <span id="nav-resume-slot" class="shrink-0"></span>
+      <span id="nav-resume-slot" class="shrink-0">
+        <button type="button" id="nav-download-resume-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/45 hover:bg-emerald-500/35 hover:text-white transition-all cursor-pointer shadow-[0_0_14px_-4px_rgba(16,185,129,0.55)]" title="Download Complete Resume PDF (All Projects, Stack &amp; Achievements)">
+          <span>⬇ Resume</span>
+        </button>
+      </span>
 
       <span class="w-px h-4 bg-white/10 shrink-0"></span>
 
@@ -1115,6 +1120,11 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>ParkPulse Live ↗</span>
           </a>
+
+          <button type="button" id="hero-download-resume-btn" class="btn-spatial magnetic border-emerald-400/55 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30 hover:border-emerald-300 shadow-[0_10px_28px_-8px_rgba(16,185,129,0.45)] cursor-pointer" title="Download Complete Resume PDF with Everything on This Website">
+            <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Resume (PDF)</span>
+          </button>
 
           <a class="btn-spatial magnetic" href="https://github.com/takkutiwari32" target="_blank" rel="noopener">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -2063,13 +2073,14 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
             <span id="tldr-resume-meta" class="font-mono text-[10px] text-emerald-400 font-semibold">100% CLIENT-SIDE · &lt;5ms</span>
           </div>
           <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select Resume Role Track">
-            <button type="button" class="resume-track-btn console-btn-ghost active-tab" data-track="backend">Backend &amp; Cloud</button>
+            <button type="button" class="resume-track-btn console-btn-ghost active-tab" data-track="full">Complete (Everything)</button>
+            <button type="button" class="resume-track-btn console-btn-ghost" data-track="backend">Backend &amp; Cloud</button>
             <button type="button" class="resume-track-btn console-btn-ghost" data-track="fullstack">Full-Stack &amp; 3D</button>
             <button type="button" class="resume-track-btn console-btn-ghost" data-track="embedded">Embedded &amp; Systems</button>
           </div>
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <span id="tldr-track-desc" class="text-[11px] text-slate-300">Prioritizes ParkPulse ACID concurrency, TiDB, Docker/Azure CI/CD &amp; FastAPI.</span>
-            <button type="button" id="tldr-compile-resume-btn" class="console-btn shrink-0">⬇ Compile Tailored Resume PDF</button>
+            <span id="tldr-track-desc" class="text-[11px] text-slate-300">Includes every project, lab, trade-off, stack item, award &amp; credential on bajrangi.me.</span>
+            <button type="button" id="tldr-compile-resume-btn" class="console-btn shrink-0">⬇ Download Resume PDF</button>
           </div>
         </div>
 
@@ -3347,12 +3358,22 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         });
 
         const PAGE_W = 612, PAGE_H = 792, MX = 54;
+        const itemH = it => it.type === "gap" ? 9 : it.type === "h2" ? 23 : it.type === "code" ? 20 : 14.5;
         const pages = [];
         let curPage = [];
-        let cap = 34;
-        for (const item of flat) {
-          if (curPage.length >= cap) { pages.push(curPage); curPage = []; cap = 38; }
+        let curY = PAGE_H - 112; // Page 1 starts below title header & accent bar
+        for (let idx = 0; idx < flat.length; idx++) {
+          const item = flat[idx];
+          const h = itemH(item);
+          const nextH = (item.type === "h2" && flat[idx + 1]) ? itemH(flat[idx + 1]) : 0;
+          if (curY - h - nextH < 58 && curPage.length > 0) {
+            pages.push(curPage);
+            curPage = [];
+            curY = PAGE_H - 64;
+            if (item.type === "gap") continue;
+          }
           curPage.push(item);
+          curY -= h;
         }
         if (curPage.length || !pages.length) pages.push(curPage);
 
@@ -3374,21 +3395,21 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           }
 
           items.forEach(it => {
-            if (it.type === "gap") { y -= 10; return; }
+            if (it.type === "gap") { y -= 9; return; }
             if (it.type === "h2") {
               y -= 4;
-              stream += `BT\n0.11 0.30 0.85 rg\n/F2 13 Tf\n1 0 0 1 ${MX} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
-              y -= 20;
+              stream += `BT\n0.11 0.30 0.85 rg\n/F2 12.5 Tf\n1 0 0 1 ${MX} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
+              y -= 19;
             } else if (it.type === "code") {
               stream += `q\n0.93 0.95 0.98 rg\n${MX} ${y - 4} ${PAGE_W - MX * 2} 16 re\nf\nQ\n`;
               stream += `BT\n0.15 0.20 0.30 rg\n/F3 9.5 Tf\n1 0 0 1 ${MX + 6} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
               y -= 20;
             } else if (it.type === "bullet") {
-              stream += `BT\n0.12 0.16 0.23 rg\n/F1 11 Tf\n1 0 0 1 ${MX + (it.cont ? 18 : 10)} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
-              y -= 16;
+              stream += `BT\n0.12 0.16 0.23 rg\n/F1 10.2 Tf\n1 0 0 1 ${MX + (it.cont ? 18 : 10)} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
+              y -= 14.5;
             } else {
-              stream += `BT\n0.12 0.16 0.23 rg\n/F1 11 Tf\n1 0 0 1 ${MX} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
-              y -= 16;
+              stream += `BT\n0.12 0.16 0.23 rg\n/F1 10.2 Tf\n1 0 0 1 ${MX} ${y} Tm\n(${encodePdfString(it.text)}) Tj\nET\n`;
+              y -= 14.5;
             }
           });
 
@@ -3474,6 +3495,44 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
 
       /* v4 Self-Compiling Role-Tailored Resume (Powered by ProCMS PDF 1.4 Engine) */
       const RESUME_TRACKS = {
+        full: {
+          label: "Complete Portfolio",
+          file: "Bajrangi_Bhatt_Resume.pdf",
+          desc: "Includes every project, lab, trade-off, stack item, award & credential on bajrangi.me.",
+          title: "Bajrangi Bhatt — Full-Stack, Cloud & Systems Engineer",
+          body: [
+            "Bengaluru, India | bajrangibhatt572@gmail.com | https://bajrangi.me",
+            "GitHub: github.com/takkutiwari32 | LinkedIn: linkedin.com/in/bajrangi-bhatt-ab103a434",
+            "Open to Software Engineering Internships & Hackathon Teams",
+            "",
+            "## Education",
+            "- Dayananda Sagar Academy of Technology & Management (DSATM), Bengaluru — B.E. in Computer Science & Engineering (2025 - 2029). Focus: systems engineering, database concurrency, computer architecture, and full-stack cloud infrastructure.",
+            "- Academic Track Record: Class XII (90%) | Class X (95%)",
+            "",
+            "## Engineering Stack",
+            "- Languages: Java, Python, C / C++, TypeScript, JavaScript, SQL, Verilog HDL",
+            "- Backend & Concurrency: Spring Boot 3, FastAPI, STOMP WebSockets, Flyway, JWT / RBAC, Bucket4j, Testcontainers, JPA PESSIMISTIC_WRITE, AES-256-GCM, HMAC-SHA256",
+            "- Frontend, 3D & Mobile: React 18, Next.js, Three.js (WebGL2 / GLSL), Tailwind CSS, Android Studio, Capacitor, Electron, Editor.js",
+            "- Cloud, Data & IoT: MySQL 8, TiDB Cloud, Supabase, Docker & Compose, Caddy TLS, Nginx, GitHub Actions CI/CD, Azure VM, Vercel, Render, ESP32, MQ-135 Gas Sensor, Water Flow & Level Sensors, Web Serial USB",
+            "",
+            "## Currently Building",
+            "- AskBuild (v0.2 Prototype, Dec 2026) — Developer platform where builders meet, scope, and fulfill real public software demands, turning open problem statements into shipped products. Stack: Next.js, TypeScript, Tailwind CSS, Supabase, Vercel.",
+            "",
+            "## Production Systems & Featured Projects",
+            "- ParkPulse — Smart Parking & 3D Gate OS (https://parkpulse.software | Solo End-to-End | Live Production): Multi-tenant smart parking platform with Spring Boot 3, React 18, Three.js 3D multi-floor digital twin, MySQL 8 / TiDB Cloud (34 Flyway SQL migrations), and STOMP WebSockets (/ws). Eliminated bay double-booking via JPA PESSIMISTIC_WRITE row locks & idempotency keys (10-thread Testcontainers proven: 1 HTTP 201 winner, 9 HTTP 409 conflicts). Built custom TiDbLockSqlInspector (Hibernate StatementInspector) for TiDB Cloud SQL compatibility, HMAC-SHA256 signed gate QR tokens (QrTokenSigner), AES-256-GCM encrypted payment vaults (Cashfree / BYO UPI), Bucket4j rate limiting, and self-hosted GitHub Actions + Docker/Caddy TLS CI/CD on Azure VM.",
+            "- RetireRight — Stochastic Monte Carlo Retirement Engine (https://retireright-qw1q.onrender.com | ANVATION 2026 24-Hr Hackathon): Vectorized 200-path Box-Muller Gaussian Monte Carlo simulator in Python, FastAPI, and NumPy computing P10/P50/P90 percentiles, survival probability, 25x corpus gap, and depletion age. Wrapped live S&P 500 (^GSPC) yfinance pulls in a ThreadPoolExecutor with a strict 2.0s timeout fallback to calibrated historical baselines (8% return / 12% volatility). Modeled +4% inflation surges, career gaps (ages 40-41), and $45k medical shocks (age 48).",
+            "- ProCMS — Cross-Platform Block & PDF Workspace (github.com/takkutiwari32/text-editor | Android & Desktop): Unified Editor.js structured block workspace packaged for Android (Android Studio / Capacitor APK) and Desktop (Electron). Engineered a zero-dependency client-side PDF 1.4 binary compiler generating multi-page WinAnsi streams and exact 10-digit xref byte offsets 100% offline in <5ms (the exact engine compiling this resume).",
+            "- DrainSafe — Urban Flood & Blockage IoT Node (1st Prize Winner | IDT Project Competition, DSATM): Embedded ESP32 C++ drainage safety prototype fusing MQ-135 toxic gas telemetry, water flow rate, and water level sensing. Correlated rising water levels against collapsed flow velocity to isolate physical debris blockages from healthy storm runoff with zero false alarms; supports live 115200-baud Web Serial USB Hardware-in-the-Loop streaming.",
+            "- Hostel Escape — 3D First-Person Stealth Game (https://games.askbuild.tech | CIL Competition): Browser-native 3D first-person stealth-escape game built in Three.js with PointerLock FPS controls, lightweight AABB corridor collision, 4 escalating difficulty tiers (Scout, Curfew, Lockdown, Nightmare), warden patrol vision cones, acoustic sprint detection, and diegetic injury mechanics (camera limp, crimson vignette, elevated heartbeat) deployed on Vercel Edge.",
+            "- Obsidian Spatial Portfolio (https://bajrangi.me): Interactive 3D WebGL2 portfolio featuring a 60,000-particle GPU morphing portrait & curl-vortex swarm, PMREM studio reflections, Chaos Engineering fault-injection mode, on-device Local AI recruiter agent, SQLite WASM sandbox, and Stockfish 10 GM Web Worker chess engine.",
+            "",
+            "## Achievements, Hackathons & Verified Credentials",
+            "- 1st Prize Winner — DrainSafe Urban Flood & Blockage IoT Node (Inter-Class IDT Project Competition, DSATM Bengaluru, 2026)",
+            "- ANVATION 2026 24-Hr FinTech Hackathon Ship — RetireRight (KSSEM Bengaluru, Oct 2026)",
+            "- Microsoft Azure Fundamentals — Describe Cloud Concepts Certification (Microsoft Learn, May 2026)",
+            "- Edge of Intelligence — 3-Day National Level Hardware Hackathon Participant (MakerSpace @ DSATM Bengaluru, Mar 2026)"
+          ].join("\n")
+        },
         backend: {
           label: "Backend & Cloud",
           file: "Bajrangi_Bhatt_Backend_Cloud_Resume.pdf",
@@ -3555,7 +3614,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         }
       };
 
-      let selectedResumeTrack = "backend";
+      let selectedResumeTrack = "full";
       const trackBtns = document.querySelectorAll(".resume-track-btn");
       const trackDescEl = document.getElementById("tldr-track-desc");
       const resumeMetaEl = document.getElementById("tldr-resume-meta");
@@ -3594,8 +3653,19 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         return { size: blob.size, ms, file: spec.file };
       }
 
+      function triggerMainResumeDownload() {
+        if (SITE_CONFIG.resumeUrl && SITE_CONFIG.resumeUrl.trim()) {
+          window.open(SITE_CONFIG.resumeUrl.trim(), "_blank", "noopener");
+          return;
+        }
+        compileTailoredResume("full");
+      }
       document.getElementById("tldr-compile-resume-btn")?.addEventListener("click", () => compileTailoredResume(selectedResumeTrack));
+      document.getElementById("hero-download-resume-btn")?.addEventListener("click", triggerMainResumeDownload);
+      document.getElementById("nav-download-resume-btn")?.addEventListener("click", triggerMainResumeDownload);
+      document.getElementById("mob-resume-btn")?.addEventListener("click", triggerMainResumeDownload);
       window.__COMPILE_TAILORED_RESUME__ = compileTailoredResume;
+      window.__DOWNLOAD_RESUME__ = triggerMainResumeDownload;
     })();
 
     /* 13. LAB-04: DrainSafe Storm vs. Clog Sensor Fusion + Scrolling ESP32 Oscilloscope */
@@ -4487,7 +4557,7 @@ void loop() {
       if (cmd === "esp32" || cmd === "serial") { document.getElementById("lab-drainsafe").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => window.__CONNECT_ESP32__?.(), 400); printCli("Opening Web Serial USB selector for real ESP32 hardware..."); return; }
       if (cmd === "orbit-demo" || cmd === "orbit") { OrbitPresence.toggleDemoPeers(); printCli("Toggled Engineers-in-Orbit multiplayer presence trails."); return; }
       if (cmd.startsWith("resume")) {
-        const track = cmd.split(" ")[1] || "backend";
+        const track = cmd.split(" ")[1] || "full";
         const r = window.__COMPILE_TAILORED_RESUME__?.(track);
         if (r) printCli(`<strong class="text-emerald-400">PDF 1.4 COMPILED:</strong> ${r.file} (${r.size}B in ${r.ms}ms, 0 server calls).`);
         return;
@@ -4531,6 +4601,7 @@ void loop() {
       { label: "Portrait Shader: Cyber Cyan Hologram", tag: "SHADER", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(1); } },
       { label: "Portrait Shader: 2.5D Depth Matrix Heatmap", tag: "SHADER", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.setShaderMode?.(2); } },
       { label: "Boot On-Device Local AI Recruiter Agent (Nano / WebGPU)", tag: "LOCAL AI", action: () => { openCmd(); LocalRecruiterAI.bootLocalModel(); } },
+      { label: "Download Complete Resume PDF (Everything on Website)", tag: "RESUME", action: () => window.__DOWNLOAD_RESUME__?.() },
       { label: "Compile Tailored Resume PDF: Backend & Cloud (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("backend") },
       { label: "Compile Tailored Resume PDF: Full-Stack & 3D (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("fullstack") },
       { label: "Compile Tailored Resume PDF: Embedded & Systems (<5ms)", tag: "PDF 1.4", action: () => window.__COMPILE_TAILORED_RESUME__?.("embedded") },
