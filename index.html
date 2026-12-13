@@ -126,6 +126,32 @@
       --rim-2: rgba(6, 182, 212, 0.5);
     }
 
+    /* Colorway 4: Solar Gold / Obsidian */
+    body.theme-gold {
+      --void: #070502;
+      --accent-1: #fbbf24;
+      --accent-2: #f97316;
+      --accent-3: #fde68a;
+      --glow-1: rgba(251, 191, 36, 0.3);
+      --glow-2: rgba(249, 115, 22, 0.24);
+      --glow-3: rgba(253, 230, 138, 0.18);
+      --rim-1: rgba(251, 191, 36, 0.78);
+      --rim-2: rgba(249, 115, 22, 0.52);
+    }
+
+    /* Colorway 5: Cyberpunk Void */
+    body.theme-cyber {
+      --void: #06020b;
+      --accent-1: #f0abfc;
+      --accent-2: #22d3ee;
+      --accent-3: #ec4899;
+      --glow-1: rgba(236, 72, 153, 0.34);
+      --glow-2: rgba(34, 211, 238, 0.28);
+      --glow-3: rgba(240, 171, 252, 0.24);
+      --rim-1: rgba(236, 72, 153, 0.82);
+      --rim-2: rgba(34, 211, 238, 0.62);
+    }
+
     * { box-sizing: border-box; }
 
     html, body {
@@ -334,8 +360,8 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(320px circle at var(--mx) var(--my), var(--rim-1), var(--rim-2) 44%, transparent 72%);
+      padding: 1.25px;
+      background: radial-gradient(340px circle at var(--mx) var(--my), var(--rim-1), var(--rim-2) 34%, rgba(244, 114, 182, 0.36) 54%, rgba(56, 189, 248, 0.24) 68%, transparent 80%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -917,6 +943,42 @@
     .tok-num { color: #fbbf24; }
     .tok-cm { color: #64748b; font-style: italic; }
 
+    /* v9 Stardust Cursor Trail, Staggered Cascade, Scroll Skew & 5-Bar BGM Equalizer */
+    #cursor-trail-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 104;
+      pointer-events: none;
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .eq-bars span {
+      width: 2px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: height 0.08s linear;
+    }
+    .reveal.in-view .tag-chip {
+      animation: chipFadeIn 0.45s var(--ease) backwards;
+    }
+    .reveal.in-view .tag-chip:nth-child(2) { animation-delay: 45ms; }
+    .reveal.in-view .tag-chip:nth-child(3) { animation-delay: 90ms; }
+    .reveal.in-view .tag-chip:nth-child(4) { animation-delay: 135ms; }
+    .reveal.in-view .tag-chip:nth-child(5) { animation-delay: 180ms; }
+    .reveal.in-view .tag-chip:nth-child(6) { animation-delay: 225ms; }
+    @keyframes chipFadeIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    main {
+      --scroll-skew: 0deg;
+    }
+    .project-card {
+      transform: perspective(1100px) skewY(var(--scroll-skew));
+    }
+
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: var(--void); }
@@ -970,6 +1032,7 @@
   <!-- Top Scroll Progress Beam & Lerped Cursor Halo -->
   <div id="scroll-progress"></div>
   <div id="cursor-halo" aria-hidden="true"></div>
+  <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
 
   <!-- Expandable Bottom-Right Live WebGL2 Engine Profiler -->
   <div id="profiler-popover" class="hidden fixed bottom-12 right-3.5 z-[76] w-80 p-4 rounded-2xl bg-slate-950/95 border border-white/15 backdrop-blur-2xl shadow-2xl font-mono text-[10.5px] text-slate-300 space-y-3">
@@ -1003,6 +1066,25 @@
         <button type="button" class="prof-q-btn console-btn-ghost" data-q="ECO">ECO</button>
       </div>
     </div>
+  </div>
+
+  <!-- Floating Adaptive Generative BGM Deck (Appears When BGM Is Active) -->
+  <div id="bgm-deck" class="hidden fixed bottom-12 left-3.5 z-[76] w-64 p-3.5 rounded-2xl bg-slate-950/92 border border-purple-400/30 backdrop-blur-2xl shadow-2xl font-mono text-[10px] text-slate-300 space-y-2.5">
+    <div class="flex items-center justify-between">
+      <span class="text-purple-300 font-bold tracking-wider">GENERATIVE BGM ENGINE</span>
+      <button type="button" id="bgm-deck-close" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <div class="grid grid-cols-3 gap-1">
+      <button type="button" class="bgm-mood-btn console-btn-ghost active-tab text-[9.5px]" data-mood="space">Space</button>
+      <button type="button" class="bgm-mood-btn console-btn-ghost text-[9.5px]" data-mood="lofi">Lo-Fi</button>
+      <button type="button" class="bgm-mood-btn console-btn-ghost text-[9.5px]" data-mood="rain">Rain</button>
+    </div>
+    <label class="flex items-center gap-2 text-[9.5px] text-slate-400">
+      <span>VOL</span>
+      <input type="range" id="bgm-vol-slider" class="spatial-slider flex-1" min="0" max="100" value="45" />
+      <span id="bgm-vol-lbl" class="text-white w-7 text-right">45%</span>
+    </label>
+    <div id="bgm-stem-status" class="text-[9px] text-sky-300 truncate">● PAD + CHORD SEQ · ADAPTIVE</div>
   </div>
 
   <!-- Persistent Right-Edge 3D Swarm & Stage Scrubber -->
@@ -1066,11 +1148,13 @@
 
       <span class="w-px h-4 bg-white/10 shrink-0"></span>
 
-      <!-- 3 Spatial Colorway Swatches (Radial Wave Wipe) -->
+      <!-- 5 Spatial Colorway Swatches (Radial Wave Wipe) -->
       <div class="hidden sm:flex items-center gap-1.5 px-1 shrink-0" role="group" aria-label="Spatial Colorway">
         <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-2 ring-white/90 transition-transform hover:scale-110 cursor-pointer" data-theme="aurora" style="background: linear-gradient(135deg, #38bdf8, #a855f7);" title="Obsidian Aurora"></button>
         <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="crimson" style="background: linear-gradient(135deg, #f43f5e, #f59e0b);" title="Monolith Crimson"></button>
         <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="emerald" style="background: linear-gradient(135deg, #10b981, #06b6d4);" title="Quantum Emerald"></button>
+        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="gold" style="background: linear-gradient(135deg, #fbbf24, #f97316);" title="Solar Gold / Obsidian"></button>
+        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="cyber" style="background: linear-gradient(135deg, #ec4899, #22d3ee);" title="Cyberpunk Void"></button>
       </div>
 
       <button type="button" id="open-tldr-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 transition-all shrink-0 cursor-pointer" title="Recruiter TL;DR Brief">
@@ -1097,8 +1181,9 @@
         BLOOM
       </button>
 
-      <button type="button" id="ambient-toggle-btn" class="hidden md:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Audio-Reactive Generative Ambient Synth (Drives 3D FFT)">
-        AMBIENT
+      <button type="button" id="ambient-toggle-btn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Adaptive Multi-Stem Generative BGM Soundtrack (Click to Toggle / Right-Click for Moods)">
+        <span class="eq-bars" id="bgm-eq-bars"><span></span><span></span><span></span><span></span><span></span></span>
+        <span>BGM</span>
       </button>
 
       <button type="button" id="mic-fft-btn" class="hidden lg:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Opt-In Live Microphone Audio-Reactive 3D Portrait &amp; Monolith">
@@ -2569,58 +2654,176 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     const ambientBtn = document.getElementById("ambient-toggle-btn");
     const micBtn = document.getElementById("mic-fft-btn");
 
-    function toggleAmbientSynth() {
+    let bgmMood = "space"; // space | lofi | rain
+    let bgmSeqTimer = null, bgmVol = 0.45, bgmInLabs = false;
+    const bgmDeck = document.getElementById("bgm-deck");
+    const bgmStemStatus = document.getElementById("bgm-stem-status");
+    const eqBars = document.querySelectorAll("#bgm-eq-bars span");
+
+    function createNoiseBuffer(ctx, secs = 2) {
+      const len = ctx.sampleRate * secs;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        data[i] = (b0 + b1 + b2 + w * 0.015) * 0.45;
+      }
+      return buf;
+    }
+
+    function stopAmbientNodes() {
+      clearInterval(bgmSeqTimer); bgmSeqTimer = null;
+      if (ambientNodes && audioCtx) {
+        const { oscs, lfo, master, noise } = ambientNodes;
+        try { master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35); } catch {}
+        setTimeout(() => {
+          oscs.forEach(o => { try { o.stop(); } catch {} });
+          try { lfo?.stop(); } catch {}
+          try { noise?.stop(); } catch {}
+        }, 400);
+        ambientNodes = null;
+      }
+    }
+
+    function startBgmEngine() {
       const ctx = ensureAudio();
       if (!ctx) return;
+      stopAmbientNodes();
       const analyser = ensureAnalyser(ctx);
+
+      const master = ctx.createGain();
+      const targetGain = Math.max(0.002, bgmVol * 0.09);
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(targetGain, ctx.currentTime + 0.8);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(bgmMood === "lofi" ? 680 : bgmMood === "rain" ? 950 : 340, ctx.currentTime);
+      filter.Q.setValueAtTime(bgmMood === "space" ? 2.4 : 1.1, ctx.currentTime);
+
+      /* Stereo Feedback Delay for Lush Spatial Tail */
+      const delay = ctx.createDelay(1.0);
+      delay.delayTime.setValueAtTime(bgmMood === "lofi" ? 0.36 : 0.48, ctx.currentTime);
+      const fb = ctx.createGain();
+      fb.gain.setValueAtTime(0.36, ctx.currentTime);
+      filter.connect(delay);
+      delay.connect(fb);
+      fb.connect(delay);
+      delay.connect(master);
+      filter.connect(master);
+
+      master.connect(analyser);
+      master.connect(ctx.destination);
+
+      const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+      lfo.frequency.setValueAtTime(0.18, ctx.currentTime);
+      lfoGain.gain.setValueAtTime(75, ctx.currentTime);
+      lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
+
+      /* Pad Chord Progression (Am9 -> Fmaj7 -> Dm9 -> Em7) */
+      const CHORDS = [
+        [110.0, 164.81, 196.0, 246.94],
+        [87.31, 130.81, 164.81, 220.0],
+        [73.42, 110.0,  164.81, 196.0],
+        [82.41, 123.47, 146.83, 196.0]
+      ];
+      let chordIdx = 0, step = 0;
+
+      const oscs = CHORDS[0].map((f, i) => {
+        const o = ctx.createOscillator();
+        o.type = bgmMood === "lofi" ? (i === 0 ? "triangle" : "sine") : (i === 1 ? "triangle" : "sine");
+        o.frequency.setValueAtTime(f, ctx.currentTime);
+        o.detune.setValueAtTime((i - 1.5) * 5.0, ctx.currentTime);
+        o.connect(filter);
+        o.start();
+        return o;
+      });
+
+      /* Optional Pink-Noise Rain Layer */
+      let noise = null;
+      if (bgmMood === "rain") {
+        noise = ctx.createBufferSource();
+        noise.buffer = createNoiseBuffer(ctx, 3);
+        noise.loop = true;
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.28, ctx.currentTime);
+        noise.connect(nGain); nGain.connect(filter);
+        noise.start();
+      }
+
+      /* Sequencer: Crossfades Chords & Fires Adaptive Arpeggio in Labs / Chaos */
+      const stepMs = bgmMood === "lofi" ? 320 : 480;
+      bgmSeqTimer = setInterval(() => {
+        if (!ambientOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        if (step % 12 === 0) {
+          chordIdx = (chordIdx + 1) % CHORDS.length;
+          const next = CHORDS[chordIdx];
+          oscs.forEach((o, i) => o.frequency.exponentialRampToValueAtTime(next[i], now + 1.4));
+        }
+        if (bgmMood === "lofi" || bgmInLabs || chaosRunning) {
+          const noteSet = chaosRunning ? [110, 130.81, 155.56, 220] : CHORDS[chordIdx];
+          const freq = noteSet[step % noteSet.length] * (chaosRunning ? 1.5 : 2.0);
+          const arp = audioCtx.createOscillator();
+          const ag = audioCtx.createGain();
+          arp.type = chaosRunning ? "sawtooth" : "triangle";
+          arp.frequency.setValueAtTime(freq, now);
+          ag.gain.setValueAtTime(0.0001, now);
+          ag.gain.exponentialRampToValueAtTime(chaosRunning ? 0.16 : 0.11, now + 0.02);
+          ag.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          arp.connect(ag); ag.connect(filter);
+          arp.start(now); arp.stop(now + 0.26);
+        }
+        step++;
+      }, stepMs);
+
+      ambientNodes = { oscs, lfo, filter, master, noise };
+      if (bgmStemStatus) {
+        const names = { space: "OBSIDIAN DEEP SPACE", lofi: "CYBER LO-FI PULSE", rain: "FOCUS RAIN + PAD" };
+        bgmStemStatus.textContent = `● ${names[bgmMood]} · ADAPTIVE`;
+      }
+    }
+
+    function toggleAmbientSynth() {
       if (!ambientOn) {
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.036, ctx.currentTime + 0.85);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(240, ctx.currentTime);
-        filter.Q.setValueAtTime(2.6, ctx.currentTime);
-
-        const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-        lfo.frequency.setValueAtTime(0.22, ctx.currentTime);
-        lfoGain.gain.setValueAtTime(64, ctx.currentTime);
-        lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-
-        filter.connect(master);
-        master.connect(analyser);
-        master.connect(ctx.destination);
-        const oscs = [110, 164.81, 220.4, 329.63].map((f, i) => {
-          const o = ctx.createOscillator();
-          o.type = i === 1 ? "triangle" : "sine";
-          o.frequency.setValueAtTime(f, ctx.currentTime);
-          o.detune.setValueAtTime((i - 1.5) * 4.5, ctx.currentTime);
-          o.connect(filter); o.start(); return o;
-        });
-
-        ambientNodes = { oscs, lfo, filter, master };
         ambientOn = true;
+        startBgmEngine();
         ambientBtn?.classList.add("text-purple-200", "bg-purple-500/20", "border-purple-400/40");
         ambientBtn?.classList.remove("text-slate-400");
-        showToast("Audio-Reactive Ambient Synth: ON (3D Portrait & Monolith FFT Active)");
+        bgmDeck?.classList.remove("hidden");
+        showToast("Adaptive Generative BGM: ON (3 Moods + 3D FFT Synced)");
       } else {
-        if (ambientNodes) {
-          const { oscs, lfo, master } = ambientNodes;
-          master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
-          setTimeout(() => {
-            oscs.forEach(o => { try { o.stop(); } catch {} });
-            try { lfo.stop(); } catch {}
-          }, 500);
-          ambientNodes = null;
-        }
+        stopAmbientNodes();
         ambientOn = false;
         ambientBtn?.classList.remove("text-purple-200", "bg-purple-500/20", "border-purple-400/40");
         ambientBtn?.classList.add("text-slate-400");
-        showToast("Ambient Synth: OFF");
+        bgmDeck?.classList.add("hidden");
+        eqBars.forEach(b => { b.style.height = "3px"; });
+        showToast("Generative BGM: OFF");
       }
     }
     ambientBtn?.addEventListener("click", toggleAmbientSynth);
+    document.getElementById("bgm-deck-close")?.addEventListener("click", () => bgmDeck?.classList.add("hidden"));
+    document.querySelectorAll(".bgm-mood-btn").forEach(btn => btn.addEventListener("click", () => {
+      bgmMood = btn.dataset.mood;
+      document.querySelectorAll(".bgm-mood-btn").forEach(b => b.classList.toggle("active-tab", b.dataset.mood === bgmMood));
+      if (ambientOn) startBgmEngine();
+      playTone(620, 0.04, "sine", 0.03);
+    }));
+    const bgmVolSlider = document.getElementById("bgm-vol-slider");
+    const bgmVolLbl = document.getElementById("bgm-vol-lbl");
+    bgmVolSlider?.addEventListener("input", () => {
+      bgmVol = Number(bgmVolSlider.value) / 100;
+      if (bgmVolLbl) bgmVolLbl.textContent = `${bgmVolSlider.value}%`;
+      if (ambientOn && ambientNodes?.master && audioCtx) {
+        ambientNodes.master.gain.setTargetAtTime(Math.max(0.0005, bgmVol * 0.09), audioCtx.currentTime, 0.08);
+      }
+    });
+    window.__SET_BGM_LABS__ = (flag) => { bgmInLabs = flag; };
 
     async function toggleMicFFT() {
       if (micActive) {
@@ -2662,6 +2865,12 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       for (let i = 10; i < 36; i++) high += fftData[i];
       const bNorm = Math.min(1, (bass / (8 * 255)) * (micActive ? 1.8 : 4.2));
       const hNorm = Math.min(1, (high / (26 * 255)) * (micActive ? 2.2 : 5.0));
+      if (eqBars.length && ambientOn) {
+        for (let i = 0; i < eqBars.length; i++) {
+          const val = fftData[i * 3 + 1] || 0;
+          eqBars[i].style.height = `${Math.max(3, Math.min(11, Math.round((val / 255) * 14)))}px`;
+        }
+      }
       return { bass: bNorm, high: hNorm, active: true };
     };
 
@@ -2677,7 +2886,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
     const wipeEl = document.getElementById("theme-wipe-overlay");
 
     function setSpatialTheme(name, ev = null) {
-      if (!["aurora", "crimson", "emerald"].includes(name)) return;
+      if (!["aurora", "crimson", "emerald", "gold", "cyber"].includes(name)) return;
       currentTheme = name;
 
       if (wipeEl) {
@@ -2691,7 +2900,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
             wx = `${r.left + r.width / 2}px`; wy = `${r.top + r.height / 2}px`;
           }
         }
-        const cols = { aurora: "#38bdf8", crimson: "#f43f5e", emerald: "#10b981" };
+        const cols = { aurora: "#38bdf8", crimson: "#f43f5e", emerald: "#10b981", gold: "#fbbf24", cyber: "#ec4899" };
         wipeEl.style.setProperty("--wx", wx);
         wipeEl.style.setProperty("--wy", wy);
         wipeEl.style.background = `radial-gradient(circle at ${wx} ${wy}, ${cols[name]}, rgba(3,5,10,0.45) 68%, transparent 100%)`;
@@ -2700,9 +2909,8 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         wipeEl.classList.add("wiping");
       }
 
-      document.body.classList.remove("theme-crimson", "theme-emerald");
-      if (name === "crimson") document.body.classList.add("theme-crimson");
-      if (name === "emerald") document.body.classList.add("theme-emerald");
+      document.body.classList.remove("theme-crimson", "theme-emerald", "theme-gold", "theme-cyber");
+      if (name !== "aurora") document.body.classList.add(`theme-${name}`);
 
       themeDots.forEach(d => {
         const act = d.dataset.theme === name;
@@ -2715,7 +2923,7 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
       window.__CINEMA_3D__?.setTheme(name);
       window.__REDRAW_MC__?.();
       playMicroArp(name === "aurora" ? 523.25 : name === "crimson" ? 440 : 587.33, [1, 1.25, 1.5], 36);
-      const labels = { aurora: "Obsidian Aurora", crimson: "Monolith Crimson", emerald: "Quantum Emerald" };
+      const labels = { aurora: "Obsidian Aurora", crimson: "Monolith Crimson", emerald: "Quantum Emerald", gold: "Solar Gold", cyber: "Cyberpunk Void" };
       showToast(`Colorway: ${labels[name]}`);
     }
     themeDots.forEach(d => d.addEventListener("click", e => setSpatialTheme(d.dataset.theme, e)));
@@ -2849,11 +3057,49 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
         el.addEventListener("mouseleave", () => halo.classList.remove("expanded"));
       });
 
+      /* Fading Stardust Cursor Ribbon + Pitch-Mapped Hover Soundscape */
+      const trailCanvas = document.getElementById("cursor-trail-canvas");
+      const tCtx = trailCanvas ? trailCanvas.getContext("2d") : null;
+      const trailPts = [];
+      let lastTickMs = 0;
+      const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      document.querySelectorAll(".tag-chip, .marquee-pill, .legend-item").forEach((el, idx) => {
+        el.addEventListener("mouseenter", () => {
+          const now = performance.now();
+          if (now - lastTickMs > 65) {
+            lastTickMs = now;
+            playTone(PENTA[idx % PENTA.length], 0.03, "sine", 0.016);
+          }
+        });
+      });
+
       (function lerpCursor() {
         hx += (mx - hx) * 0.16;
         hy += (my - hy) * 0.16;
         const r = halo.classList.contains("expanded") ? 27 : 17;
         halo.style.transform = `translate3d(${hx - r}px, ${hy - r}px, 0)`;
+        if (tCtx && mx > 0 && !PREFERS_REDUCED_MOTION) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const tw = Math.round(window.innerWidth * dpr), th = Math.round(window.innerHeight * dpr);
+          if (trailCanvas.width !== tw || trailCanvas.height !== th) { trailCanvas.width = tw; trailCanvas.height = th; }
+          tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          tCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          if (trailPts.length === 0 || Math.hypot(hx - trailPts[trailPts.length - 1].x, hy - trailPts[trailPts.length - 1].y) > 4) {
+            trailPts.push({ x: hx, y: hy, a: 0.72, sz: 1.6 + Math.random() * 1.4 });
+            if (trailPts.length > 18) trailPts.shift();
+          }
+          const col = getComputedStyle(document.body).getPropertyValue("--accent-1").trim() || "#38bdf8";
+          for (let i = trailPts.length - 1; i >= 0; i--) {
+            const p = trailPts[i];
+            p.a -= 0.042;
+            p.y += 0.25;
+            if (p.a <= 0) { trailPts.splice(i, 1); continue; }
+            tCtx.globalAlpha = p.a * 0.55;
+            tCtx.fillStyle = col;
+            tCtx.beginPath(); tCtx.arc(p.x, p.y, p.sz * p.a, 0, Math.PI * 2); tCtx.fill();
+          }
+          tCtx.globalAlpha = 1;
+        }
         requestAnimationFrame(lerpCursor);
       })();
 
@@ -4878,6 +5124,8 @@ void loop() {
       { label: "Colorway: Obsidian Aurora (Default)", tag: "THEME", action: () => setSpatialTheme("aurora") },
       { label: "Colorway: Monolith Crimson", tag: "THEME", action: () => setSpatialTheme("crimson") },
       { label: "Colorway: Quantum Emerald", tag: "THEME", action: () => setSpatialTheme("emerald") },
+      { label: "Colorway: Solar Gold / Obsidian", tag: "THEME", action: () => setSpatialTheme("gold") },
+      { label: "Colorway: Cyberpunk Void", tag: "THEME", action: () => setSpatialTheme("cyber") },
       { label: "Fire 3D Monolith Traffic Burst", tag: "3D LAB", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); window.__CINEMA_3D__?.triggerBurst(); } },
       { label: "Run ParkPulse 10-Thread Visual Bay Race", tag: "LIVE LAB", action: () => { document.getElementById("lab-parkpulse").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => document.getElementById("run-race-btn").click(), 450); } },
       { label: "Inspect ParkPulse Architecture X-Ray", tag: "X-RAY", action: () => flyToProject("parkpulse") },
@@ -6481,6 +6729,7 @@ void loop() {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x03050a, 0.022);
     const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 140);
     camera.position.set(0, 2.2, 11.5);
 
@@ -6573,12 +6822,14 @@ void loop() {
     warmLight.position.set(6, -3, 4);
     scene.add(warmLight);
 
-    /* Custom GLSL Fluid / Gravity-Well Background Plane (Preserved from v2) */
+    /* v9 Multi-Octave FBM Cosmic Nebula + Gravity-Well Shockwave Ripple + Light-Shaft Vignette */
     const bgUniforms = {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       uScrollVel: { value: 0 },
       uPortraitDark: { value: 0.0 },
+      uShockPos: { value: new THREE.Vector2(0.5, 0.5) },
+      uShockTime: { value: 9.0 },
       uColorA: { value: new THREE.Color(0x38bdf8) },
       uColorB: { value: new THREE.Color(0x6366f1) },
       uColorC: { value: new THREE.Color(0xa855f7) }
@@ -6599,24 +6850,63 @@ void loop() {
         uniform vec2 uMouse;
         uniform float uScrollVel;
         uniform float uPortraitDark;
+        uniform vec2 uShockPos;
+        uniform float uShockTime;
         uniform vec3 uColorA;
         uniform vec3 uColorB;
         uniform vec3 uColorC;
         varying vec2 vUv;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+        float noise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+        float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = p * 2.04 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+
         void main() {
           vec2 uv = vUv;
           float d = distance(uv, uMouse);
-          vec2 warp = (uv - uMouse) * (0.045 / (d + 0.18));
-          vec2 p = uv + warp;
-          float w1 = sin(p.x * 4.5 + uTime * 0.35 + uScrollVel) * cos(p.y * 3.8 - uTime * 0.28);
-          float w2 = sin((p.x + p.y) * 5.0 - uTime * 0.25);
-          float bgDim = mix(1.0, 0.22, uPortraitDark);
-          vec3 col = mix(vec3(0.012, 0.019, 0.039), vec3(0.005, 0.008, 0.016), uPortraitDark);
-          col += uColorA * smoothstep(0.15, 0.95, w1 * 0.5 + 0.5) * 0.095 * bgDim;
-          col += uColorB * smoothstep(0.25, 0.98, w2 * 0.5 + 0.5) * 0.085 * bgDim;
-          col += uColorC * exp(-d * 4.2) * 0.14 * bgDim;
-          float spot = exp(-distance(uv, vec2(0.71, 0.52)) * 3.5);
-          col += vec3(0.018, 0.042, 0.082) * spot * uPortraitDark;
+          vec2 warp = (uv - uMouse) * (0.042 / (d + 0.2));
+
+          /* Expanding Gravity-Well Ripple Shockwave */
+          float sd = distance(uv, uShockPos);
+          float ring = exp(-abs(sd - uShockTime * 0.58) * 28.0) * exp(-uShockTime * 1.9);
+          vec2 shockOff = normalize(uv - uShockPos + vec2(0.0001)) * ring * 0.025;
+
+          vec2 p = uv * 3.1 + warp + shockOff + vec2(uTime * 0.035, uScrollVel * 0.15);
+          float n1 = fbm(p);
+          float n2 = fbm(p * 1.45 - vec2(uTime * 0.04, n1 * 0.8));
+
+          float bgDim = mix(1.0, 0.24, uPortraitDark);
+          vec3 col = mix(vec3(0.010, 0.016, 0.034), vec3(0.004, 0.007, 0.015), uPortraitDark);
+          col += uColorA * smoothstep(0.32, 0.88, n1) * 0.13 * bgDim;
+          col += uColorB * smoothstep(0.38, 0.92, n2) * 0.11 * bgDim;
+          col += uColorC * exp(-d * 3.8) * 0.15 * bgDim;
+          col += mix(uColorA, vec3(1.0), 0.35) * ring * 0.42;
+
+          /* Cinema Light-Shaft Vignette behind active focal subject */
+          float spot = exp(-distance(uv, vec2(0.71, 0.52)) * 3.2);
+          col += uColorA * 0.055 * spot * uPortraitDark;
+          float vig = 1.0 - smoothstep(0.45, 1.08, distance(uv, vec2(0.5)));
+          col *= (0.72 + 0.28 * vig);
           gl_FragColor = vec4(col, 1.0);
         }
       `
@@ -6852,6 +7142,7 @@ void loop() {
       uReduced:      { value: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1.0 : 0.0 },
       uAudioBass:    { value: 0.0 },
       uAudioHigh:    { value: 0.0 },
+      uShatter:      { value: 0.0 },
       uMouseWorld:   { value: new THREE.Vector2(99.0, 99.0) }
     };
 
@@ -6877,6 +7168,7 @@ void loop() {
         uniform float uReduced;
         uniform float uAudioBass;
         uniform float uAudioHigh;
+        uniform float uShatter;
         uniform vec2 uMouseWorld;
         varying vec3 vColor;
         varying float vAlpha;
@@ -6927,6 +7219,10 @@ void loop() {
             float swirl = sin(uTime * 2.4 + aSeed * 12.0) * 0.22;
             pos.xy += (radial * (0.28 + aSeed * 0.24) + tangent * swirl) * falloff;
             pos.z += falloff * (0.85 + aSeed * 0.35);
+          }
+          if (uShatter > 0.002 && uReduced < 0.5) {
+            vec3 blastDir = normalize(vec3(cos(aSeed * 62.83), sin(aSeed * 37.69), (aSeed - 0.3) * 1.8));
+            pos += blastDir * uShatter * (1.8 + aSeed * 2.8);
           }
 
           vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
@@ -7288,13 +7584,31 @@ void loop() {
       });
     }
 
-    window.addEventListener("pointerup", () => {
-      if (isDragging && !dragMoved && hoveredLayer !== null) {
-        selectLayer(hoveredLayer);
-        triggerBurst();
+    let shatterVal = 0.0, shatterVel = 0.0;
+    function triggerPortraitShatter() {
+      shatterVel = 2.4;
+      bgUniforms.uShockPos.value.set(0.7, 0.52);
+      bgUniforms.uShockTime.value = 0.0;
+      window.__PLAY_ARP__?.(330, [1, 1.5, 2.0, 2.5], 28);
+    }
+
+    window.addEventListener("pointerup", e => {
+      if (isDragging && !dragMoved) {
+        if (portraitMode && window.scrollY < window.innerHeight * 0.65) {
+          triggerPortraitShatter();
+        } else if (hoveredLayer !== null) {
+          selectLayer(hoveredLayer);
+          triggerBurst();
+        }
       }
       isDragging = false;
     });
+
+    window.addEventListener("pointerdown", e => {
+      if (e.target && (e.target.closest?.("button, a, input, select, textarea, .modal-box, .drawer-panel"))) return;
+      bgUniforms.uShockPos.value.set(e.clientX / Math.max(1, window.innerWidth), 1.0 - e.clientY / Math.max(1, window.innerHeight));
+      bgUniforms.uShockTime.value = 0.0;
+    }, { passive: true });
 
     /* Camera Presets & Controls */
     camBtns.forEach(btn => {
@@ -7346,7 +7660,30 @@ void loop() {
         latticeMat.color.setHex(0x10b981);
         packetColors = [0x10b981, 0x06b6d4, 0xf59e0b, 0x34d399];
         applyParticleColors(0x10b981, 0x06b6d4, 0xf59e0b);
+      } else if (name === "gold") {
+        bgUniforms.uColorA.value.setHex(0xfbbf24);
+        bgUniforms.uColorB.value.setHex(0xf97316);
+        bgUniforms.uColorC.value.setHex(0xfde68a);
+        rimLight.color.setHex(0xfbbf24);
+        warmLight.color.setHex(0xf97316);
+        conduitMat.color.setHex(0xfbbf24);
+        latticeMat.color.setHex(0xfbbf24);
+        packetColors = [0xfbbf24, 0xf97316, 0xfde68a, 0xffffff];
+        applyParticleColors(0xfbbf24, 0xf97316, 0xfde68a);
+        if (scene.fog) scene.fog.color.setHex(0x070502);
+      } else if (name === "cyber") {
+        bgUniforms.uColorA.value.setHex(0xec4899);
+        bgUniforms.uColorB.value.setHex(0x22d3ee);
+        bgUniforms.uColorC.value.setHex(0xf0abfc);
+        rimLight.color.setHex(0xec4899);
+        warmLight.color.setHex(0x22d3ee);
+        conduitMat.color.setHex(0xec4899);
+        latticeMat.color.setHex(0x22d3ee);
+        packetColors = [0xec4899, 0x22d3ee, 0xf0abfc, 0xffffff];
+        applyParticleColors(0xec4899, 0x22d3ee, 0xf0abfc);
+        if (scene.fog) scene.fog.color.setHex(0x06020b);
       } else {
+        if (scene.fog) scene.fog.color.setHex(0x03050a);
         bgUniforms.uColorA.value.setHex(0x38bdf8);
         bgUniforms.uColorB.value.setHex(0x6366f1);
         bgUniforms.uColorC.value.setHex(0xa855f7);
@@ -7564,8 +7901,25 @@ void loop() {
       const scrollVel = (window.scrollY - lastScrollY) * 0.015;
       lastScrollY = window.scrollY;
       bgUniforms.uTime.value = t;
+      bgUniforms.uShockTime.value = Math.min(9.0, bgUniforms.uShockTime.value + dt * 1.45);
       bgUniforms.uScrollVel.value += (scrollVel - bgUniforms.uScrollVel.value) * 0.1;
       window.__MODULATE_AMBIENT__?.(scrollVel);
+
+      /* Subtle 3D Scroll-Velocity Skew on Cards */
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const skewDeg = Math.max(-1.8, Math.min(1.8, bgUniforms.uScrollVel.value * 0.9));
+        mainEl.style.setProperty("--scroll-skew", `${skewDeg.toFixed(2)}deg`);
+      }
+
+      /* Spring-Damper Physics for Click-to-Shatter Portrait */
+      if (Math.abs(shatterVal) > 0.001 || Math.abs(shatterVel) > 0.001) {
+        shatterVel += (-18.0 * shatterVal - 5.2 * shatterVel) * dt;
+        shatterVal = Math.max(0, shatterVal + shatterVel * dt);
+        swarmUniforms.uShatter.value = shatterVal;
+      } else {
+        swarmUniforms.uShatter.value = 0.0;
+      }
 
       burstChroma *= 0.92;
       if (chromaPass) {
@@ -7697,6 +8051,15 @@ void loop() {
 
       if (hudStage && hudStage.textContent !== stage) hudStage.textContent = stage;
       window.__SET_SCRUB_STAGE__?.(scrubKey);
+      window.__SET_BGM_LABS__?.(["parkpulse", "retireright", "procms", "drainsafe", "hostelescape"].includes(scrubKey));
+      if (currentTheme === "aurora" && !chaosActive) {
+        const stageHex = {
+          hero: 0x38bdf8, now: 0x6366f1, parkpulse: 0x38bdf8,
+          retireright: 0x818cf8, procms: 0xa855f7, drainsafe: 0x10b981,
+          hostelescape: 0xf43f5e, stack: 0x38bdf8, milestones: 0x6366f1
+        }[scrubKey] || 0x38bdf8;
+        rimLight.color.lerp(new THREE.Color(stageHex), 0.04);
+      }
 
       monolithAnchor.position.lerp(anchorGoal, 0.06);
       camera.position.lerp(camGoal, 0.06);
