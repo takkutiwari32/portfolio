@@ -1126,8 +1126,8 @@
     <span id="hud-xy" class="text-slate-400">X:0 Y:0</span>
   </button>
 
-  <!-- Floating Dynamic-Island Glass Navigation Dock -->
-  <nav class="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none" aria-label="Primary Navigation">
+  <!-- Floating Dynamic-Island Glass Navigation Dock (Decluttered Minimal Chrome) -->
+  <nav class="fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-3 pointer-events-none" aria-label="Primary Navigation">
     <div class="dock-pill pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 rounded-full max-w-full overflow-x-auto no-scrollbar">
       <a href="#" class="flex items-center gap-2 pr-1.5 font-mono text-xs font-bold text-white shrink-0">
         <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold text-slate-950" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); box-shadow: 0 0 14px var(--glow-1);">BB</span>
@@ -1140,63 +1140,74 @@
       <a href="#labs" class="nav-link px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="labs">Labs</a>
       <a href="#stack" class="nav-link hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="stack">Stack</a>
       <a href="#milestones" class="nav-link hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-medium shrink-0" data-sec="milestones">Milestones</a>
+
+      <span class="w-px h-4 bg-white/10 shrink-0"></span>
+
       <span id="nav-resume-slot" class="shrink-0">
-        <button type="button" id="nav-download-resume-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/45 hover:bg-emerald-500/35 hover:text-white transition-all cursor-pointer shadow-[0_0_14px_-4px_rgba(16,185,129,0.55)]" title="Download Complete Resume PDF (All Projects, Stack &amp; Achievements)">
+        <button type="button" id="nav-download-resume-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-400/45 hover:bg-emerald-500/35 hover:text-white transition-all cursor-pointer" title="Download Complete Resume PDF">
           <span>⬇ Resume</span>
         </button>
       </span>
 
-      <span class="w-px h-4 bg-white/10 shrink-0"></span>
-
-      <!-- 5 Spatial Colorway Swatches (Radial Wave Wipe) -->
-      <div class="hidden sm:flex items-center gap-1.5 px-1 shrink-0" role="group" aria-label="Spatial Colorway">
-        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-2 ring-white/90 transition-transform hover:scale-110 cursor-pointer" data-theme="aurora" style="background: linear-gradient(135deg, #38bdf8, #a855f7);" title="Obsidian Aurora"></button>
-        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="crimson" style="background: linear-gradient(135deg, #f43f5e, #f59e0b);" title="Monolith Crimson"></button>
-        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="emerald" style="background: linear-gradient(135deg, #10b981, #06b6d4);" title="Quantum Emerald"></button>
-        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="gold" style="background: linear-gradient(135deg, #fbbf24, #f97316);" title="Solar Gold / Obsidian"></button>
-        <button type="button" class="theme-dot w-3.5 h-3.5 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="cyber" style="background: linear-gradient(135deg, #ec4899, #22d3ee);" title="Cyberpunk Void"></button>
-      </div>
-
-      <button type="button" id="open-tldr-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 transition-all shrink-0 cursor-pointer" title="Recruiter TL;DR Brief">
+      <button type="button" id="open-tldr-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 transition-all shrink-0 cursor-pointer" title="Recruiter TL;DR &amp; Fast-Track">
         TL;DR
       </button>
 
-      <button type="button" id="portrait-nav-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-white bg-cyan-500/35 border border-cyan-400/50 hover:bg-cyan-500/45 transition-all shrink-0 cursor-pointer" title="Toggle 48,000-Particle 3D Smiling Portrait / 3D Monolith">
-        ✦ Portrait
+      <button type="button" id="studio-deck-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-200 bg-white/[0.07] border border-white/15 hover:border-sky-400/50 hover:text-white transition-all shrink-0 cursor-pointer" title="Open Spatial Studio Controls (Themes, BGM, Chaos, Tour, 3D)">
+        <span>🎛 Studio</span>
       </button>
 
-      <button type="button" id="tour-btn" class="hidden sm:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-sky-200 bg-sky-500/15 border border-sky-400/35 hover:bg-sky-500/25 transition-all shrink-0 cursor-pointer" title="30-Second Cinematic Auto-Pilot Tour">
-        ▶ Tour
-      </button>
-
-      <button type="button" id="chaos-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-rose-300 bg-rose-500/15 border border-rose-400/35 hover:bg-rose-500/25 transition-all shrink-0 cursor-pointer" title="Chaos Engineering Fault-Injection Demo">
-        CHAOS
-      </button>
-
-      <button type="button" id="hud-pins-btn" class="hidden xl:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-sky-200 bg-sky-400/15 border border-sky-400/35 hover:bg-sky-400/25 transition-all shrink-0 cursor-pointer" title="Toggle 3D-Tracked HUD Leader Lines">
-        PINS
-      </button>
-
-      <button type="button" id="bloom-toggle-btn" class="hidden lg:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-sky-200 bg-sky-400/15 border border-sky-400/35 hover:bg-sky-400/25 transition-all shrink-0 cursor-pointer" title="Toggle Unreal Bloom Post-Processing">
-        BLOOM
-      </button>
-
-      <button type="button" id="ambient-toggle-btn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Adaptive Multi-Stem Generative BGM Soundtrack (Click to Toggle / Right-Click for Moods)">
-        <span class="eq-bars" id="bgm-eq-bars"><span></span><span></span><span></span><span></span><span></span></span>
-        <span>BGM</span>
-      </button>
-
-      <button type="button" id="mic-fft-btn" class="hidden lg:inline-flex px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-slate-400 bg-white/5 border border-white/15 hover:text-white transition-all shrink-0 cursor-pointer" title="Opt-In Live Microphone Audio-Reactive 3D Portrait &amp; Monolith">
-        🎙 FFT
-      </button>
-
-      <button type="button" id="sfx-toggle-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 transition-all shrink-0 cursor-pointer" title="Toggle Tactile Web Audio">
-        SFX: ON
-      </button>
-
-      <button type="button" id="open-cmd-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-all shrink-0 cursor-pointer" title="Command Palette &amp; Natural-Language Recruiter Query (Ctrl+K)">
+      <button type="button" id="open-cmd-btn" class="px-2.5 py-1 rounded-full font-mono text-[10.5px] font-bold text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-all shrink-0 cursor-pointer" title="Command Palette &amp; Local AI (Ctrl+K)">
         ⌘K
       </button>
+    </div>
+
+    <!-- Spatial Studio Control Center Popover (All Engine, Audio & Theme Toggles in One Clean Glass Deck) -->
+    <div id="studio-deck" class="hidden pointer-events-auto mt-2.5 w-[330px] max-w-[94vw] p-4 rounded-2xl bg-slate-950/94 border border-white/15 backdrop-blur-2xl shadow-2xl font-mono text-[10.5px] text-slate-300 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <span class="text-sky-300 font-bold tracking-wider">SPATIAL STUDIO CONTROLS</span>
+        <button type="button" id="studio-deck-close" class="text-slate-400 hover:text-white px-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] text-slate-400">COLORWAY</span>
+        <div class="flex items-center gap-2" role="group" aria-label="Spatial Colorway">
+          <button type="button" class="theme-dot w-4 h-4 rounded-full ring-2 ring-white/90 transition-transform hover:scale-110 cursor-pointer" data-theme="aurora" style="background: linear-gradient(135deg, #38bdf8, #a855f7);" title="Obsidian Aurora"></button>
+          <button type="button" class="theme-dot w-4 h-4 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="crimson" style="background: linear-gradient(135deg, #f43f5e, #f59e0b);" title="Monolith Crimson"></button>
+          <button type="button" class="theme-dot w-4 h-4 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="emerald" style="background: linear-gradient(135deg, #10b981, #06b6d4);" title="Quantum Emerald"></button>
+          <button type="button" class="theme-dot w-4 h-4 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="gold" style="background: linear-gradient(135deg, #fbbf24, #f97316);" title="Solar Gold / Obsidian"></button>
+          <button type="button" class="theme-dot w-4 h-4 rounded-full ring-1 ring-white/25 transition-transform hover:scale-110 cursor-pointer" data-theme="cyber" style="background: linear-gradient(135deg, #ec4899, #22d3ee);" title="Cyberpunk Void"></button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[9.5px] text-slate-500">EXPERIENCE &amp; 3D</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="portrait-nav-btn" class="px-2 py-1.5 rounded-xl font-bold text-white bg-cyan-500/30 border border-cyan-400/45 hover:bg-cyan-500/45 transition-all cursor-pointer">✦ Portrait</button>
+          <button type="button" id="tour-btn" class="px-2 py-1.5 rounded-xl font-bold text-sky-200 bg-sky-500/15 border border-sky-400/35 hover:bg-sky-500/25 transition-all cursor-pointer">▶ Tour</button>
+          <button type="button" id="chaos-btn" class="px-2 py-1.5 rounded-xl font-bold text-rose-300 bg-rose-500/15 border border-rose-400/35 hover:bg-rose-500/25 transition-all cursor-pointer">CHAOS</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[9.5px] text-slate-500">AUDIO &amp; SENSORY</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="ambient-toggle-btn" class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl font-bold text-slate-300 bg-white/5 border border-white/15 hover:text-white transition-all cursor-pointer">
+            <span class="eq-bars" id="bgm-eq-bars"><span></span><span></span><span></span><span></span><span></span></span>
+            <span>BGM</span>
+          </button>
+          <button type="button" id="mic-fft-btn" class="px-2 py-1.5 rounded-xl font-bold text-slate-300 bg-white/5 border border-white/15 hover:text-white transition-all cursor-pointer">🎙 FFT</button>
+          <button type="button" id="sfx-toggle-btn" class="px-2 py-1.5 rounded-xl font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 transition-all cursor-pointer">SFX: ON</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[9.5px] text-slate-500">RENDERER OVERLAYS</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="bloom-toggle-btn" class="px-2 py-1.5 rounded-xl font-bold text-sky-200 bg-sky-400/15 border border-sky-400/35 hover:bg-sky-400/25 transition-all cursor-pointer">BLOOM: ON</button>
+          <button type="button" id="hud-pins-btn" class="px-2 py-1.5 rounded-xl font-bold text-sky-200 bg-sky-400/15 border border-sky-400/35 hover:bg-sky-400/25 transition-all cursor-pointer">3D PINS: ON</button>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -1229,33 +1240,15 @@
           Engineering <strong class="text-white font-semibold">ACID-safe backends</strong>, <strong class="text-white font-semibold">3D real-time cloud twins</strong>, and <strong class="text-white font-semibold">embedded sensor hardware</strong>. B.E. CSE undergraduate at DSATM, Bengaluru—every module below runs a live interactive slice of the real system.
         </p>
 
-        <div class="mt-7 flex flex-wrap gap-2.5">
+        <div class="mt-7 flex flex-wrap items-center gap-2.5">
           <a class="btn-spatial btn-spatial-primary magnetic" href="https://parkpulse.software" target="_blank" rel="noopener">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span>ParkPulse Live ↗</span>
           </a>
 
-          <button type="button" id="hero-download-resume-btn" class="btn-spatial magnetic border-emerald-400/55 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30 hover:border-emerald-300 shadow-[0_10px_28px_-8px_rgba(16,185,129,0.45)] cursor-pointer" title="Download Complete Resume PDF with Everything on This Website">
+          <button type="button" id="hero-download-resume-btn" class="btn-spatial magnetic border-emerald-400/50 bg-emerald-500/15 text-emerald-100 hover:bg-emerald-500/25 hover:border-emerald-300 cursor-pointer" title="Download Complete Resume PDF">
             <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Download Resume (PDF)</span>
-          </button>
-
-          <a class="btn-spatial magnetic" href="https://github.com/takkutiwari32" target="_blank" rel="noopener">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span>GitHub</span>
-          </a>
-
-          <a class="btn-spatial magnetic" href="https://www.linkedin.com/in/bajrangi-bhatt-ab103a434" target="_blank" rel="noopener">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            <span>LinkedIn</span>
-          </a>
-
-          <button type="button" id="copy-email-btn" class="btn-spatial magnetic cursor-pointer">
-            <span>Copy Email</span>
-          </button>
-
-          <button type="button" id="copy-brief-btn" class="btn-spatial magnetic cursor-pointer">
-            <span>Copy Pitch Brief</span>
+            <span>Download Resume</span>
           </button>
 
           <button type="button" id="hero-tldr-btn" class="btn-spatial magnetic border-amber-400/30 text-amber-200 cursor-pointer">
@@ -1263,6 +1256,17 @@
           </button>
 
           <span id="hero-resume-slot"></span>
+        </div>
+
+        <!-- Clean Quiet Inline Utility Links (No Button Clutter) -->
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-slate-400">
+          <a class="hover:text-white transition-colors inline-flex items-center gap-1" href="https://github.com/takkutiwari32" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="text-white/15">·</span>
+          <a class="hover:text-white transition-colors inline-flex items-center gap-1" href="https://www.linkedin.com/in/bajrangi-bhatt-ab103a434" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <span class="text-white/15">·</span>
+          <button type="button" id="copy-email-btn" class="hover:text-sky-300 transition-colors cursor-pointer bg-transparent border-0 p-0 font-mono text-xs text-slate-400">Copy Email</button>
+          <span class="text-white/15">·</span>
+          <button type="button" id="copy-brief-btn" class="hover:text-sky-300 transition-colors cursor-pointer bg-transparent border-0 p-0 font-mono text-xs text-slate-400">Pitch Brief</button>
         </div>
 
         <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
@@ -1317,7 +1321,7 @@
           </div>
         </div>
 
-        <div class="relative z-10 flex items-center justify-between flex-wrap gap-1.5 px-1">
+        <div class="relative z-10 flex items-center justify-between flex-wrap gap-1.5 px-1 opacity-80 hover:opacity-100 transition-opacity">
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" id="btn-3d-portrait" class="holo-pill active px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold border-cyan-400/50 text-cyan-100 cursor-pointer" title="Switch between 60K Particle Portrait and 3D Monolith">✦ Monolith</button>
             <div id="portrait-shader-pills" class="inline-flex items-center gap-1 p-0.5 rounded-xl bg-slate-950/70 border border-white/10 backdrop-blur-md" role="group" aria-label="Portrait Shader Mode">
@@ -1325,13 +1329,15 @@
               <button type="button" class="shader-mode-btn holo-pill px-2 py-1 rounded-lg font-mono text-[9.5px] font-bold cursor-pointer" data-smode="1" title="Holographic Cyber Cyan Scan">CYAN</button>
               <button type="button" class="shader-mode-btn holo-pill px-2 py-1 rounded-lg font-mono text-[9.5px] font-bold cursor-pointer" data-smode="2" title="2.5D Z-Depth Heatmap">DEPTH</button>
             </div>
-            <button type="button" id="btn-3d-explode" class="holo-pill px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">Explode</button>
-            <button type="button" id="btn-3d-burst" class="holo-pill px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">⚡ Burst</button>
-            <button type="button" data-cam="iso" class="holo-pill active px-2.5 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">ISO</button>
-            <button type="button" data-cam="top" class="holo-pill px-2.5 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">TOP</button>
-            <button type="button" data-cam="side" class="holo-pill px-2.5 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">SIDE</button>
+            <div id="monolith-ctrl-group" class="hidden items-center gap-1.5 flex-wrap">
+              <button type="button" id="btn-3d-explode" class="holo-pill px-2.5 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">Explode</button>
+              <button type="button" id="btn-3d-burst" class="holo-pill px-2.5 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">⚡ Burst</button>
+              <button type="button" data-cam="iso" class="holo-pill active px-2 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">ISO</button>
+              <button type="button" data-cam="top" class="holo-pill px-2 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">TOP</button>
+              <button type="button" data-cam="side" class="holo-pill px-2 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">SIDE</button>
+              <button type="button" id="btn-3d-wire" class="holo-pill px-2.5 py-1.5 rounded-xl font-mono text-[10px] font-semibold cursor-pointer">Wire</button>
+            </div>
           </div>
-          <button type="button" id="btn-3d-wire" class="holo-pill px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-semibold cursor-pointer">Holo-Wire</button>
         </div>
       </div>
     </header>
@@ -2095,19 +2101,15 @@ Edit or insert blocks above, then click Compile &amp; Download!</div>
           <input type="text" id="cli-input" class="flex-1 bg-transparent border-none outline-none text-white placeholder-slate-500" placeholder="Try 'help', 'shader cyan', 'chaos', 'tour', or click 🎙 to ask out loud..." autocomplete="off" spellcheck="false" />
           <button type="button" id="cli-voice-btn" class="console-btn-ghost border-sky-400/30 text-sky-200 shrink-0" title="Ask by Voice">🎙</button>
         </form>
-        <div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-white/[0.02] border-t border-white/[0.06]">
-          <button type="button" class="console-btn-ghost" data-cmd="why-hire">why-hire</button>
-          <button type="button" class="console-btn-ghost" data-cmd="chaos">chaos</button>
-          <button type="button" class="console-btn-ghost" data-cmd="tour">tour</button>
-          <button type="button" class="console-btn-ghost" data-cmd="how did you prevent double bookings?">double bookings?</button>
-          <button type="button" class="console-btn-ghost" data-cmd="show me hardware work">hardware work</button>
-          <button type="button" class="console-btn-ghost" data-cmd="hostelescape">3d game</button>
-          <button type="button" class="console-btn-ghost border-sky-400/35 text-sky-200" data-cmd="sql-sandbox">sql-sandbox</button>
-          <button type="button" class="console-btn-ghost border-purple-400/35 text-purple-200" data-cmd="play-chess">play-chess</button>
-          <button type="button" class="console-btn-ghost" data-cmd="resume backend">compile resume</button>
-          <button type="button" class="console-btn-ghost" data-cmd="orbit-demo">orbit pulse</button>
-          <button type="button" class="console-btn-ghost" data-cmd="burst">3d burst</button>
-          <button type="button" class="console-btn-ghost" data-cmd="boot">replay boot</button>
+        <div class="flex items-center justify-between flex-wrap gap-2 px-4 py-2.5 bg-white/[0.02] border-t border-white/[0.06]">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="console-btn-ghost border-sky-400/35 text-sky-200" data-cmd="sql-sandbox">sql-sandbox</button>
+            <button type="button" class="console-btn-ghost border-purple-400/35 text-purple-200" data-cmd="play-chess">play-chess</button>
+            <button type="button" class="console-btn-ghost" data-cmd="chaos">chaos</button>
+            <button type="button" class="console-btn-ghost" data-cmd="tour">tour</button>
+            <button type="button" class="console-btn-ghost" data-cmd="why-hire">why-hire</button>
+          </div>
+          <span class="font-mono text-[10px] text-slate-500">type <code class="text-slate-300">help</code> or press <code class="text-slate-300">⌘K</code> for 20+ actions</span>
         </div>
       </div>
 
@@ -4992,6 +4994,35 @@ void loop() {
       }, { passive: true });
     });
 
+    /* Spatial Studio Control Center Popover Toggle */
+    (function initStudioDeck() {
+      const btn = document.getElementById("studio-deck-btn");
+      const deck = document.getElementById("studio-deck");
+      const closeBtn = document.getElementById("studio-deck-close");
+      if (!btn || !deck) return;
+      function toggleDeck(e) {
+        e?.stopPropagation();
+        const open = deck.classList.toggle("hidden") === false;
+        btn.classList.toggle("border-sky-400/60", open);
+        btn.classList.toggle("bg-sky-500/20", open);
+        playTone(open ? 680 : 520, 0.035, "sine", 0.03);
+      }
+      btn.addEventListener("click", toggleDeck);
+      closeBtn?.addEventListener("click", () => { deck.classList.add("hidden"); btn.classList.remove("border-sky-400/60", "bg-sky-500/20"); });
+      document.addEventListener("click", e => {
+        if (!deck.classList.contains("hidden") && !deck.contains(e.target) && !btn.contains(e.target)) {
+          deck.classList.add("hidden");
+          btn.classList.remove("border-sky-400/60", "bg-sky-500/20");
+        }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !deck.classList.contains("hidden")) {
+          deck.classList.add("hidden");
+          btn.classList.remove("border-sky-400/60", "bg-sky-500/20");
+        }
+      });
+    })();
+
     /* Live WebGL2 Profiler Popover Toggle */
     const profPop = document.getElementById("profiler-popover");
     document.getElementById("telemetry-hud").addEventListener("click", () => {
@@ -7803,6 +7834,8 @@ void loop() {
       portraitHeroBtn?.classList.toggle("active", on);
       if (portraitHeroBtn) portraitHeroBtn.textContent = on ? "✦ Monolith" : "✦ Portrait";
       if (shaderPillsWrap) shaderPillsWrap.style.display = on ? "inline-flex" : "none";
+      const monoGrp = document.getElementById("monolith-ctrl-group");
+      if (monoGrp) monoGrp.style.display = on ? "none" : "inline-flex";
       if (stageModeBadge) stageModeBadge.textContent = on ? "60K PARTICLE PORTRAIT · HOVER OR DRAG" : "3D MONOLITH · DRAG OR CLICK TIER";
       if (telemetryEl) telemetryEl.textContent = on ? "SWARM: 60K PORTRAIT" : "PACKETS: STREAMING";
       if (stageLegendEl) stageLegendEl.style.opacity = on ? "0" : "1";
